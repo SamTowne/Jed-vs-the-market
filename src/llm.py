@@ -22,6 +22,7 @@ def call_llm(prompt: str, llm_cfg: dict, timeout: int = 180) -> str:
             "model": model,
             "prompt": f"/no_think\n{prompt}",
             "stream": False,
+            "options": {"num_ctx": llm_cfg.get("num_ctx", 16384)},
         }).encode("utf-8")
         req = urllib.request.Request(endpoint, data=payload, headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=timeout) as resp:

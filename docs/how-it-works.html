@@ -47,31 +47,31 @@
 
   <div class="panel">
     <h2>Karpathy Autoresearch Pipeline</h2>
-    <p class="sub" style="margin:0 0 10px;">Each run proposes a hypothesis in <code>strategies/active_strategy.py</code>, evaluates it strictly out-of-sample against <code>SPY</code> in <code>src/eval_harness.py</code> (keeping winners, reverting losers), and logs research notes. Jed can pick any stock or ETF (including <code>SPY</code>) or hold cash.</p>
+    <p class="sub" style="margin:0 0 10px;">Each run proposes a hypothesis in <code>train.py</code>, evaluates it strictly out-of-sample against <code>SPY</code> in <code>src/eval_harness.py</code> (keeping winners, reverting losers), and logs research notes. Jed can pick any stock or ETF (including <code>SPY</code>) or hold cash.</p>
     <svg viewBox="0 0 880 140" style="width:100%; height:auto; background:#0d1117; border:1px solid #30363d; border-radius:8px;">
   <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#3fb950"/></marker></defs>
   <rect x="16" y="25" width="150" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
   <text x="91" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">1. Jed's Cashflow</text>
   <text x="91" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">$100k Inheritance</text>
-  <text x="91" y="90" text-anchor="middle" font-size="11" fill="#8b949e">+ Daily Plumber Wage</text>
+  <text x="91" y="90" text-anchor="middle" font-size="11" fill="#8b949e">+ $2,000/mo Income</text>
   <line x1="166" y1="68" x2="196" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
   <rect x="200" y="25" width="160" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
-  <text x="280" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">2. Dated Facts</text>
-  <text x="280" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">FCF, Debt, EV/EBITDA</text>
-  <text x="280" y="90" text-anchor="middle" font-size="11" fill="#8b949e">+ 2Y Prices &amp; SEC Filings</text>
+  <text x="280" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">2. Market Universe</text>
+  <text x="280" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">Stocks &amp; Sector ETFs</text>
+  <text x="280" y="90" text-anchor="middle" font-size="11" fill="#8b949e">Owned by train.py</text>
   <line x1="360" y1="68" x2="390" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
   <rect x="394" y="25" width="175" height="86" rx="8" fill="#12261e" stroke="#3fb950" stroke-width="2"/>
-  <text x="481" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">3. Strategy Bake-Off</text>
-  <text x="481" y="69" text-anchor="middle" font-size="10.5" fill="#e6edf3">Rolling Walk-Forward Test</text>
-  <text x="481" y="87" text-anchor="middle" font-size="10" fill="#3fb950">Winner: Multi-Factor Value, Mo</text>
-  <text x="481" y="102" text-anchor="middle" font-size="10" fill="#8b949e">(Rolling MAE: —%)</text>
+  <text x="481" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">3. Karpathy Autoresearch</text>
+  <text x="481" y="69" text-anchor="middle" font-size="10.5" fill="#e6edf3">train.py + eval_harness.py</text>
+  <text x="481" y="87" text-anchor="middle" font-size="10" fill="#3fb950">Active: Multi-Factor Regime &a</text>
+  <text x="481" y="102" text-anchor="middle" font-size="10" fill="#8b949e">(OOS Score: —)</text>
   <line x1="569" y1="68" x2="599" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
   <rect x="603" y="25" width="130" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
   <text x="668" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">4. Decide &amp; Log</text>
-  <text x="668" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">Trade or Hold Cash</text>
+  <text x="668" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">Stock, ETF, or Cash</text>
   <text x="668" y="90" text-anchor="middle" font-size="11" fill="#8b949e">Log Every Run</text>
   <line x1="733" y1="68" x2="758" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
@@ -80,7 +80,7 @@
   <text x="813" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">Jed vs. SPY</text>
   <text x="813" y="90" text-anchor="middle" font-size="11" fill="#8b949e">Dollars &amp; Streaks</text>
 </svg>
-    <ul style="margin-top:12px;"><li>No strategy bake-off runs logged yet.</li></ul>
+    <ul style="margin-top:12px;"><li>No autoresearch experiments logged yet.</li></ul>
   </div>
 
   <div class="panel">

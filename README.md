@@ -9,7 +9,7 @@
 <details>
 <summary>Tap for today's research log &amp; analyst reasoning</summary>
 
-- **Research Log (2026-12-23):** Fresh start initialized. Run python3 run_daily.py to execute Day 1 autoresearch and log Jed's first entry.
+- **Research Log (2026-12-23):** Fresh start initialized. Run uv run run_daily.py to execute Day 1 autoresearch and log Jed's first entry.
 
 </details>
 

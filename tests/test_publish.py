@@ -25,8 +25,8 @@ def test_svg_charts_and_bakeoff_adjustments(tmp_path):
     chart = render_1y_svg_chart({"JED": [("2026-01-01", 100000.0), ("2026-12-23", 112000.0)], "SPY": [("2026-01-01", 100000.0), ("2026-12-23", 108000.0)]})
     assert "<svg" in chart and "<polyline" in chart
 
-    pipe = render_bakeoff_svg({"strategy_name": "Strat 2", "walk_forward_mae_pct": 9.48})
-    assert "<svg" in pipe and "Strategy Bake-Off" in pipe
+    pipe = render_bakeoff_svg({"strategy_name": "Strat 2", "score": 1.25})
+    assert "<svg" in pipe and "Karpathy Autoresearch" in pipe
     assert "Reserve" not in pipe
 
 

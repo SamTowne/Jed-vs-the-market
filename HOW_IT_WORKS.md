@@ -11,12 +11,12 @@
 - **Report Card:** Unlocks on Day 30 (currently Day 0).
 
 ## 2. The Pipeline (Karpathy Autoresearch)
-`$100k + $2,000/month` → `Dated Fundamentals & SEC Filings` → `Karpathy Autoresearch Loop (Multi-Factor Value, Momentum & SPY-Regime v1)` → `Decide (Any Stock/ETF/SPY or Hold Cash) & Log Every Run` → `Score vs. SPY`
+`$100k + $2,000/month` → `Dated Fundamentals & SEC Filings` → `Karpathy Autoresearch Loop (Multi-Factor Regime & Risk-Parity Alpha v2)` → `Decide (Any Stock/ETF/SPY or Hold Cash) & Log Every Run` → `Score vs. SPY`
 
-Each run follows Karpathy's `autoresearch` loop (`program.md` + `strategies/active_strategy.py` + locked `src/eval_harness.py`): the agent proposes a hypothesis, edits the sandboxed strategy module, evaluates it strictly out-of-sample against `SPY` with zero lookahead, keeps improvements (reverting losers), and logs research notes to `data/research_notes.jsonl` and `data/results.tsv`. Jed can pick any stock or ETF (including `SPY`) or hold cash, speaking in plumber talk on the front page.
+Each run follows Karpathy's `autoresearch` loop (`program.md` + `train.py` + locked `src/eval_harness.py`): the agent proposes a hypothesis, edits the sandboxed strategy module, evaluates it strictly out-of-sample against `SPY` with zero lookahead, keeps improvements (reverting losers), and logs research notes to `data/research_notes.jsonl` and `data/results.tsv`. Jed can pick any stock or ETF (including `SPY`) or hold cash, speaking in plumber talk on the front page.
 
-### Latest Autoresearch & Bake-Off Results
-- No strategy bake-off runs logged yet.
+### Latest Autoresearch Results
+- No autoresearch experiments logged yet.
 
 ## 3. Jed's Research Log (Every Run, Trade or Hold)
 - `2026-12-23` (Day 0) **Ready for Day 1.** *"Uncle's check just cleared. Toolbox is packed and waiting for the opening bell."* — Fresh start initialized. Waiting for first live run_daily.py execution.

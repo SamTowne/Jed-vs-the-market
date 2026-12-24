@@ -24,13 +24,26 @@ DISCLAIMER = (
 
 
 def load_bakeoff_adjustments(data_dir: Path) -> list[str]:
-    """Return bullet lines summarizing the latest rolling walk-forward strategy bake-off."""
+    """Return bullet lines summarizing the latest Karpathy autoresearch experiments (or legacy bake-off)."""
+    notes_path = data_dir / "research_notes.jsonl"
+    if notes_path.exists():
+        notes = [json.loads(line) for line in notes_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        if notes:
+            bullets = []
+            for r in notes[-5:]:
+                status = "KEPT" if r.get("kept") else "DISCARDED"
+                name = r.get("strategy_name") or "train.py"
+                score = r.get("challenger_score")
+                score_str = f" (score {score})" if score is not None else ""
+                bullets.append(f"**{status} — {name}**{score_str}: {r.get('research_note', r.get('hypothesis', ''))}")
+            return bullets
+
     exp_path = data_dir / "autoresearch_experiments.jsonl"
     if not exp_path.exists():
-        return ["No strategy bake-off runs logged yet."]
+        return ["No autoresearch experiments logged yet."]
     rows = [json.loads(line) for line in exp_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     if not rows:
-        return ["No strategy bake-off runs logged yet."]
+        return ["No autoresearch experiments logged yet."]
     latest_ts = rows[-1].get("timestamp", "")[:10]
     latest_batch = [r for r in rows if r.get("timestamp", "").startswith(latest_ts)][-3:]
     bullets = []
@@ -151,33 +164,33 @@ def render_1y_svg_chart(
 
 
 def render_bakeoff_svg(winner: dict) -> str:
-    """Render a dark-mode inline SVG diagram explaining the Strategy Bake-Off & Jed pipeline (How It Works page)."""
-    strat = html.escape(winner.get("strategy_name", "Winning Strategy"))
-    mae = winner.get("walk_forward_mae_pct", "N/A")
+    """Render a dark-mode inline SVG diagram explaining the Karpathy Autoresearch & Jed pipeline (How It Works page)."""
+    strat = html.escape(winner.get("strategy_name", "train.py"))
+    score = winner.get("score", "—")
     return f"""<svg viewBox="0 0 880 140" style="width:100%; height:auto; background:#0d1117; border:1px solid #30363d; border-radius:8px;">
   <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#3fb950"/></marker></defs>
   <rect x="16" y="25" width="150" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
   <text x="91" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">1. Jed's Cashflow</text>
   <text x="91" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">$100k Inheritance</text>
-  <text x="91" y="90" text-anchor="middle" font-size="11" fill="#8b949e">+ Daily Plumber Wage</text>
+  <text x="91" y="90" text-anchor="middle" font-size="11" fill="#8b949e">+ $2,000/mo Income</text>
   <line x1="166" y1="68" x2="196" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
   <rect x="200" y="25" width="160" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
-  <text x="280" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">2. Dated Facts</text>
-  <text x="280" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">FCF, Debt, EV/EBITDA</text>
-  <text x="280" y="90" text-anchor="middle" font-size="11" fill="#8b949e">+ 2Y Prices &amp; SEC Filings</text>
+  <text x="280" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">2. Market Universe</text>
+  <text x="280" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">Stocks &amp; Sector ETFs</text>
+  <text x="280" y="90" text-anchor="middle" font-size="11" fill="#8b949e">Owned by train.py</text>
   <line x1="360" y1="68" x2="390" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
   <rect x="394" y="25" width="175" height="86" rx="8" fill="#12261e" stroke="#3fb950" stroke-width="2"/>
-  <text x="481" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">3. Strategy Bake-Off</text>
-  <text x="481" y="69" text-anchor="middle" font-size="10.5" fill="#e6edf3">Rolling Walk-Forward Test</text>
-  <text x="481" y="87" text-anchor="middle" font-size="10" fill="#3fb950">Winner: {strat[:22]}</text>
-  <text x="481" y="102" text-anchor="middle" font-size="10" fill="#8b949e">(Rolling MAE: {mae}%)</text>
+  <text x="481" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">3. Karpathy Autoresearch</text>
+  <text x="481" y="69" text-anchor="middle" font-size="10.5" fill="#e6edf3">train.py + eval_harness.py</text>
+  <text x="481" y="87" text-anchor="middle" font-size="10" fill="#3fb950">Active: {strat[:22]}</text>
+  <text x="481" y="102" text-anchor="middle" font-size="10" fill="#8b949e">(OOS Score: {score})</text>
   <line x1="569" y1="68" x2="599" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
   <rect x="603" y="25" width="130" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
   <text x="668" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">4. Decide &amp; Log</text>
-  <text x="668" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">Trade or Hold Cash</text>
+  <text x="668" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">Stock, ETF, or Cash</text>
   <text x="668" y="90" text-anchor="middle" font-size="11" fill="#8b949e">Log Every Run</text>
   <line x1="733" y1="68" x2="758" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
@@ -436,7 +449,7 @@ def _render_how_it_works_md(
         "keeps improvements (reverting losers), and logs research notes to `data/research_notes.jsonl` and `data/results.tsv`. "
         "Jed can pick any stock or ETF (including `SPY`) or hold cash, speaking in plumber talk on the front page.",
         "",
-        "### Latest Autoresearch & Bake-Off Results",
+        "### Latest Autoresearch Results",
         *[f"- {b}" for b in adjustments],
         "",
         "## 3. Jed's Research Log (Every Run, Trade or Hold)",

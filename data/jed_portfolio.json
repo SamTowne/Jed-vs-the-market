@@ -1,0 +1,85 @@
+{
+  "start_date": "2026-12-24",
+  "last_updated": "2026-12-24",
+  "last_trade_date": "2026-12-24",
+  "total_contributed": 100000.0,
+  "cash": 2240.0,
+  "holdings": {
+    "SNDK": {
+      "shares": 242.747638,
+      "avg_cost": 90.63
+    },
+    "SPY": {
+      "shares": 20.30938,
+      "avg_cost": 738.57
+    },
+    "GPK": {
+      "shares": 949.120304,
+      "avg_cost": 10.52
+    },
+    "MRVL": {
+      "shares": 59.293106,
+      "avg_cost": 163.09
+    },
+    "AVAV": {
+      "shares": 67.226277,
+      "avg_cost": 137.0
+    },
+    "COIN": {
+      "shares": 83.391038,
+      "avg_cost": 101.09
+    },
+    "VICR": {
+      "shares": 61.386288,
+      "avg_cost": 132.44
+    },
+    "SMTC": {
+      "shares": 68.413265,
+      "avg_cost": 114.89
+    },
+    "TER": {
+      "shares": 33.334819,
+      "avg_cost": 224.39
+    }
+  },
+  "shadow_indexes": {
+    "SPY": 135.372952,
+    "QQQ": 146.599622,
+    "DIA": 198.902061
+  },
+  "history": [
+    {
+      "date": "2026-12-24",
+      "monthly_contribution": 2000.0,
+      "period_deposit": 0.0,
+      "total_contributed": 100000.0,
+      "cash": 2240.0,
+      "cash_pct": 2.2,
+      "jed_value": 100000.0,
+      "jed_return_pct": 0.0,
+      "benchmarks": {
+        "SPY": {
+          "value": 100000.0,
+          "return_pct": 0.0,
+          "alpha_vs_jed_pct": 0.0,
+          "diff_dollars": 0.0
+        },
+        "QQQ": {
+          "value": 100000.0,
+          "return_pct": 0.0,
+          "alpha_vs_jed_pct": 0.0,
+          "diff_dollars": 0.0
+        },
+        "DIA": {
+          "value": 100000.0,
+          "return_pct": 0.0,
+          "alpha_vs_jed_pct": 0.0,
+          "diff_dollars": 0.0
+        }
+      },
+      "today_summary": "Today: bought SNDK, SPY, GPK, MRVL, AVAV, COIN, VICR, SMTC, TER.",
+      "jed_line": "Bought a bunch, left enough for my next pipe fix.",
+      "research_note": "Reviewed 9 tickers on 2026-12-24 (top 3Y model upside is COIN (+36.6% to $138.04 from $101.09)). Executed: BUY SNDK ($22,000), BUY SPY ($15,000), BUY GPK ($9,980), BUY MRVL ($9,670), BUY AVAV ($9,210), BUY COIN ($8,430), BUY VICR ($8,130), BUY SMTC ($7,860), BUY TER ($7,480)."
+    }
+  ]
+}

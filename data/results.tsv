@@ -1,0 +1,4 @@
+date	commit	status	score	excess_pct	beat_spy_pct	loc	strategy_name	hypothesis
+2026-12-24	6fb39aa	discard	-2.637	-1.431	43.5	336	StockAlphaNet+RankBoost	Boosting rank correlation loss weight to prioritize better asset ranking, which could enhance excess returns relative to SPY.
+2026-12-24	6fb39aa	discard	-3.3871	-0.37	47.8	336	StockAlphaNet+HigherSoftcap	Increasing the output softcap allows the model to predict higher weights for top-performing assets, potentially enhancing excess returns relative to SPY through more aggressive por
+2026-12-24	6fb39aa	discard	-2.2069	-0.524	43.5	336	StockAlphaNet+AggressiveAllocation	Allowing higher allocation to top-performing assets by increasing max_single_weight to 0.25, which could enhance excess returns relative to SPY through more aggressive portfolio co

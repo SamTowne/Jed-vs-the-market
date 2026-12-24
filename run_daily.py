@@ -172,7 +172,7 @@ def main() -> None:
                     data_dir=data_dir,
                     dataset=ds,
                     llm_cfg=llm_cfg,
-                    autoresearch_cfg=autoresearch_cfg,
+                    **autoresearch_cfg,
                     run_date=run_date,
                     model_path=model_path,
                     program_path=program_path,

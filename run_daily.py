@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Daily runner for Jed vs. The Market: fetch, strategy bake-off, decide & log, render scoreboard, and alert selectively."""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import subprocess
+from pathlib import Path
+
+from src.autoresearch import generate_tear_sheet_and_predictions, run_strategy_bakeoff
+from src.data_fetch import fetch_ticker_bundle
+from src.jed import BENCHMARKS, fetch_benchmark_prices, update_jed_portfolio
+from src.ledger import append_predictions, evaluate_accuracy_matrix
+from src.publish import render_all
+
+ROOT = Path(__file__).resolve().parent
+WEEKLY_RECAP_WEEKDAY = 6  # Sunday (0=Mon .. 6=Sun)
+
+
+def should_publish_release(
+    jed: dict,
+    run_date: str,
+    force_release: bool = False,
+    weekly_recap_weekday: int = WEEKLY_RECAP_WEEKDAY,
+) -> tuple[bool, list[str]]:
+    """Alert via GitHub Release only on trades, SPY lead changes, or the weekly recap day."""
+    reasons: list[str] = []
+    if jed.get("today_trades"):
+        reasons.append("trade")
+    if jed.get("lead_changed"):
+        reasons.append("lead_change")
+    if dt.date.fromisoformat(run_date).weekday() == weekly_recap_weekday:
+        reasons.append("weekly_recap")
+    if force_release and not reasons:
+        reasons.append("forced")
+    return bool(reasons), reasons
+
+
+def _release_title_for_reasons(run_date: str, reasons: list[str]) -> str:
+    if reasons == ["weekly_recap"]:
+        return f"Jed Weekly Recap — {run_date}"
+    labels = []
+    if "trade" in reasons:
+        labels.append("Trade")
+    if "lead_change" in reasons:
+        labels.append("Lead Change")
+    if "weekly_recap" in reasons:
+        labels.append("Weekly Recap")
+    tag_str = " + ".join(labels) if labels else "Update"
+    return f"Jed Alert ({tag_str}) — {run_date}"
+
+
+def publish_to_github(
+    run_date: str,
+    digest_md: Path,
+    digest_pdf: Path,
+    extra_assets: list[Path],
+    jed: dict | None = None,
+    force_release: bool = False,
+) -> bool:
+    """Commit and push daily live scoreboard & research log; cut a Release alert only for trades, lead changes, or weekly recap."""
+    subprocess.run(["git", "add", "."], cwd=str(ROOT), check=True)
+    diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(ROOT))
+    if diff.returncode != 0:
+        subprocess.run(["git", "commit", "-m", f"Jed daily log ({run_date})"], cwd=str(ROOT), check=True)
+    subprocess.run(["git", "push", "-u", "origin", "main"], cwd=str(ROOT), check=True)
+
+    alert, reasons = should_publish_release(jed or {}, run_date, force_release=force_release)
+    if not alert:
+        print(f"Quiet day ({run_date}): dashboard and research log updated, no release alert sent.")
+        return False
+
+    recap_md = ROOT / "out" / "weekly_recap.md"
+    notes_file = recap_md if (reasons == ["weekly_recap"] and recap_md.exists()) else digest_md
+    title = _release_title_for_reasons(run_date, reasons)
+
+    tag = f"Jed-Market-{run_date}"
+    assets = [str(p) for p in [digest_pdf, digest_md, recap_md, *extra_assets] if p.exists()]
+    exists = subprocess.run(["gh", "release", "view", tag], cwd=str(ROOT), capture_output=True)
+    if exists.returncode == 0:
+        subprocess.run(["gh", "release", "upload", tag, "--clobber", *assets], cwd=str(ROOT), check=True)
+    else:
+        subprocess.run(
+            [
+                "gh", "release", "create", tag,
+                "--title", title,
+                "--notes-file", str(notes_file),
+                *assets,
+            ],
+            cwd=str(ROOT),
+            check=True,
+        )
+    return True
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run Jed vs. The Market daily update.")
+    parser.add_argument("--publish", action="store_true", help="Commit, push to main, and alert on trades/lead changes/weekly recap.")
+    parser.add_argument("--force-release", action="store_true", help="Force a GitHub Release alert even on a quiet day.")
+    args = parser.parse_args()
+
+    cfg = json.loads((ROOT / "watchlist.json").read_text(encoding="utf-8"))
+    data_dir = ROOT / "data"
+    run_date = dt.date.today().isoformat()
+    llm_cfg = cfg["llm"]
+    model_label = f"{llm_cfg.get('provider', 'ollama')}:{llm_cfg.get('model', 'qwen3:8b')}"
+
+    bundles = [
+        fetch_ticker_bundle(t, cfg.get("sec_user_agent", "JedVsTheMarket/1.0 (research@example.com)"), data_dir)
+        for t in cfg["tickers"]
+    ]
+    winner = run_strategy_bakeoff(bundles, data_dir)
+
+    items = []
+    current_prices = {}
+    for b in bundles:
+        analysis = generate_tear_sheet_and_predictions(b, winner, cfg["horizons_days"], llm_cfg, as_of_date=run_date)
+        if b["price"] is not None:
+            current_prices[b["ticker"]] = b["price"]
+            append_predictions(
+                data_dir=data_dir,
+                run_date=run_date,
+                ticker=b["ticker"],
+                current_price=b["price"],
+                predictions=analysis["predictions"],
+                horizons_days=cfg["horizons_days"],
+                model_label=model_label,
+                strategy_id=winner["strategy_id"],
+            )
+        items.append({"bundle": b, "analysis": analysis})
+
+    bench_prices = fetch_benchmark_prices(cfg.get("benchmarks", BENCHMARKS))
+    jed = update_jed_portfolio(
+        data_dir,
+        run_date,
+        items,
+        bench_prices,
+        llm_cfg=llm_cfg,
+        model_label=model_label,
+        winner=winner,
+    )
+    matrix = evaluate_accuracy_matrix(data_dir, current_prices, run_date)
+    digest_md, html_path, pdf_path = render_all(ROOT, run_date, model_label, winner, items, matrix, jed)
+    print(f"Generated {digest_md}, {html_path}, {pdf_path}")
+
+    if args.publish:
+        publish_to_github(
+            run_date,
+            digest_md,
+            pdf_path,
+            [data_dir / "predictions.jsonl", data_dir / "jed_portfolio.json", data_dir / "jed_log.jsonl"],
+            jed=jed,
+            force_release=args.force_release,
+        )
+
+
+if __name__ == "__main__":
+    main()

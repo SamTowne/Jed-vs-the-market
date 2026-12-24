@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.st.jed-vs-the-market</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/st/repos/Jed-vs-the-market/.venv/bin/python</string>
+        <string>/Users/st/repos/Jed-vs-the-market/run_daily.py</string>
+        <string>--publish</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/st/repos/Jed-vs-the-market</string>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>5</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/st/Library/Logs/jed-vs-the-market.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/st/Library/Logs/jed-vs-the-market.error.log</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/Users/st/.pyenv/shims:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+</dict>
+</plist>

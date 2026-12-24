@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jed vs. The Market &middot; Day 0</title>
+<style>
+  @page { size: letter; margin: 0.5in; }
+  :root { --bg:#0d1117; --card:#161b22; --text:#e6edf3; --muted:#8b949e; --border:#30363d; --accent:#3fb950; --danger:#f85149; --blue:#58a6ff; }
+  body { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); margin:0; padding:24px; font-size:14px; line-height:1.45; }
+  .wrap { max-width:760px; margin:0 auto; }
+  a { color:var(--blue); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .scoreboard { background:linear-gradient(135deg, #121c18 0%, #161b22 65%); border:1px solid var(--accent); border-radius:14px; padding:22px; margin-bottom:16px; }
+  .kicker { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  .score-line { display:flex; align-items:baseline; flex-wrap:wrap; gap:12px; margin:6px 0 12px; }
+  .jed-num { font-size:30px; font-weight:800; letter-spacing:-0.02em; }
+  .spy-num { font-size:18px; color:var(--muted); font-weight:600; }
+  .lead-pill { font-size:15px; font-weight:800; padding:4px 10px; border-radius:999px; }
+  .lead-up { background:#122e1c; color:#3fb950; border:1px solid #2ea043; }
+  .lead-down { background:#2d1517; color:#f85149; border:1px solid #da3633; }
+  .lead-flat { background:#21262d; color:#e6edf3; border:1px solid #30363d; }
+  .voice { font-size:15.5px; margin:8px 0 14px; color:#f0f6fc; }
+  .voice em { color:#d2f4da; font-style:italic; }
+  .streak-row { display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-size:13px; color:var(--muted); }
+  .squares { display:inline-flex; gap:3px; font-size:16px; line-height:1; }
+  .streak-text { font-weight:700; color:var(--text); }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:16px; }
+  h2 { margin:0 0 10px; font-size:15px; color:var(--accent); }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { padding:9px 10px; border-bottom:1px solid var(--border); text-align:left; }
+  th { font-size:11px; text-transform:uppercase; color:var(--muted); }
+  th.num, td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .total-row { background:#0d1117; }
+  .pos { color:var(--accent); font-weight:600; }
+  .neg { color:var(--danger); font-weight:600; }
+  .sub { font-size:12px; color:var(--muted); }
+  details { margin-top:10px; background:#0d1117; border:1px solid var(--border); border-radius:8px; padding:10px 12px; }
+  summary { cursor:pointer; font-weight:600; color:var(--blue); font-size:13px; }
+  details ul { margin:8px 0 2px; padding-left:18px; }
+  details li { margin-bottom:6px; }
+  .tuck table { margin-top:8px; }
+  .grade-box { display:flex; align-items:center; gap:16px; border-left:5px solid var(--accent); }
+  .grade-letter { font-size:38px; font-weight:800; color:var(--accent); min-width:52px; text-align:center; background:#12261e; border:1px solid var(--accent); border-radius:10px; padding:6px 12px; }
+  .footer { text-align:center; font-size:12px; color:var(--muted); margin-top:14px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="scoreboard">
+    <div class="kicker">
+      <span>&#9889; JED vs. THE MARKET &middot; DAY 0</span>
+      <a href="how-it-works.html">How it works &rarr;</a>
+    </div>
+    <div class="score-line">
+      <span class="jed-num">&#128295; Jed $100,000</span>
+      <span class="spy-num">&middot; SPY $100,000</span>
+      <span class="lead-pill lead-flat">Tied</span>
+    </div>
+    <div class="voice">
+      Ready for Day 1. <em>&ldquo;Uncle&#x27;s check just cleared. Toolbox is packed and waiting for the opening bell.&rdquo;</em>
+    </div>
+    <div class="streak-row">
+      <span class="squares"><span class='sq sq-t' title='2026-12-23: Tied'>⬜</span></span>
+      <span class="streak-text">Starting line — tied with SPY</span>
+      <span>&middot; one square per day: beat SPY or not</span>
+    </div>
+    <details>
+      <summary>Tap for today's research log &amp; analyst reasoning</summary>
+      <ul><li><b>Research Log (2026-12-23)</b><div class='sub'>Fresh start initialized. Run python3 run_daily.py to execute Day 1 research and log Jed&#x27;s first entry.</div></li></ul>
+    </details>
+  </div>
+
+  <div class="panel">
+    <h2>Jed vs. SPY &middot; Since 2026-12-23</h2>
+    <div class='sub'>Portfolio chart will populate after Day 1 runs.</div>
+    <details class='tuck'><summary>Other indexes (QQQ, DIA)</summary><table><thead><tr><th>Index</th><th class='num'>Value</th><th class='num'>Jed vs. Index</th></tr></thead><tbody><tr><td>QQQ</td><td class='num'>$100,000</td><td class='num'>+$0</td></tr><tr><td>DIA</td><td class='num'>$100,000</td><td class='num'>+$0</td></tr></tbody></table></details>
+  </div>
+
+  <div class="panel">
+    <h2>Jed's Toolbox</h2>
+    <table>
+      <thead><tr><th>Position</th><th class="num">Value</th><th class="num">Gain / Loss</th></tr></thead>
+      <tbody><tr><td><b>Cash</b></td><td class='num'>$100,000</td><td class='num sub'>100% cash</td></tr><tr class='total-row'><td><strong>Total</strong></td><td class='num'><strong>$100,000</strong></td><td class='num'><strong>+$0</strong></td></tr></tbody>
+    </table>
+    <div class="sub" style="margin-top:8px;">Exact share counts, average cost, plumber wage math, and full research log live on <a href="how-it-works.html">How it works</a>.</div>
+  </div>
+
+  
+
+  <div class="footer">
+    Updated 2026-12-23 &middot; <a href="how-it-works.html">How it works</a> &middot;
+    <a href="https://github.com/SamTowne/Jed-vs-the-market/releases">Releases</a><br/>
+    NOT FINANCIAL ADVICE: Jed is a simulation and an open-source experiment. Do not bet your plumbing money based on a local LLM.
+  </div>
+</div>
+</body>
+</html>

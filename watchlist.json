@@ -1,0 +1,18 @@
+{
+  "name": "Jed vs. The Market",
+  "tickers": ["NVDA", "GOOGL", "AMZN", "AVGO", "VST"],
+  "benchmarks": ["SPY", "QQQ", "DIA"],
+  "horizons_days": {
+    "3m": 90,
+    "6m": 180,
+    "12m": 365,
+    "3y": 1095
+  },
+  "llm": {
+    "provider": "ollama",
+    "model": "qwen3:8b",
+    "base_url": "http://localhost:11434",
+    "api_key_env": ""
+  },
+  "sec_user_agent": "JedVsTheMarket/1.0 (research@example.com)"
+}

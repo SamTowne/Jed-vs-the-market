@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How It Works &middot; Jed vs. The Market</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --text:#e6edf3; --muted:#8b949e; --border:#30363d; --accent:#3fb950; }
+  body { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); margin:0; padding:24px; font-size:13.5px; line-height:1.5; }
+  .wrap { max-width:940px; margin:0 auto; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; font-size:13px; }
+  a { color:#58a6ff; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px; margin-bottom:16px; }
+  h1 { margin:0 0 8px; font-size:22px; color:var(--accent); }
+  h2 { margin:0 0 10px; font-size:15.5px; color:var(--accent); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin:12px 0; }
+  .stats div { background:#0d1117; border:1px solid var(--border); border-radius:6px; padding:10px 12px; }
+  .stats span { display:block; font-size:10.5px; text-transform:uppercase; color:var(--muted); }
+  .stats b { font-size:15px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:10px; }
+  th, td { padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; }
+  th { background:#0d1117; font-size:11px; text-transform:uppercase; color:var(--muted); }
+  th.num, td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .sub { font-size:11.5px; color:var(--muted); }
+  ul { margin:6px 0 8px; padding-left:18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="index.html">&larr; Back to Scoreboard</a>
+    <span class="sub">Day 0 &middot; Updated 2026-12-23 &middot; Model: <code>ollama:qwen3:8b</code></span>
+  </div>
+
+  <div class="panel">
+    <h1>How Jed vs. The Market Works</h1>
+    <p style="margin:0 0 10px; color:var(--muted);">A mid-level plumber puts his $100,000 inheritance up against the S&amp;P 500 (SPY)—adding his daily wage, choosing freely whether to invest or hold cash, and logging every research run in public git.</p>
+    <div class="stats">
+      <div><span>Plumber Salary</span><b>$65,000/yr</b></div>
+      <div><span>Daily Wage Deposit</span><b>$178.08/day</b></div>
+      <div><span>Total Contributed</span><b>$100,000.00</b></div>
+      <div><span>Cash Held (Optional)</span><b>$100,000.00 (100.0%)</b></div>
+    </div>
+    <div class="sub">Report Card: Unlocks on Day 30 (Day 0 of 30) &middot; Alerts fire only on trades, SPY lead changes, or the weekly recap.</div>
+  </div>
+
+  <div class="panel">
+    <h2>Strategy Bake-Off Pipeline</h2>
+    <p class="sub" style="margin:0 0 10px;">Called a <b>Strategy Bake-Off</b> (not autoresearch) until it generates brand-new hypotheses. Three explicit value formulas are scored across rolling historical out-of-sample windows; the LLM can trade or hold cash as it chooses and logs every research run.</p>
+    <svg viewBox="0 0 880 140" style="width:100%; height:auto; background:#0d1117; border:1px solid #30363d; border-radius:8px;">
+  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#3fb950"/></marker></defs>
+  <rect x="16" y="25" width="150" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="91" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">1. Jed's Cashflow</text>
+  <text x="91" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">$100k Inheritance</text>
+  <text x="91" y="90" text-anchor="middle" font-size="11" fill="#8b949e">+ Daily Plumber Wage</text>
+  <line x1="166" y1="68" x2="196" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="200" y="25" width="160" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="280" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">2. Dated Facts</text>
+  <text x="280" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">FCF, Debt, EV/EBITDA</text>
+  <text x="280" y="90" text-anchor="middle" font-size="11" fill="#8b949e">+ 2Y Prices &amp; SEC Filings</text>
+  <line x1="360" y1="68" x2="390" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="394" y="25" width="175" height="86" rx="8" fill="#12261e" stroke="#3fb950" stroke-width="2"/>
+  <text x="481" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">3. Strategy Bake-Off</text>
+  <text x="481" y="69" text-anchor="middle" font-size="10.5" fill="#e6edf3">Rolling Walk-Forward Test</text>
+  <text x="481" y="87" text-anchor="middle" font-size="10" fill="#3fb950">Winner: Pending First Bake-Off</text>
+  <text x="481" y="102" text-anchor="middle" font-size="10" fill="#8b949e">(Rolling MAE: —%)</text>
+  <line x1="569" y1="68" x2="599" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="603" y="25" width="130" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="668" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">4. Decide &amp; Log</text>
+  <text x="668" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">Trade or Hold Cash</text>
+  <text x="668" y="90" text-anchor="middle" font-size="11" fill="#8b949e">Log Every Run</text>
+  <line x1="733" y1="68" x2="758" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="762" y="25" width="102" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="813" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">5. Scoreboard</text>
+  <text x="813" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">Jed vs. SPY</text>
+  <text x="813" y="90" text-anchor="middle" font-size="11" fill="#8b949e">Dollars &amp; Streaks</text>
+</svg>
+    <ul style="margin-top:12px;"><li>No strategy bake-off runs logged yet.</li></ul>
+  </div>
+
+  <div class="panel">
+    <h2>Jed's Research Log (Every Run)</h2>
+    <ul><li><code>2026-12-23</code> (Day 0) <b>Ready for Day 1.</b> <em>&ldquo;Uncle&#x27;s check just cleared. Toolbox is packed and waiting for the opening bell.&rdquo;</em><div class='sub' style='margin:2px 0 6px;'>Fresh start initialized. Waiting for first live run_daily.py execution.</div></li></ul>
+  </div>
+
+  <div class="panel">
+    <h2>All Benchmarks (SPY, QQQ, DIA) &mdash; Since 2026-12-23</h2>
+    <div class='sub'>Portfolio chart will populate after Day 1 runs.</div>
+    <table>
+      <thead><tr><th>Account / Index</th><th class="num">Value</th><th class="num">Return</th><th class="num">vs. Jed ($)</th></tr></thead>
+      <tbody><tr><td><strong>Jed's Portfolio</strong></td><td class='num'><b>$100,000.00</b></td><td class='num'><b>+0.00%</b></td><td class='num'>&mdash;</td></tr><tr><td>SPY (Same Deposits)</td><td class='num'>$100,000.00</td><td class='num'>+0.00%</td><td class='num'>+$0.00</td></tr><tr><td>QQQ (Same Deposits)</td><td class='num'>$100,000.00</td><td class='num'>+0.00%</td><td class='num'>+$0.00</td></tr><tr><td>DIA (Same Deposits)</td><td class='num'>$100,000.00</td><td class='num'>+0.00%</td><td class='num'>+$0.00</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Detailed Holdings Ledger (Shares &amp; Avg Cost)</h2>
+    <table>
+      <thead><tr><th>Holding</th><th class="num">Shares</th><th class="num">Avg Cost</th><th class="num">Current</th><th class="num">Value</th><th class="num">P&amp;L</th></tr></thead>
+      <tbody><tr><td><b>CASH (USD)</b></td><td class='num'>&mdash;</td><td class='num'>$1.00</td><td class='num'>$1.00</td><td class='num'>$100,000.00 (100.0%)</td><td class='num'>&mdash;</td></tr><tr style='background:#0d1117;'><td><strong>TOTAL</strong></td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'><strong>$100,000.00</strong></td><td class='num'><strong>+0.00%</strong></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Recent Trade History (Last 15)</h2>
+    <ul><li>No trades logged yet.</li></ul>
+    <div class="sub">Prediction Ledger: 0 matured &middot; 0 in-flight &middot; <a href="https://github.com/SamTowne/Jed-vs-the-market/releases">GitHub Releases</a></div>
+  </div>
+</div>
+</body>
+</html>

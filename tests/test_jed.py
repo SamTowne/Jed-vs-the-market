@@ -2,17 +2,15 @@ import json
 from unittest.mock import patch
 
 from src.jed import (
-    ANNUAL_WAGE_GROWTH,
-    BASE_ANNUAL_SALARY,
     GRADE_MIN_DAYS,
     INITIAL_INHERITANCE,
-    annual_salary_on,
+    MONTHLY_CONTRIBUTION,
     build_daily_squares,
     compute_jed_grade,
     compute_spy_streak,
-    daily_budget_on,
     detect_lead_change,
     generate_jed_daily_line,
+    monthly_deposit_between,
     update_jed_portfolio,
 )
 
@@ -28,33 +26,36 @@ def _item(ticker: str, price: float, target_3y: float) -> dict:
     }
 
 
-def test_plumber_salary_and_daily_budget_grow_with_inflation():
-    s0 = annual_salary_on("2026-01-01", "2026-01-01")
-    s1 = annual_salary_on("2026-01-01", "2027-01-01")
-    assert s0 == BASE_ANNUAL_SALARY
-    assert round(s1 / s0, 4) == round(1.0 + ANNUAL_WAGE_GROWTH, 4)
-    assert daily_budget_on("2026-01-01", "2027-01-01") > daily_budget_on("2026-01-01", "2026-01-01")
+def test_monthly_contribution_deposits_2000_on_first_of_month():
+    assert MONTHLY_CONTRIBUTION == 2000.00
+    assert monthly_deposit_between("2026-12-23", "2026-12-24") == 0.0
+    assert monthly_deposit_between("2026-12-31", "2027-01-01") == 2000.00
+    assert monthly_deposit_between("2027-01-01", "2027-01-15") == 0.0
+    assert monthly_deposit_between("2027-01-15", "2027-03-02") == 4000.00
 
 
-def test_llm_has_full_cash_discretion_and_blocks_duplicate_same_day_batch(tmp_path):
+def test_llm_has_full_cash_discretion_monthly_deposit_and_dynamic_etf_picks(tmp_path):
     items = [
         _item("NVDA", 100.0, 150.0),
         _item("GOOGL", 200.0, 260.0),
-        _item("AMZN", 270.0, 295.0),
     ]
     bench = {"SPY": 500.0, "QQQ": 400.0, "DIA": 400.0}
 
-    # Day 1: LLM can freely deploy 100% of cash (no mandatory cash reserve)
-    llm_all_in = json.dumps({
-        "research_note": "Reviewed NVDA and GOOGL; putting full Day-1 stake into NVDA.",
-        "trades": [{"action": "BUY", "ticker": "NVDA", "amount": 100178.08, "reason": "Highest tested 3Y upside."}],
+    # Day 1 (Dec 23): $100k inheritance, LLM can buy SPY + NVDA (dynamic ETF/stock picks)
+    llm_day1 = json.dumps({
+        "research_note": "Reviewed NVDA and SPY; splitting Day-1 stake between NVDA and SPY.",
+        "trades": [
+            {"action": "BUY", "ticker": "NVDA", "amount": 50000.0, "reason": "Strong FCF growth."},
+            {"action": "BUY", "ticker": "SPY", "amount": 50000.0, "reason": "Broad market anchor."},
+        ],
     })
-    with patch("src.jed.call_llm", return_value=llm_all_in):
+    with patch("src.jed.call_llm", return_value=llm_day1):
         day1 = update_jed_portfolio(tmp_path, "2026-12-23", items, bench, llm_cfg={"provider": "ollama"})
 
-    assert day1["total_contributed"] > INITIAL_INHERITANCE
-    assert len(day1["new_trades"]) == 1
-    assert day1["cash"] < 1.0  # Allowed to deploy down to ~$0 when LLM chooses
+    assert day1["total_contributed"] == INITIAL_INHERITANCE
+    assert len(day1["new_trades"]) == 2
+    assert {h["ticker"] for h in day1["holdings"]} == {"NVDA", "SPY"}
+    assert day1["cash"] < 1.0
     assert day1["grade"]["pending"] is True
     assert day1["grade"]["letter"] is None
 
@@ -66,6 +67,16 @@ def test_llm_has_full_cash_discretion_and_blocks_duplicate_same_day_batch(tmp_pa
 
     rerun = update_jed_portfolio(tmp_path, "2026-12-23", items, bench, llm_cfg={"provider": "ollama"})
     assert rerun["new_trades"] == []
+
+    # Jan 1: $2,000 monthly deposit lands in both Jed and SPY shadow index
+    llm_jan1 = json.dumps({
+        "research_note": "Jan 1 $2,000 deposit landed; holding cash for now.",
+        "trades": [],
+    })
+    with patch("src.jed.call_llm", return_value=llm_jan1):
+        jan1 = update_jed_portfolio(tmp_path, "2027-01-01", items, bench, llm_cfg={"provider": "ollama"})
+    assert jan1["total_contributed"] == INITIAL_INHERITANCE + 2000.00
+    assert jan1["cash"] == 2000.00
 
 
 def test_every_research_run_writes_a_log_entry_even_when_no_trade(tmp_path):
@@ -97,7 +108,7 @@ def test_every_research_run_writes_a_log_entry_even_when_no_trade(tmp_path):
         day2 = update_jed_portfolio(tmp_path, "2026-12-24", items, bench, llm_cfg={"provider": "ollama"}, winner=winner)
 
     assert len(day2["today_trades"]) == 1
-    assert day2["cash"] > 50000.0
+    assert day2["cash"] == 50000.0
 
     # Verify jed_log.jsonl has BOTH days logged (quiet Day 1 + active Day 2)
     log_lines = [json.loads(l) for l in (tmp_path / "jed_log.jsonl").read_text().strip().splitlines()]

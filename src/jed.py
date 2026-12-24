@@ -14,9 +14,7 @@ from src.llm import call_llm, extract_json
 
 # Codified financial rules for Jed (mid-level U.S. plumber)
 INITIAL_INHERITANCE = 100_000.00   # Uncle's gift on Day 1
-BASE_ANNUAL_SALARY = 65_000.00     # Average mid-level U.S. plumber salary
-ANNUAL_WAGE_GROWTH = 0.032         # 3.2% annual wage/inflation adjustment
-DAYS_PER_YEAR = 365.0
+MONTHLY_CONTRIBUTION = 2_000.00    # $2,000/month income deposited on the 1st of each month
 MAX_TX_BATCHES_PER_DAY = 1         # At most one set of transactions per day
 GRADE_MIN_DAYS = 30                # Hold letter grade until Day 30 (early days are noise)
 BENCHMARKS = ["SPY", "QQQ", "DIA"]
@@ -34,35 +32,49 @@ _IDLE_PLUMBER_LINES = [
 ]
 
 
-def annual_salary_on(start_date: str, current_date: str) -> float:
-    """Compute Jed's inflation/wage-adjusted annual plumber salary on current_date."""
-    d0 = dt.date.fromisoformat(start_date)
+def monthly_deposit_between(last_date: str, current_date: str) -> float:
+    """Count $2,000 monthly contributions for each 1st-of-month strictly after last_date up to current_date."""
+    d0 = dt.date.fromisoformat(last_date)
     d1 = dt.date.fromisoformat(current_date)
-    elapsed_days = max(0, (d1 - d0).days)
-    return BASE_ANNUAL_SALARY * ((1.0 + ANNUAL_WAGE_GROWTH) ** (elapsed_days / DAYS_PER_YEAR))
+    if d1 <= d0:
+        return 0.0
+    count = 0
+    year, month = d0.year, d0.month
+    while True:
+        month += 1
+        if month > 12:
+            month = 1
+            year += 1
+        first_of_month = dt.date(year, month, 1)
+        if first_of_month > d1:
+            break
+        if first_of_month > d0:
+            count += 1
+    return round(count * MONTHLY_CONTRIBUTION, 2)
 
 
-def daily_budget_on(start_date: str, current_date: str) -> float:
-    """Compute Jed's per-day investment budget (yearly earnings / 365)."""
-    return round(annual_salary_on(start_date, current_date) / DAYS_PER_YEAR, 2)
+def fetch_spot_price(ticker: str) -> float | None:
+    """Fetch the latest market price for any stock or ETF ticker."""
+    try:
+        t = yf.Ticker(ticker)
+        info = t.info or {}
+        p = info.get("currentPrice") or info.get("regularMarketPrice")
+        if p is None:
+            hist = t.history(period="5d")
+            if hist is not None and not hist.empty:
+                p = float(hist["Close"].iloc[-1])
+        return float(p) if p is not None and float(p) > 0 else None
+    except Exception:
+        return None
 
 
 def fetch_benchmark_prices(benchmarks: list[str] = BENCHMARKS) -> dict[str, float]:
     """Fetch current prices for SPY, QQQ, DIA."""
     prices = {}
     for sym in benchmarks:
-        try:
-            t = yf.Ticker(sym)
-            info = t.info or {}
-            p = info.get("currentPrice") or info.get("regularMarketPrice")
-            if p is None:
-                hist = t.history(period="5d")
-                if hist is not None and not hist.empty:
-                    p = float(hist["Close"].iloc[-1])
-            if p is not None:
-                prices[sym] = float(p)
-        except Exception:
-            pass
+        p = fetch_spot_price(sym)
+        if p is not None:
+            prices[sym] = p
     return prices
 
 
@@ -103,9 +115,12 @@ def _validated_trade_reason(
 def decide_daily_trades(
     state: dict,
     items: list[dict],
-    daily_deposit: float,
+    period_deposit: float,
     llm_cfg: dict | None,
     as_of_date: str | None = None,
+    benchmark_prices: dict[str, float] | None = None,
+    price_lookup=None,
+    autoresearch_notes: list[dict] | None = None,
 ) -> tuple[list[dict], str]:
     """Decide at most one batch of BUY/SELL orders (or hold) and return (orders, research_note)."""
     as_of = as_of_date or state.get("last_updated") or dt.date.today().isoformat()
@@ -114,7 +129,11 @@ def decide_daily_trades(
         for it in items
         if it["bundle"].get("price") and float(it["bundle"]["price"]) > 0
     }
+    for sym, px in (benchmark_prices or {}).items():
+        if px and float(px) > 0 and sym not in price_map:
+            price_map[sym] = float(px)
     item_by_ticker = {it["bundle"]["ticker"]: it for it in items}
+    lookup_fn = price_lookup or fetch_spot_price
 
     ranked = []
     for it in items:
@@ -139,14 +158,20 @@ def decide_daily_trades(
             }
             for up, t, px, t3y, reason in ranked
         ]
+        ar_brief = [
+            {"date": n.get("date"), "status": n.get("status"), "note": n.get("research_note")}
+            for n in (autoresearch_notes or [])[-3:]
+        ]
         prompt = f"""You are Jed's disciplined long-term value portfolio manager.
 As-of Date: {as_of}
 Rules:
-- Available cash: ${state['cash']:.2f} (includes today's ${daily_deposit:.2f} deposit).
+- Available cash: ${state['cash']:.2f} (includes ${period_deposit:.2f} deposited today).
 - You may deploy all available cash, part of it, or hold cash—there is no required cash balance, just never spend more cash than you have.
+- You may pick ANY valid U.S. stock or ETF (including SPY) if backed by research findings—you are not restricted to the seed watchlist.
 - You may execute AT MOST ONE batch of trades today, OR return {{"trades": []}} to do nothing.
 - Most days, doing nothing is totally fine for a long-term investor unless there is a clear bargain or rebalance need.
-- Every reason and research note MUST match the exact prices and upside numbers below—no stale years, no contradictions.
+- Every trade MUST be backed by autoresearch findings and match the exact prices below—no stale years, no contradictions.
+- Recent Autoresearch Findings: {json.dumps(ar_brief)}
 - Current holdings: {json.dumps(state['holdings'])}
 - Watchlist & tested 3Y targets: {json.dumps(candidates)}
 
@@ -165,10 +190,16 @@ Return ONLY valid JSON:
                 orders = []
                 for tr in raw_trades:
                     act = str(tr.get("action", "")).upper()
-                    t = str(tr.get("ticker", "")).upper()
+                    t = str(tr.get("ticker", "")).upper().strip()
                     amt = float(tr.get("amount", 0))
-                    if act in {"BUY", "SELL"} and t in price_map and amt > 0:
-                        px = price_map[t]
+                    if act not in {"BUY", "SELL"} or not t or amt <= 0:
+                        continue
+                    px = price_map.get(t)
+                    if px is None and t:
+                        px = lookup_fn(t)
+                        if px and px > 0:
+                            price_map[t] = float(px)
+                    if px and px > 0:
                         it = item_by_ticker.get(t)
                         t3y = float(it["analysis"]["predictions"]["3y"]["price"]) if it else px
                         upside_pct = round((t3y - px) / px * 100.0, 2) if px > 0 else 0.0
@@ -205,7 +236,7 @@ Return ONLY valid JSON:
         ]
         return orders, _default_research_note(as_of, ranked, orders, state["cash"])
 
-    spend = min(round(daily_deposit, 2), round(state["cash"], 2))
+    spend = min(round(period_deposit, 2), round(state["cash"], 2))
     if spend >= 1.0 and ranked:
         upside, t, px, _, reason = ranked[0]
         orders = [{
@@ -388,17 +419,23 @@ def update_jed_portfolio(
     llm_cfg: dict | None = None,
     model_label: str = "ollama:qwen3:8b",
     winner: dict | None = None,
+    price_lookup=None,
+    autoresearch_notes: list[dict] | None = None,
 ) -> dict:
     """Update Jed's portfolio, shadow indexes, and daily research log, enforcing max 1 trade batch/day."""
     port_path = data_dir / "jed_portfolio.json"
     trades_path = data_dir / "jed_trades.jsonl"
     data_dir.mkdir(parents=True, exist_ok=True)
+    lookup_fn = price_lookup or fetch_spot_price
 
     current_prices = {
         it["bundle"]["ticker"]: float(it["bundle"]["price"])
         for it in items
         if it["bundle"].get("price") and float(it["bundle"]["price"]) > 0
     }
+    for sym, px in (benchmark_prices or {}).items():
+        if px and float(px) > 0 and sym not in current_prices:
+            current_prices[sym] = float(px)
     item_by_ticker = {it["bundle"]["ticker"]: it for it in items}
 
     existing_trades: list[dict] = []
@@ -411,8 +448,8 @@ def update_jed_portfolio(
 
     if not port_path.exists():
         start_date = run_date
-        day1_budget = daily_budget_on(start_date, run_date)
-        total_contributed = INITIAL_INHERITANCE + day1_budget
+        period_deposit = 0.0
+        total_contributed = INITIAL_INHERITANCE
         state = {
             "start_date": start_date,
             "last_updated": run_date,
@@ -427,25 +464,18 @@ def update_jed_portfolio(
             },
             "history": [],
         }
-        daily_deposit = day1_budget
     else:
         state = json.loads(port_path.read_text(encoding="utf-8"))
         start_date = state["start_date"]
-        last_dt = dt.date.fromisoformat(state["last_updated"])
-        cur_dt = dt.date.fromisoformat(run_date)
-        days_elapsed = max(0, (cur_dt - last_dt).days)
-        daily_deposit = 0.0
-        if days_elapsed > 0:
-            for offset in range(1, days_elapsed + 1):
-                d_str = (last_dt + dt.timedelta(days=offset)).isoformat()
-                daily_deposit += daily_budget_on(start_date, d_str)
-            daily_deposit = round(daily_deposit, 2)
-            state["total_contributed"] = round(state["total_contributed"] + daily_deposit, 2)
-            state["cash"] = round(state["cash"] + daily_deposit, 2)
+        period_deposit = monthly_deposit_between(state["last_updated"], run_date)
+        if period_deposit > 0:
+            state["total_contributed"] = round(state["total_contributed"] + period_deposit, 2)
+            state["cash"] = round(state["cash"] + period_deposit, 2)
             for b, p in benchmark_prices.items():
                 if p > 0:
                     prev_shares = state["shadow_indexes"].get(b, 0.0)
-                    state["shadow_indexes"][b] = round(prev_shares + (daily_deposit / p), 6)
+                    state["shadow_indexes"][b] = round(prev_shares + (period_deposit / p), 6)
+        if run_date > state["last_updated"]:
             state["last_updated"] = run_date
 
     # Enforce MAX_TX_BATCHES_PER_DAY = 1 via BOTH last_trade_date AND jed_trades.jsonl
@@ -458,7 +488,16 @@ def update_jed_portfolio(
     new_trades = []
     research_note = ""
     if can_trade_today:
-        orders, research_note = decide_daily_trades(state, items, daily_deposit, llm_cfg, as_of_date=run_date)
+        orders, research_note = decide_daily_trades(
+            state,
+            items,
+            period_deposit,
+            llm_cfg,
+            as_of_date=run_date,
+            benchmark_prices=benchmark_prices,
+            price_lookup=lookup_fn,
+            autoresearch_notes=autoresearch_notes,
+        )
         # Execute SELLs before BUYs so freed proceeds are available for reinvestment
         ordered = sorted(orders, key=lambda o: 0 if o.get("action") == "SELL" else 1)
         for order in ordered:
@@ -547,7 +586,10 @@ def update_jed_portfolio(
     holdings_value = 0.0
     holdings_view = []
     for t, h in state["holdings"].items():
-        px = current_prices.get(t, h["avg_cost"])
+        px = current_prices.get(t)
+        if px is None:
+            px = lookup_fn(t) or h["avg_cost"]
+            current_prices[t] = px
         val = round(h["shares"] * px, 2)
         cost_basis = round(h["shares"] * h["avg_cost"], 2)
         holdings_value += val
@@ -585,8 +627,8 @@ def update_jed_portfolio(
     prev_snapshot = state["history"][-1] if state["history"] and state["history"][-1]["date"] == run_date else None
     snapshot = {
         "date": run_date,
-        "annual_salary": round(annual_salary_on(start_date, run_date), 2),
-        "daily_budget": daily_budget_on(start_date, run_date),
+        "monthly_contribution": MONTHLY_CONTRIBUTION,
+        "period_deposit": period_deposit,
         "total_contributed": contrib,
         "cash": state["cash"],
         "cash_pct": cash_pct,

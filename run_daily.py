@@ -10,6 +10,7 @@ import subprocess
 from pathlib import Path
 
 from src.autoresearch import generate_tear_sheet_and_predictions, run_strategy_bakeoff
+from src.autoresearch_loop import load_recent_research_notes, run_autoresearch_cycle
 from src.data_fetch import fetch_ticker_bundle
 from src.jed import BENCHMARKS, fetch_benchmark_prices, update_jed_portfolio
 from src.ledger import append_predictions, evaluate_accuracy_matrix
@@ -99,6 +100,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run Jed vs. The Market daily update.")
     parser.add_argument("--publish", action="store_true", help="Commit, push to main, and alert on trades/lead changes/weekly recap.")
     parser.add_argument("--force-release", action="store_true", help="Force a GitHub Release alert even on a quiet day.")
+    parser.add_argument("--skip-autoresearch", action="store_true", help="Skip the Karpathy autoresearch hypothesis step.")
     args = parser.parse_args()
 
     cfg = json.loads((ROOT / "watchlist.json").read_text(encoding="utf-8"))
@@ -106,11 +108,30 @@ def main() -> None:
     run_date = dt.date.today().isoformat()
     llm_cfg = cfg["llm"]
     model_label = f"{llm_cfg.get('provider', 'ollama')}:{llm_cfg.get('model', 'qwen3:8b')}"
+    sec_ua = cfg.get("sec_user_agent", "JedVsTheMarket/1.0 (research@example.com)")
 
     bundles = [
-        fetch_ticker_bundle(t, cfg.get("sec_user_agent", "JedVsTheMarket/1.0 (research@example.com)"), data_dir)
+        fetch_ticker_bundle(t, sec_ua, data_dir)
         for t in cfg["tickers"]
     ]
+
+    strategy_path = ROOT / "strategies" / "active_strategy.py"
+    program_path = ROOT / "program.md"
+    if not args.skip_autoresearch and strategy_path.exists():
+        spy_bundle = fetch_ticker_bundle("SPY", sec_ua, data_dir)
+        spy_hist = spy_bundle.get("history")
+        if spy_hist is not None and not spy_hist.empty:
+            ar_res = run_autoresearch_cycle(
+                strategy_path=strategy_path,
+                data_dir=data_dir,
+                bundles=bundles,
+                spy_history=spy_hist,
+                llm_cfg=llm_cfg,
+                run_date=run_date,
+                program_path=program_path,
+            )
+            print(f"Autoresearch ({ar_res['status']}): {ar_res['research_note']}")
+
     winner = run_strategy_bakeoff(bundles, data_dir)
 
     items = []
@@ -132,6 +153,7 @@ def main() -> None:
         items.append({"bundle": b, "analysis": analysis})
 
     bench_prices = fetch_benchmark_prices(cfg.get("benchmarks", BENCHMARKS))
+    ar_notes = load_recent_research_notes(data_dir, limit=5)
     jed = update_jed_portfolio(
         data_dir,
         run_date,
@@ -140,6 +162,7 @@ def main() -> None:
         llm_cfg=llm_cfg,
         model_label=model_label,
         winner=winner,
+        autoresearch_notes=ar_notes,
     )
     matrix = evaluate_accuracy_matrix(data_dir, current_prices, run_date)
     digest_md, html_path, pdf_path = render_all(ROOT, run_date, model_label, winner, items, matrix, jed)
@@ -150,7 +173,13 @@ def main() -> None:
             run_date,
             digest_md,
             pdf_path,
-            [data_dir / "predictions.jsonl", data_dir / "jed_portfolio.json", data_dir / "jed_log.jsonl"],
+            [
+                data_dir / "predictions.jsonl",
+                data_dir / "jed_portfolio.json",
+                data_dir / "jed_log.jsonl",
+                data_dir / "research_notes.jsonl",
+                data_dir / "results.tsv",
+            ],
             jed=jed,
             force_release=args.force_release,
         )

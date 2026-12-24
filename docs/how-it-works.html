@@ -35,10 +35,10 @@
 
   <div class="panel">
     <h1>How Jed vs. The Market Works</h1>
-    <p style="margin:0 0 10px; color:var(--muted);">A mid-level plumber puts his $100,000 inheritance up against the S&amp;P 500 (SPY)—adding his daily wage, choosing freely whether to invest or hold cash, and logging every research run in public git.</p>
+    <p style="margin:0 0 10px; color:var(--muted);">A mid-level plumber puts his $100,000 inheritance up against the S&amp;P 500 (SPY)—adding $2,000/month from his income, choosing freely whether to invest or hold cash, and logging every research run in public git.</p>
     <div class="stats">
-      <div><span>Plumber Salary</span><b>$65,000/yr</b></div>
-      <div><span>Daily Wage Deposit</span><b>$178.08/day</b></div>
+      <div><span>Monthly Income Deposit</span><b>$2,000/mo</b></div>
+      <div><span>Deposit Schedule</span><b>1st of each month</b></div>
       <div><span>Total Contributed</span><b>$100,000.00</b></div>
       <div><span>Cash Held (Optional)</span><b>$100,000.00 (100.0%)</b></div>
     </div>
@@ -46,8 +46,8 @@
   </div>
 
   <div class="panel">
-    <h2>Strategy Bake-Off Pipeline</h2>
-    <p class="sub" style="margin:0 0 10px;">Called a <b>Strategy Bake-Off</b> (not autoresearch) until it generates brand-new hypotheses. Three explicit value formulas are scored across rolling historical out-of-sample windows; the LLM can trade or hold cash as it chooses and logs every research run.</p>
+    <h2>Karpathy Autoresearch Pipeline</h2>
+    <p class="sub" style="margin:0 0 10px;">Each run proposes a hypothesis in <code>strategies/active_strategy.py</code>, evaluates it strictly out-of-sample against <code>SPY</code> in <code>src/eval_harness.py</code> (keeping winners, reverting losers), and logs research notes. Jed can pick any stock or ETF (including <code>SPY</code>) or hold cash.</p>
     <svg viewBox="0 0 880 140" style="width:100%; height:auto; background:#0d1117; border:1px solid #30363d; border-radius:8px;">
   <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#3fb950"/></marker></defs>
   <rect x="16" y="25" width="150" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
@@ -65,7 +65,7 @@
   <rect x="394" y="25" width="175" height="86" rx="8" fill="#12261e" stroke="#3fb950" stroke-width="2"/>
   <text x="481" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">3. Strategy Bake-Off</text>
   <text x="481" y="69" text-anchor="middle" font-size="10.5" fill="#e6edf3">Rolling Walk-Forward Test</text>
-  <text x="481" y="87" text-anchor="middle" font-size="10" fill="#3fb950">Winner: Pending First Bake-Off</text>
+  <text x="481" y="87" text-anchor="middle" font-size="10" fill="#3fb950">Winner: Multi-Factor Value, Mo</text>
   <text x="481" y="102" text-anchor="middle" font-size="10" fill="#8b949e">(Rolling MAE: —%)</text>
   <line x1="569" y1="68" x2="599" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
@@ -90,7 +90,7 @@
 
   <div class="panel">
     <h2>All Benchmarks (SPY, QQQ, DIA) &mdash; Since 2026-12-23</h2>
-    <div class='sub'>Portfolio chart will populate after Day 1 runs.</div>
+    <div style='margin:8px 0 6px; display:flex; gap:16px; flex-wrap:wrap; font-size:12px;'><span style='color:#3fb950; font-weight:600;'>&#9632; JED: $100,000.00</span><span style='color:#58a6ff; font-weight:600;'>&#9632; SPY: $100,000.00</span></div><svg viewBox='0 0 880 230' style='width:100%; height:auto; background:#0d1117; border:1px solid #30363d; border-radius:8px;'><text x='68' y='32' font-size='11' fill='#8b949e'>Day 1 Starting Line (expands daily into a live line chart)</text><line x1='266.0' y1='198' x2='266.0' y2='114.2' stroke='#3fb950' stroke-width='12' stroke-linecap='round' opacity='0.88' /><circle cx='266.0' cy='114.2' r='6' fill='#3fb950' /><text x='266.0' y='102.2' text-anchor='middle' font-size='11.5' font-weight='700' fill='#3fb950'>$100,000</text><text x='266.0' y='220' text-anchor='middle' font-size='11' fill='#e6edf3'>JED (2026-12-23)</text><line x1='662.0' y1='198' x2='662.0' y2='114.2' stroke='#58a6ff' stroke-width='12' stroke-linecap='round' opacity='0.88' /><circle cx='662.0' cy='114.2' r='6' fill='#58a6ff' /><text x='662.0' y='102.2' text-anchor='middle' font-size='11.5' font-weight='700' fill='#58a6ff'>$100,000</text><text x='662.0' y='220' text-anchor='middle' font-size='11' fill='#e6edf3'>SPY (2026-12-23)</text></svg>
     <table>
       <thead><tr><th>Account / Index</th><th class="num">Value</th><th class="num">Return</th><th class="num">vs. Jed ($)</th></tr></thead>
       <tbody><tr><td><strong>Jed's Portfolio</strong></td><td class='num'><b>$100,000.00</b></td><td class='num'><b>+0.00%</b></td><td class='num'>&mdash;</td></tr><tr><td>SPY (Same Deposits)</td><td class='num'>$100,000.00</td><td class='num'>+0.00%</td><td class='num'>+$0.00</td></tr><tr><td>QQQ (Same Deposits)</td><td class='num'>$100,000.00</td><td class='num'>+0.00%</td><td class='num'>+$0.00</td></tr><tr><td>DIA (Same Deposits)</td><td class='num'>$100,000.00</td><td class='num'>+0.00%</td><td class='num'>+$0.00</td></tr></tbody>

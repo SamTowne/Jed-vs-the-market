@@ -14,8 +14,8 @@ RELEASES_URL = f"https://github.com/{REPO_SLUG}/releases"
 
 HERO_TITLE = "Jed vs. The Market"
 HERO_PITCH = (
-    "A mid-level plumber puts his $100,000 inheritance up against the S&P 500 (SPY)—adding his "
-    "daily wage, choosing freely whether to invest or hold cash, and logging every research run in public git."
+    "A mid-level plumber puts his $100,000 inheritance up against the S&P 500 (SPY)—adding "
+    "$2,000/month from his income, choosing freely whether to invest or hold cash, and logging every research run in public git."
 )
 DISCLAIMER = (
     "NOT FINANCIAL ADVICE: Jed is a simulation and an open-source experiment. "
@@ -420,23 +420,23 @@ def _render_how_it_works_md(
         "",
         "## 1. The Rules (Plumber Cashflow & Guardrails)",
         "- **Starting Stake:** $100,000 inheritance on Day 1.",
-        f"- **Plumber Salary:** ${jed['annual_salary']:,.2f}/yr (+3.2%/yr wage growth), depositing **${jed['daily_budget']:,.2f}/day** into Jed and each shadow index.",
+        f"- **Monthly Contribution:** ${jed.get('monthly_contribution', 2000.0):,.2f}/month deposited on the 1st of each month into Jed and each shadow index.",
         f"- **Total Contributed Since {jed['start_date']}:** ${jed['total_contributed']:,.2f}.",
         f"- **Cash:** No mandatory cash floor—the AI can stay fully invested or hold cash whenever it chooses. Current cash: **${jed['cash']:,.2f} ({jed['cash_pct']:.1f}%)**.",
         "- **1 Batch Per Day Cap:** At most one batch of trades per calendar day. Most days, doing nothing is fine—every research run still writes an entry to `data/jed_log.jsonl`.",
         f"- **Report Card:** {grade_status}",
         "",
-        "## 2. The Pipeline (Strategy Bake-Off)",
-        f"`$100k + Daily Wage` → `Dated Fundamentals & SEC Filings` → "
-        f"`Rolling Walk-Forward Strategy Bake-Off ({winner['strategy_name']}, MAE {winner['walk_forward_mae_pct']}%)` → "
-        "`Decide (Trade or Hold Cash) & Log Every Run` → `Score vs. SPY`",
+        "## 2. The Pipeline (Karpathy Autoresearch)",
+        f"`$100k + $2,000/month` → `Dated Fundamentals & SEC Filings` → "
+        f"`Karpathy Autoresearch Loop ({winner['strategy_name']})` → "
+        "`Decide (Any Stock/ETF/SPY or Hold Cash) & Log Every Run` → `Score vs. SPY`",
         "",
-        "We call this a **Strategy Bake-Off** (not autoresearch) until it generates and tests brand-new formulas automatically. "
-        "It currently scores three explicit value formulas over rolling historical out-of-sample windows. "
-        "The winning formula anchors tested targets, while the LLM decides whether to trade or hold cash, writes a research log entry on every run, "
-        "and speaks in Jed's voice—with automated rejection of stale dates and math contradictions.",
+        "Each run follows Karpathy's `autoresearch` loop (`program.md` + `strategies/active_strategy.py` + locked `src/eval_harness.py`): "
+        "the agent proposes a hypothesis, edits the sandboxed strategy module, evaluates it strictly out-of-sample against `SPY` with zero lookahead, "
+        "keeps improvements (reverting losers), and logs research notes to `data/research_notes.jsonl` and `data/results.tsv`. "
+        "Jed can pick any stock or ETF (including `SPY`) or hold cash, speaking in plumber talk on the front page.",
         "",
-        "### Latest Bake-Off Results",
+        "### Latest Autoresearch & Bake-Off Results",
         *[f"- {b}" for b in adjustments],
         "",
         "## 3. Jed's Research Log (Every Run, Trade or Hold)",
@@ -560,8 +560,8 @@ def _render_how_it_works_html(
     <h1>How Jed vs. The Market Works</h1>
     <p style="margin:0 0 10px; color:var(--muted);">{html.escape(HERO_PITCH)}</p>
     <div class="stats">
-      <div><span>Plumber Salary</span><b>${jed['annual_salary']:,.0f}/yr</b></div>
-      <div><span>Daily Wage Deposit</span><b>${jed['daily_budget']:,.2f}/day</b></div>
+      <div><span>Monthly Income Deposit</span><b>${jed.get('monthly_contribution', 2000.0):,.0f}/mo</b></div>
+      <div><span>Deposit Schedule</span><b>1st of each month</b></div>
       <div><span>Total Contributed</span><b>${jed['total_contributed']:,.2f}</b></div>
       <div><span>Cash Held (Optional)</span><b>${jed['cash']:,.2f} ({jed['cash_pct']:.1f}%)</b></div>
     </div>
@@ -569,8 +569,8 @@ def _render_how_it_works_html(
   </div>
 
   <div class="panel">
-    <h2>Strategy Bake-Off Pipeline</h2>
-    <p class="sub" style="margin:0 0 10px;">Called a <b>Strategy Bake-Off</b> (not autoresearch) until it generates brand-new hypotheses. Three explicit value formulas are scored across rolling historical out-of-sample windows; the LLM can trade or hold cash as it chooses and logs every research run.</p>
+    <h2>Karpathy Autoresearch Pipeline</h2>
+    <p class="sub" style="margin:0 0 10px;">Each run proposes a hypothesis in <code>strategies/active_strategy.py</code>, evaluates it strictly out-of-sample against <code>SPY</code> in <code>src/eval_harness.py</code> (keeping winners, reverting losers), and logs research notes. Jed can pick any stock or ETF (including <code>SPY</code>) or hold cash.</p>
     {pipeline_svg}
     <ul style="margin-top:12px;">{adj_html}</ul>
   </div>
@@ -650,21 +650,20 @@ def render_all(
         f"| **Total** | **${jed_val:,.0f}** | **{_fmt_signed_dollars(jed_val - j['total_contributed'], whole=True)}** |"
     )
 
-    # Front-page research log + analyst notes behind a tap (<details>)
+    # Front-page research log + autoresearch findings + analyst notes behind a tap (<details>)
     analyst_md_lines = [f"- **Research Log ({run_date}):** {j['research_note']}"]
+    notes_path = root / "data" / "research_notes.jsonl"
+    if notes_path.exists():
+        raw_notes = [json.loads(l) for l in notes_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+        if raw_notes:
+            latest_ar = raw_notes[-1]
+            analyst_md_lines.append(
+                f"- **Autoresearch ({latest_ar.get('status', 'run').upper()}):** {latest_ar.get('research_note', '')}"
+            )
     for tr in today_trades:
         analyst_md_lines.append(
             f"- **{tr['action']} {tr['ticker']}** (${tr['amount']:,.0f} @ ${tr['price']:.2f}) — {tr.get('reason') or 'Tested strategy pick.'}"
         )
-
-    other_bench_md = []
-    for b in ["QQQ", "DIA"]:
-        bdata = j.get("benchmarks", {}).get(b)
-        if bdata:
-            diff_d = round(jed_val - bdata["value"], 2)
-            other_bench_md.append(
-                f"- **{b}:** ${bdata['value']:,.0f} ({_format_lead_headline(diff_d, whole=True).replace('SPY', b)})"
-            )
 
     md_lines = [
         f"# ⚡ JED vs. THE MARKET · Day {day_num}",
@@ -687,17 +686,6 @@ def render_all(
         "",
     ]
 
-    if other_bench_md:
-        md_lines.extend([
-            "<details>",
-            "<summary>Other indexes (QQQ, DIA)</summary>",
-            "",
-            *other_bench_md,
-            "",
-            "</details>",
-            "",
-        ])
-
     if not grade.get("pending") and grade.get("letter"):
         md_lines.extend([
             f"## Jed's Grade: **{grade['letter']}**",
@@ -709,7 +697,7 @@ def render_all(
         "> [!NOTE]",
         f"> {HERO_PITCH} **{DISCLAIMER}**",
         "",
-        "More: [How It Works (rules, strategy bake-off, research log, exact shares & history)](HOW_IT_WORKS.md) · "
+        "More: [How It Works (rules, autoresearch, research log, exact shares & history)](HOW_IT_WORKS.md) · "
         "`data/jed_portfolio.json` · `data/jed_log.jsonl` · `data/jed_trades.jsonl` · "
         f"[GitHub Releases]({RELEASES_URL})",
     ])

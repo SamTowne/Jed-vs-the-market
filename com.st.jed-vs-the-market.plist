@@ -7,9 +7,8 @@
 
     <key>ProgramArguments</key>
     <array>
-        <string>/Users/st/repos/Jed-vs-the-market/.venv/bin/python</string>
-        <string>/Users/st/repos/Jed-vs-the-market/run_daily.py</string>
-        <string>--publish</string>
+        <string>/bin/bash</string>
+        <string>/Users/st/repos/Jed-vs-the-market/scripts/run_jed_daily.sh</string>
     </array>
 
     <key>WorkingDirectory</key>

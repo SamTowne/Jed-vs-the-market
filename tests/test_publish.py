@@ -98,6 +98,7 @@ def test_front_page_scoreboard_research_log_and_no_cash_reserve_rule(tmp_path):
         assert "jed-ai-stock-picks" not in doc.lower()
     assert "1-Year View" not in readme_text
     assert "$178.08" not in readme_text
+    assert "QQQ" not in readme_text and "DIA" not in readme_text
     assert "Report Card" not in html_text
-    assert "$178.10/day" in how_html and "$178.10/day" in how_md
+    assert "$2,000" in how_html and "$2,000" in how_md
     assert digest_md.exists()

@@ -1,0 +1,116 @@
+import json
+from pathlib import Path
+from unittest.mock import patch
+
+import pandas as pd
+
+from src.autoresearch_loop import run_autoresearch_cycle
+
+
+def _make_history(start: str, periods: int, start_price: float, daily_ret: float) -> pd.DataFrame:
+    dates = pd.date_range(start=start, periods=periods, freq="B")
+    prices = [start_price * ((1.0 + daily_ret) ** i) for i in range(periods)]
+    return pd.DataFrame({"Date": dates, "Close": prices})
+
+
+def _write_baseline_strategy(path: Path) -> str:
+    code = '''"""Baseline strategy."""
+STRATEGY_NAME = "Baseline 50-50 Cash"
+STRATEGY_HYPOTHESIS = "Hold 50% SPY, 50% cash."
+
+def target_weights(history_by_ticker, fundamentals_by_ticker, as_of_date):
+    return {"SPY": 0.5}
+'''
+    path.write_text(code, encoding="utf-8")
+    return code
+
+
+def test_autoresearch_keeps_winning_challenger_and_logs_notes(tmp_path):
+    strat_path = tmp_path / "active_strategy.py"
+    _write_baseline_strategy(strat_path)
+    data_dir = tmp_path / "data"
+
+    spy_hist = _make_history("2025-01-01", 320, 400.0, 0.0003)
+    win_hist = _make_history("2025-01-01", 320, 100.0, 0.0014)
+    bundles = [
+        {"ticker": "WIN", "history": win_hist, "fundamentals": {}},
+        {"ticker": "SPY", "history": spy_hist, "fundamentals": {}},
+    ]
+
+    better_code = '''"""Challenger strategy."""
+STRATEGY_NAME = "Momentum Leader WIN"
+STRATEGY_HYPOTHESIS = "Rotate 100% into top momentum stock WIN."
+
+def target_weights(history_by_ticker, fundamentals_by_ticker, as_of_date):
+    return {"WIN": 1.0} if "WIN" in history_by_ticker else {"SPY": 1.0}
+'''
+    llm_resp = json.dumps({
+        "hypothesis": "Rotating into strong momentum leader WIN beats 50% SPY / 50% cash.",
+        "strategy_name": "Momentum Leader WIN",
+        "code": better_code,
+        "research_note": "Tested 100% WIN vs 50% SPY; WIN beat SPY across all out-of-sample windows.",
+    })
+
+    with patch("src.autoresearch_loop.call_llm", return_value=llm_resp):
+        res = run_autoresearch_cycle(
+            strategy_path=strat_path,
+            data_dir=data_dir,
+            bundles=bundles,
+            spy_history=spy_hist,
+            llm_cfg={"provider": "ollama"},
+            run_date="2026-12-24",
+            horizon_days=60,
+            step_days=30,
+            min_prior_days=120,
+            min_samples=2,
+        )
+
+    assert res["kept"] is True
+    assert res["status"] == "keep"
+    assert "Momentum Leader WIN" in strat_path.read_text(encoding="utf-8")
+    assert (data_dir / "results.tsv").exists()
+    assert "keep" in (data_dir / "results.tsv").read_text(encoding="utf-8")
+    notes = [json.loads(l) for l in (data_dir / "research_notes.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    assert len(notes) == 1
+    assert notes[0]["kept"] is True
+
+
+def test_autoresearch_discards_losing_or_unsafe_challenger_and_reverts(tmp_path):
+    strat_path = tmp_path / "active_strategy.py"
+    baseline_code = _write_baseline_strategy(strat_path)
+    data_dir = tmp_path / "data"
+
+    spy_hist = _make_history("2025-01-01", 320, 400.0, 0.0005)
+    bundles = [{"ticker": "SPY", "history": spy_hist, "fundamentals": {}}]
+
+    unsafe_code = '''import os
+STRATEGY_NAME = "Unsafe"
+STRATEGY_HYPOTHESIS = "Bad"
+def target_weights(h, f, d):
+    return {"SPY": 1.0}
+'''
+    llm_resp = json.dumps({
+        "hypothesis": "Try importing os.",
+        "strategy_name": "Unsafe",
+        "code": unsafe_code,
+        "research_note": "Attempted unsafe import.",
+    })
+
+    with patch("src.autoresearch_loop.call_llm", return_value=llm_resp):
+        res = run_autoresearch_cycle(
+            strategy_path=strat_path,
+            data_dir=data_dir,
+            bundles=bundles,
+            spy_history=spy_hist,
+            llm_cfg={"provider": "ollama"},
+            run_date="2026-12-24",
+            horizon_days=60,
+            step_days=30,
+            min_prior_days=120,
+            min_samples=2,
+        )
+
+    assert res["kept"] is False
+    assert res["status"] == "discard"
+    assert strat_path.read_text(encoding="utf-8") == baseline_code
+    assert "discard" in (data_dir / "results.tsv").read_text(encoding="utf-8")

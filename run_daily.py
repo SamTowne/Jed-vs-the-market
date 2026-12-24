@@ -155,7 +155,11 @@ def main() -> None:
         if args.require_trained and not model_path.exists():
             raise RuntimeError(f"Pre-Day-1 gate: {model_path} not found. Run `uv run prepare.py && uv run train.py` first.")
 
-        if not args.skip_prepare and not dataset_path.exists():
+        needs_prepare = (
+            not dataset_path.exists()
+            or (dt.datetime.now().timestamp() - dataset_path.stat().st_mtime) > 12 * 3600
+        )
+        if not args.skip_prepare and needs_prepare:
             import prepare
             prepare.prepare_all()
 

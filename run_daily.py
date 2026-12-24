@@ -130,6 +130,7 @@ def main() -> None:
     data_dir = ROOT / "data"
     run_date = dt.date.today().isoformat()
     llm_cfg = cfg["llm"]
+    autoresearch_cfg = cfg["autoresearch"]
     model_label = f"{llm_cfg.get('provider', 'ollama')}:{llm_cfg.get('model', 'qwen3:8b')}"
     sec_ua = cfg.get("sec_user_agent", "JedVsTheMarket/1.0 (research@example.com)")
 
@@ -171,6 +172,7 @@ def main() -> None:
                     data_dir=data_dir,
                     dataset=ds,
                     llm_cfg=llm_cfg,
+                    autoresearch_cfg=autoresearch_cfg,
                     run_date=run_date,
                     model_path=model_path,
                     program_path=program_path,

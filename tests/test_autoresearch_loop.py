@@ -63,6 +63,7 @@ def target_weights(history_by_ticker, fundamentals_by_ticker, as_of_date):
             step_days=30,
             min_prior_days=120,
             min_samples=2,
+            max_experiments=1,
         )
 
     assert res["kept"] is True
@@ -114,3 +115,72 @@ def target_weights(h, f, d):
     assert res["status"] == "discard"
     assert strat_path.read_text(encoding="utf-8") == baseline_code
     assert "discard" in (data_dir / "results.tsv").read_text(encoding="utf-8")
+
+
+def test_autoresearch_multi_experiment_config_and_search_replace_patches(tmp_path):
+    strat_path = tmp_path / "active_strategy.py"
+    strat_path.write_text('''"""Baseline with StrategyConfig."""
+from dataclasses import dataclass
+
+STRATEGY_NAME = "Baseline Config"
+STRATEGY_HYPOTHESIS = "50% SPY"
+
+@dataclass
+class StrategyConfig:
+    spy_weight: float = 0.50
+
+DEFAULT_CONFIG = StrategyConfig()
+
+def target_weights(history_by_ticker, fundamentals_by_ticker, as_of_date):
+    return {"SPY": DEFAULT_CONFIG.spy_weight}
+''', encoding="utf-8")
+    data_dir = tmp_path / "data"
+
+    spy_hist = _make_history("2025-01-01", 320, 400.0, 0.0004)
+    win_hist = _make_history("2025-01-01", 320, 100.0, 0.0014)
+    bundles = [
+        {"ticker": "WIN", "history": win_hist, "fundamentals": {}},
+        {"ticker": "SPY", "history": spy_hist, "fundamentals": {}},
+    ]
+
+    # Exp 1: config_patch increases spy_weight to 0.90 (beats 0.50)
+    exp1 = json.dumps({
+        "hypothesis": "Increase SPY weight from 0.50 to 0.90.",
+        "strategy_name": "SPY 90%",
+        "config_patch": {"spy_weight": 0.90},
+        "research_note": "Raising SPY weight to 0.90 improved out-of-sample return.",
+    })
+    # Exp 2: search_replace switches target_weights to 100% WIN (beats SPY 90%)
+    exp2 = json.dumps({
+        "hypothesis": "Rotate into momentum leader WIN.",
+        "strategy_name": "WIN 100%",
+        "search_replace": {
+            "old": '    return {"SPY": DEFAULT_CONFIG.spy_weight}',
+            "new": '    return {"WIN": 1.0} if "WIN" in history_by_ticker else {"SPY": 1.0}',
+        },
+        "research_note": "Rotating into WIN beat SPY 90%.",
+    })
+
+    with patch("src.autoresearch_loop.call_llm", side_effect=[exp1, exp2]):
+        res = run_autoresearch_cycle(
+            strategy_path=strat_path,
+            data_dir=data_dir,
+            bundles=bundles,
+            spy_history=spy_hist,
+            llm_cfg={"provider": "ollama"},
+            run_date="2026-12-24",
+            horizon_days=60,
+            step_days=30,
+            min_prior_days=120,
+            min_samples=2,
+            max_experiments=2,
+        )
+
+    assert res["kept"] is True
+    assert res["experiments_run"] == 2
+    assert res["kept_count"] == 2
+    final_code = strat_path.read_text(encoding="utf-8")
+    assert "0.9" in final_code
+    assert '"WIN": 1.0' in final_code
+    notes = [json.loads(l) for l in (data_dir / "research_notes.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    assert len(notes) == 2

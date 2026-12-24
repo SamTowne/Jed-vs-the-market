@@ -115,7 +115,7 @@ def main() -> None:
         for t in cfg["tickers"]
     ]
 
-    strategy_path = ROOT / "strategies" / "active_strategy.py"
+    strategy_path = ROOT / "train.py"
     program_path = ROOT / "program.md"
     if not args.skip_autoresearch and strategy_path.exists():
         spy_bundle = fetch_ticker_bundle("SPY", sec_ua, data_dir)

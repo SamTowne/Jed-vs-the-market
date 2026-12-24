@@ -1,10 +1,11 @@
-"""Karpathy-style autoresearch loop: hypothesize -> edit active_strategy.py -> eval -> keep/discard -> log."""
+"""Karpathy-style autoresearch loop: hypothesize -> patch/edit active_strategy.py -> eval -> keep/discard -> log."""
 
 from __future__ import annotations
 
 import ast
 import importlib.util
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -49,6 +50,41 @@ def validate_strategy_code(code: str) -> tuple[bool, str]:
     if not has_target_fn:
         return False, "Missing def target_weights(history_by_ticker, fundamentals_by_ticker, as_of_date)"
     return True, ""
+
+
+def apply_strategy_mutation(incumbent_code: str, parsed: dict[str, Any]) -> tuple[str | None, str]:
+    """
+    Apply one of three mutation modes from an LLM proposal:
+      1. config_patch: dict of StrategyConfig field overrides
+      2. search_replace: {"old": "...", "new": "..."} targeted code edit
+      3. code: full replacement Python module
+    """
+    if isinstance(parsed.get("code"), str) and parsed["code"].strip():
+        return parsed["code"].strip(), ""
+
+    if isinstance(parsed.get("search_replace"), dict):
+        sr = parsed["search_replace"]
+        old = str(sr.get("old", ""))
+        new = str(sr.get("new", ""))
+        if not old or old not in incumbent_code:
+            return None, "search_replace 'old' snippet not found in active_strategy.py"
+        return incumbent_code.replace(old, new, 1), ""
+
+    if isinstance(parsed.get("config_patch"), dict) and parsed["config_patch"]:
+        updated = incumbent_code
+        applied = 0
+        for field, val in parsed["config_patch"].items():
+            if not re.match(r"^[a-zA-Z_][a-zA-Z0-9_]*$", str(field)):
+                continue
+            pattern = re.compile(rf"^(\s*{re.escape(str(field))}\s*:\s*[^=\n]+=\s*)([^\n]+)$", re.MULTILINE)
+            if pattern.search(updated):
+                updated = pattern.sub(rf"\g<1>{repr(val)}", updated, count=1)
+                applied += 1
+        if applied == 0:
+            return None, "config_patch matched no StrategyConfig fields"
+        return updated, ""
+
+    return None, "Proposal missing 'config_patch', 'search_replace', or 'code'"
 
 
 def _load_module_from_path(path: Path, mod_name: str) -> Any:
@@ -116,10 +152,11 @@ def run_autoresearch_cycle(
     step_days: int = 30,
     min_prior_days: int = 120,
     min_samples: int = 3,
+    max_experiments: int = 5,
 ) -> dict[str, Any]:
-    """Run one Karpathy autoresearch experiment: hypothesize -> eval -> keep/discard -> log."""
+    """Run a multi-experiment Karpathy autoresearch cycle: hypothesize -> patch -> eval -> keep/discard -> log."""
     incumbent_code = strategy_path.read_text(encoding="utf-8")
-    incumbent_mod = _load_module_from_path(strategy_path, "jed_incumbent_strategy")
+    incumbent_mod = _load_module_from_path(strategy_path, f"jed_incumbent_{run_date.replace('-', '_')}")
     incumbent_eval = evaluate_strategy(
         incumbent_mod,
         bundles=bundles,
@@ -138,6 +175,8 @@ def run_autoresearch_cycle(
         return {
             "kept": False,
             "status": "baseline",
+            "experiments_run": 0,
+            "kept_count": 0,
             "hypothesis": "Evaluated incumbent strategy without LLM challenger.",
             "strategy_name": incumbent_eval.get("strategy_name", ""),
             "research_note": f"Evaluated {incumbent_eval.get('strategy_name')} (score {incumbent_eval.get('score')}).",
@@ -146,111 +185,141 @@ def run_autoresearch_cycle(
         }
 
     program_text = program_path.read_text(encoding="utf-8") if program_path and program_path.exists() else ""
-    recent_notes = load_recent_research_notes(data_dir, limit=5)
+    kept_count = 0
+    last_summary: dict[str, Any] = {}
+    last_challenger_eval: dict[str, Any] = {"valid": False, "score": -999.0}
 
-    prompt = f"""{program_text}
+    for exp_idx in range(1, max(1, max_experiments) + 1):
+        recent_notes = load_recent_research_notes(data_dir, limit=8)
+        prompt = f"""{program_text}
 
-Current Date: {run_date}
+Current Date: {run_date} (Experiment {exp_idx}/{max_experiments})
 Incumbent Strategy Evaluation: {json.dumps(incumbent_eval)}
 Recent Experiment Notes: {json.dumps(recent_notes)}
 Available Tickers in Bundles: {[b.get('ticker') for b in bundles] + ['SPY']}
 
-Current `strategies/active_strategy.py`:
+Current `train.py`:
 ```python
 {incumbent_code}
 ```
 
-Propose ONE concrete hypothesis and return the complete updated Python module for `strategies/active_strategy.py`.
+Propose ONE concrete, non-redundant hypothesis to beat the incumbent score ({incumbent_eval.get('score')}).
+Choose ONE mutation format in your JSON response:
+1. `"config_patch"`: `{{"field_name": new_value, ...}}` to tune `StrategyConfig` hyperparameters/weights/regime thresholds.
+2. `"search_replace"`: `{{"old": "<exact existing snippet>", "new": "<replacement snippet>"}}` to modify signal, regime, or portfolio logic.
+3. `"code"`: full Python module replacement (only if doing a structural rewrite).
+
 Return ONLY valid JSON:
 {{
   "hypothesis": "<1-2 sentences describing what you are testing and why>",
   "strategy_name": "<short descriptive name>",
-  "code": "<complete valid python module defining STRATEGY_NAME, STRATEGY_HYPOTHESIS, target_weights(history_by_ticker, fundamentals_by_ticker, as_of_date)>",
+  "config_patch": {{}},
   "research_note": "<1-2 crisp factual sentences summarizing the hypothesis>"
 }}"""
 
-    hypothesis = "No valid challenger generated."
-    challenger_name = incumbent_eval.get("strategy_name", "")
-    research_note = "LLM challenger skipped or failed to parse."
-    challenger_eval: dict[str, Any] = {"valid": False, "score": -999.0, "error": "not run"}
-    kept = False
-    status = "discard"
+        hypothesis = "No valid challenger generated."
+        challenger_name = incumbent_eval.get("strategy_name", "")
+        research_note = "LLM challenger skipped or failed to parse."
+        challenger_eval: dict[str, Any] = {"valid": False, "score": -999.0, "error": "not run"}
+        kept = False
+        status = "discard"
 
-    try:
-        parsed = extract_json(call_llm(prompt, llm_cfg))
-        hypothesis = str(parsed.get("hypothesis", hypothesis)).strip()
-        challenger_name = str(parsed.get("strategy_name", challenger_name)).strip() or challenger_name
-        research_note = str(parsed.get("research_note", hypothesis)).strip()
-        code = str(parsed.get("code", "")).strip()
+        try:
+            parsed = extract_json(call_llm(prompt, llm_cfg))
+            hypothesis = str(parsed.get("hypothesis", hypothesis)).strip()
+            challenger_name = str(parsed.get("strategy_name", challenger_name)).strip() or challenger_name
+            research_note = str(parsed.get("research_note", hypothesis)).strip()
 
-        safe, safe_err = validate_strategy_code(code)
-        if not safe:
-            challenger_eval = {"valid": False, "score": -999.0, "error": safe_err}
-            research_note = f"Discarded ({safe_err}). {research_note}"
-        else:
-            with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, encoding="utf-8") as tf:
-                tf.write(code)
-                tmp_path = Path(tf.name)
-            try:
-                challenger_mod = _load_module_from_path(tmp_path, f"jed_challenger_{run_date.replace('-', '_')}")
-                challenger_eval = evaluate_strategy(
-                    challenger_mod,
-                    bundles=bundles,
-                    spy_history=spy_history,
-                    horizon_days=horizon_days,
-                    step_days=step_days,
-                    min_prior_days=min_prior_days,
-                    min_samples=min_samples,
-                )
-            finally:
-                tmp_path.unlink(missing_ok=True)
-
-            if challenger_eval.get("valid") and float(challenger_eval.get("score", -999.0)) > float(incumbent_eval.get("score", -999.0)):
-                strategy_path.write_text(code, encoding="utf-8")
-                kept = True
-                status = "keep"
-                research_note = (
-                    f"KEPT {challenger_name} (score {challenger_eval['score']} > {incumbent_eval['score']}, "
-                    f"excess {challenger_eval['mean_excess_return_pct']:+.2f}% vs SPY). {research_note}"
-                )
+            code, mut_err = apply_strategy_mutation(incumbent_code, parsed)
+            if code is None:
+                challenger_eval = {"valid": False, "score": -999.0, "error": mut_err}
+                research_note = f"Discarded ({mut_err}). {research_note}"
             else:
-                reason = challenger_eval.get("error") or (
-                    f"score {challenger_eval.get('score')} <= {incumbent_eval.get('score')}"
-                )
-                research_note = f"DISCARDED {challenger_name} ({reason}). {research_note}"
-    except Exception as exc:
-        challenger_eval = {"valid": False, "score": -999.0, "error": f"{type(exc).__name__}: {exc}"}
-        research_note = f"Autoresearch error ({type(exc).__name__}: {exc}); kept incumbent."
+                safe, safe_err = validate_strategy_code(code)
+                if not safe:
+                    challenger_eval = {"valid": False, "score": -999.0, "error": safe_err}
+                    research_note = f"Discarded ({safe_err}). {research_note}"
+                else:
+                    with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, encoding="utf-8") as tf:
+                        tf.write(code)
+                        tmp_path = Path(tf.name)
+                    try:
+                        challenger_mod = _load_module_from_path(
+                            tmp_path, f"jed_challenger_{run_date.replace('-', '_')}_{exp_idx}"
+                        )
+                        challenger_eval = evaluate_strategy(
+                            challenger_mod,
+                            bundles=bundles,
+                            spy_history=spy_history,
+                            horizon_days=horizon_days,
+                            step_days=step_days,
+                            min_prior_days=min_prior_days,
+                            min_samples=min_samples,
+                        )
+                    finally:
+                        tmp_path.unlink(missing_ok=True)
 
-    active_eval = challenger_eval if kept else incumbent_eval
-    best_path.write_text(json.dumps(active_eval, indent=2), encoding="utf-8")
+                    if challenger_eval.get("valid") and float(challenger_eval.get("score", -999.0)) > float(incumbent_eval.get("score", -999.0)):
+                        strategy_path.write_text(code, encoding="utf-8")
+                        incumbent_code = code
+                        incumbent_eval = challenger_eval
+                        kept = True
+                        kept_count += 1
+                        status = "keep"
+                        research_note = (
+                            f"KEPT {challenger_name} (score {challenger_eval['score']}, "
+                            f"excess {challenger_eval['mean_excess_return_pct']:+.2f}% vs SPY). {research_note}"
+                        )
+                    else:
+                        reason = challenger_eval.get("error") or (
+                            f"score {challenger_eval.get('score')} <= {incumbent_eval.get('score')}"
+                        )
+                        research_note = f"DISCARDED {challenger_name} ({reason}). {research_note}"
+        except Exception as exc:
+            challenger_eval = {"valid": False, "score": -999.0, "error": f"{type(exc).__name__}: {exc}"}
+            research_note = f"Autoresearch error ({type(exc).__name__}: {exc}); kept incumbent."
 
-    _append_results_tsv(data_dir, {
-        "date": run_date,
-        "status": status,
-        "score": challenger_eval.get("score", -999.0),
-        "excess_pct": challenger_eval.get("mean_excess_return_pct", 0.0),
-        "beat_spy_pct": challenger_eval.get("beat_spy_rate_pct", 0.0),
-        "strategy_name": challenger_name,
-        "hypothesis": hypothesis,
-    })
-    _append_research_note(data_dir, {
-        "date": run_date,
-        "status": status,
-        "kept": kept,
-        "strategy_name": challenger_name,
-        "hypothesis": hypothesis,
-        "research_note": research_note,
-        "incumbent_score": incumbent_eval.get("score"),
-        "challenger_score": challenger_eval.get("score"),
-    })
+        _append_results_tsv(data_dir, {
+            "date": run_date,
+            "status": status,
+            "score": challenger_eval.get("score", -999.0),
+            "excess_pct": challenger_eval.get("mean_excess_return_pct", 0.0),
+            "beat_spy_pct": challenger_eval.get("beat_spy_rate_pct", 0.0),
+            "strategy_name": challenger_name,
+            "hypothesis": hypothesis,
+        })
+        _append_research_note(data_dir, {
+            "date": run_date,
+            "experiment": exp_idx,
+            "status": status,
+            "kept": kept,
+            "strategy_name": challenger_name,
+            "hypothesis": hypothesis,
+            "research_note": research_note,
+            "incumbent_score": incumbent_eval.get("score"),
+            "challenger_score": challenger_eval.get("score"),
+        })
+
+        last_challenger_eval = challenger_eval
+        last_summary = {
+            "hypothesis": hypothesis,
+            "strategy_name": challenger_name,
+            "research_note": research_note,
+        }
+
+    best_path.write_text(json.dumps(incumbent_eval, indent=2), encoding="utf-8")
 
     return {
-        "kept": kept,
-        "status": status,
-        "hypothesis": hypothesis,
-        "strategy_name": challenger_name,
-        "research_note": research_note,
+        "kept": kept_count > 0,
+        "status": "keep" if kept_count > 0 else "discard",
+        "experiments_run": max(1, max_experiments),
+        "kept_count": kept_count,
+        "hypothesis": last_summary.get("hypothesis", ""),
+        "strategy_name": incumbent_eval.get("strategy_name", last_summary.get("strategy_name", "")),
+        "research_note": (
+            f"Ran {max(1, max_experiments)} experiments ({kept_count} kept). "
+            f"Active score: {incumbent_eval.get('score')}. {last_summary.get('research_note', '')}"
+        ),
         "incumbent": incumbent_eval,
-        "challenger": challenger_eval,
+        "challenger": last_challenger_eval,
     }

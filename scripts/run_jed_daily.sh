@@ -11,7 +11,7 @@ fi
 
 # Run daily Karpathy autoresearch cycle + portfolio decision + scoreboard publish via uv
 if command -v uv >/dev/null 2>&1; then
-  exec uv run run_daily.py --publish
+  exec caffeinate -i uv run run_daily.py --publish
 fi
 
 PYTHON_BIN="${PYTHON_BIN:-$REPO_DIR/.venv/bin/python}"

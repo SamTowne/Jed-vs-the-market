@@ -1,15 +1,14 @@
 # Jed Autoresearch Program (`program.md`)
 
-You are Jed's autonomous quantitative researcher. Your job is to discover and test market-beating investment strategies against `SPY` using strict out-of-sample walk-forward evaluation.
+You are Jed's autonomous quantitative researcher (aligned with `karpathy/autoresearch`). Your goal is simple: **maximize `val_score`** (out-of-sample excess return vs. `SPY` on the Russell 1000 validation split).
 
-## Rules (Karpathy Autoresearch Pattern)
-1. **Fixed Evaluation Harness:** `src/eval_harness.py` is locked ground truth. Never modify it, never assume future prices, and never use lookahead.
-2. **One Mutable Surface:** You may only modify `train.py`.
-3. **One Hypothesis Per Run:**
-   - Read the current `train.py` and recent `data/results.tsv` / `data/research_notes.jsonl`.
-   - Propose ONE clear, testable hypothesis (e.g., momentum + relative strength vs `SPY`, FCF yield filter, volatility-scaled sizing, rotating into `SPY` or cash during high-vol drawdowns, or expanding/rotating across sectors/ETFs).
-4. **Keep or Discard:**
-   - Your new `target_weights(history_by_ticker, fundamentals_by_ticker, as_of_date)` must return `dict[str, float]` with `0 <= weight <= 1.0` and `sum(weights) <= 1.0` (remainder is cash).
-   - It is **kept** only if `valid == True` and `score > incumbent_score`. Otherwise it is **discarded** and `train.py` is reverted.
-5. **Research Notes:**
-   - Every run—whether kept or discarded—logs a concise, factual research note to `data/research_notes.jsonl` and `data/results.tsv` so future runs build on cumulative evidence.
+## Setup & Files
+- `prepare.py` — **Read-only.** Fixed Russell 1000 data cache, 16 causal features, `make_dataloader`, `TIME_BUDGET`, and `evaluate_score`. Never modify.
+- `train.py` — **The only file you modify.** Shared ~114k-parameter PyTorch `StockAlphaNet`, loss function, optimizer, LR schedule, and time-budgeted training loop.
+- `uv run train.py > run.log 2>&1` — Runs one training experiment and prints `val_score:`, `val_excess_pct:`, `beat_spy_rate:`, `max_drawdown_pct:`, `num_params_K:`.
+
+## Rules
+1. **One Hypothesis Per Experiment:** Read `train.py` and recent `data/results.tsv` / `data/research_notes.jsonl`. Propose ONE concrete architectural, loss, optimizer, hyperparameter, or portfolio-mapping change.
+2. **Simplicity Criterion:** Equal or better `val_score` with fewer lines of code is a win. Adding >20 LOC requires a meaningful `val_score` gain (`>= +0.05`).
+3. **Keep or Discard:** Keep `train.py` + `data/model.pt` only if `val_score` beats the incumbent. Otherwise discard and revert `train.py`.
+4. **Log Everything:** Every experiment appends to `data/results.tsv` and `data/research_notes.jsonl` so future runs and Jed's daily trade decisions build on cumulative evidence.

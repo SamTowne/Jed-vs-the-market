@@ -1,505 +1,336 @@
 """
-Jed vs. The Market — Mutable Quantitative Strategy Engine (train.py).
-
-This is the single mutable surface for Jed's autoresearch loop. Everything tactical and
-strategic lives here: hyperparameters, factor signals, market-regime detection, universe
-filtering, risk-budget sizing, SPY/defensive ETF rotation, and cash management.
-
-Constraint: Must remain pure-math/pandas/numpy (no network/filesystem I/O) and expose:
-  - STRATEGY_NAME: str
-  - STRATEGY_HYPOTHESIS: str
-  - target_weights(history_by_ticker, fundamentals_by_ticker, as_of_date) -> dict[str, float]
+Jed vs. The Market — PyTorch Cross-Sectional Alpha Model & Time-Budgeted Training Loop.
+Single mutable file for the Karpathy autoresearch loop (aligned with karpathy/autoresearch/train.py).
+Usage: uv run train.py
 """
 
 from __future__ import annotations
 
+import gc
 import math
-from dataclasses import dataclass, asdict
+import time
+from dataclasses import asdict, dataclass
+from pathlib import Path
 from typing import Any
 
-import pandas as pd
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
 
-STRATEGY_NAME = "Multi-Factor Regime & Risk-Parity Alpha v2"
+from prepare import (
+    DATASET_PATH,
+    NUM_FEATURES,
+    TIME_BUDGET,
+    evaluate_score,
+    get_best_device,
+    make_dataloader,
+)
+
+MODEL_PATH = Path(__file__).resolve().parent / "data" / "model.pt"
+
+STRATEGY_NAME = "StockAlphaNet (~114k PyTorch ResNet)"
 STRATEGY_HYPOTHESIS = (
-    "Combine multi-horizon trend/momentum (20d/60d/120d), EMA alignment, RSI/z-score "
-    "mean-reversion, relative strength vs SPY, and fundamental quality/FCF yield; modulate "
-    "equity exposure via SPY trend & breadth regime detection and size positions by inverse volatility."
+    "Shared cross-sectional PyTorch residual network (~114k params) with RMSNorm, ReLU^2, "
+    "x0 skip connections, and Huber + rank-correlation loss trained across Russell 1000 features."
 )
-
-# Mutable candidate universe (autoresearch may add/remove any US stock or ETF)
-CANDIDATE_UNIVERSE: tuple[str, ...] = (
-    "NVDA", "GOOGL", "AMZN", "AVGO", "VST", "MSFT", "AAPL", "META",
-    "BRK-B", "JPM", "UNH", "LLY", "XOM", "COST", "HD", "CAT",
-    "SPY", "QQQ", "TLT", "GLD", "XLV", "XLE", "XLF", "XLP", "XLK", "XLI",
-)
-
-
-def get_universe(held_tickers: list[str] | None = None) -> list[str]:
-    """Return deduplicated candidate tickers (train.py universe + any currently held positions)."""
-    seen: list[str] = []
-    for t in (*CANDIDATE_UNIVERSE, *(held_tickers or [])):
-        sym = str(t).upper().strip()
-        if sym and sym not in seen:
-            seen.append(sym)
-    return seen
-
 
 # ---------------------------------------------------------------------------
-# Strategy Configuration (Hyperparameters)
+# Model & Training Configuration (Hyperparameters)
 # ---------------------------------------------------------------------------
 
 @dataclass
-class StrategyConfig:
-    # Lookback windows (trading days)
-    mom_short_days: int = 20
-    mom_med_days: int = 60
-    mom_long_days: int = 120
-    ema_fast: int = 20
-    ema_slow: int = 50
-    sma_regime: int = 200
-    vol_lookback: int = 30
-    rsi_lookback: int = 14
-    drawdown_lookback: int = 60
+class ModelConfig:
+    n_features: int = NUM_FEATURES
+    d_model: int = 96
+    n_layers: int = 3
+    mlp_mult: int = 2
+    dropout: float = 0.15
+    softcap: float = 0.50
 
-    # Factor weights in composite alpha score
-    w_mom_med: float = 0.90
-    w_mom_long: float = 0.50
-    w_rel_strength: float = 0.85
-    w_ema_trend: float = 0.45
-    w_mean_reversion: float = 0.25
-    w_fcf_yield: float = 1.60
-    w_quality: float = 0.55
-    w_value_pe: float = 0.30
-    w_vol_penalty: float = 0.40
-    w_drawdown_penalty: float = 0.35
+    # Optimizer & schedule
+    lr: float = 1.5e-3
+    scalar_lr: float = 5e-3
+    weight_decay: float = 1e-2
+    beta1: float = 0.90
+    beta2: float = 0.95
+    grad_clip: float = 1.0
+    batch_size: int = 512
+    warmup_ratio: float = 0.08
+    warmdown_ratio: float = 0.40
+    final_lr_frac: float = 0.05
 
-    # Regime detection thresholds
-    regime_vol_high: float = 0.26
-    regime_vol_extreme: float = 0.38
-    regime_breadth_low: float = 0.35
-    risk_on_equity_budget: float = 1.00
-    caution_equity_budget: float = 0.70
-    risk_off_equity_budget: float = 0.35
-
-    # Portfolio construction & risk limits
-    max_positions: int = 5
-    min_score_threshold: float = 0.02
-    max_single_weight: float = 0.35
-    min_position_weight: float = 0.04
-    use_inverse_vol_sizing: bool = True
-    conviction_tilt: float = 0.65
+    # Loss & portfolio mapping
+    rank_loss_weight: float = 0.25
+    top_k: int = 8
+    max_single_weight: float = 0.22
     spy_core_floor: float = 0.15
-    spy_defensive_allocation: float = 0.25
-    defensive_etfs: tuple[str, ...] = ("SPY", "TLT", "GLD", "XLV", "XLP")
-    min_history_days: int = 30
-
-
-DEFAULT_CONFIG = StrategyConfig()
 
 
 # ---------------------------------------------------------------------------
-# Safe Math & Time-Series Primitives
+# PyTorch Model (Karpathy-style RMSNorm, ReLU^2 MLP, x0 & resid lambdas)
 # ---------------------------------------------------------------------------
 
-def _safe_float(val: Any, default: float = 0.0) -> float:
-    try:
-        f = float(val)
-        return f if math.isfinite(f) else default
-    except (TypeError, ValueError):
-        return default
+def norm(x: torch.Tensor) -> torch.Tensor:
+    return F.rms_norm(x, (x.size(-1),))
 
 
-def _clamp(val: float, lo: float, hi: float) -> float:
-    return max(lo, min(hi, val))
+class AlphaResBlock(nn.Module):
+    def __init__(self, cfg: ModelConfig):
+        super().__init__()
+        hidden = cfg.d_model * cfg.mlp_mult
+        self.c_fc = nn.Linear(cfg.d_model, hidden, bias=False)
+        self.c_proj = nn.Linear(hidden, cfg.d_model, bias=False)
+        self.drop = nn.Dropout(cfg.dropout)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = self.c_fc(norm(x))
+        h = F.relu(h).square()
+        h = self.drop(h)
+        h = self.c_proj(h)
+        return x + h
 
 
-def _pct_return(close: pd.Series, days: int) -> float:
-    if len(close) <= days or days <= 0:
-        return 0.0
-    p0 = _safe_float(close.iloc[-days - 1], 0.0)
-    p1 = _safe_float(close.iloc[-1], 0.0)
-    if p0 <= 0.0 or p1 <= 0.0:
-        return 0.0
-    return (p1 - p0) / p0
+class StockAlphaNet(nn.Module):
+    def __init__(self, cfg: ModelConfig):
+        super().__init__()
+        self.cfg = cfg
+        self.in_proj = nn.Linear(cfg.n_features, cfg.d_model, bias=False)
+        self.blocks = nn.ModuleList([AlphaResBlock(cfg) for _ in range(cfg.n_layers)])
+        self.resid_lambdas = nn.Parameter(torch.ones(cfg.n_layers))
+        self.x0_lambdas = nn.Parameter(torch.full((cfg.n_layers,), 0.1))
+        self.head = nn.Linear(cfg.d_model, 1, bias=False)
+        self.init_weights()
 
+    @torch.no_grad()
+    def init_weights(self) -> None:
+        nn.init.normal_(self.in_proj.weight, mean=0.0, std=0.05)
+        nn.init.normal_(self.head.weight, mean=0.0, std=0.02)
+        for block in self.blocks:
+            nn.init.normal_(block.c_fc.weight, mean=0.0, std=0.05)
+            nn.init.zeros_(block.c_proj.weight)
 
-def _sma(close: pd.Series, window: int) -> float:
-    if close.empty:
-        return 0.0
-    w = min(window, len(close))
-    return _safe_float(close.tail(w).mean(), 0.0)
-
-
-def _ema(close: pd.Series, span: int) -> float:
-    if close.empty:
-        return 0.0
-    return _safe_float(close.ewm(span=max(2, span), adjust=False).mean().iloc[-1], 0.0)
-
-
-def _annualized_vol(close: pd.Series, days: int) -> float:
-    if len(close) < 5:
-        return 0.25
-    w = min(days, len(close) - 1)
-    rets = close.tail(w + 1).pct_change().dropna()
-    if rets.empty:
-        return 0.25
-    vol = _safe_float(rets.std(), 0.0) * math.sqrt(252.0)
-    return _clamp(vol, 0.05, 1.50) if vol > 0 else 0.25
-
-
-def _rolling_drawdown(close: pd.Series, days: int) -> float:
-    if close.empty:
-        return 0.0
-    w = min(days, len(close))
-    sub = close.tail(w)
-    peak = _safe_float(sub.max(), 0.0)
-    curr = _safe_float(sub.iloc[-1], 0.0)
-    if peak <= 0.0:
-        return 0.0
-    return max(0.0, (peak - curr) / peak)
-
-
-def _rsi(close: pd.Series, period: int = 14) -> float:
-    if len(close) < period + 2:
-        return 50.0
-    delta = close.diff().dropna().tail(period * 2)
-    gains = delta.clip(lower=0.0).ewm(alpha=1.0 / period, adjust=False).mean()
-    losses = (-delta.clip(upper=0.0)).ewm(alpha=1.0 / period, adjust=False).mean()
-    avg_gain = _safe_float(gains.iloc[-1], 0.0)
-    avg_loss = _safe_float(losses.iloc[-1], 0.0)
-    if avg_loss <= 1e-12:
-        return 100.0 if avg_gain > 0 else 50.0
-    rs = avg_gain / avg_loss
-    return 100.0 - (100.0 / (1.0 + rs))
-
-
-def _zscore_from_mean(close: pd.Series, window: int = 20) -> float:
-    if len(close) < max(5, window):
-        return 0.0
-    sub = close.tail(window)
-    mu = _safe_float(sub.mean(), 0.0)
-    sd = _safe_float(sub.std(), 0.0)
-    curr = _safe_float(sub.iloc[-1], 0.0)
-    if sd <= 1e-9:
-        return 0.0
-    return _clamp((curr - mu) / sd, -3.0, 3.0)
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = norm(self.in_proj(x))
+        x0 = x
+        for i, block in enumerate(self.blocks):
+            x = self.resid_lambdas[i] * x + self.x0_lambdas[i] * x0
+            x = block(x)
+        x = norm(x)
+        out = self.head(x)
+        cap = self.cfg.softcap
+        return cap * torch.tanh(out / cap)
 
 
 # ---------------------------------------------------------------------------
-# Technical & Cross-Sectional Factor Library
+# Loss, Optimizer & LR Schedule
 # ---------------------------------------------------------------------------
 
-def compute_technical_factors(
-    hist: pd.DataFrame,
-    spy_hist: pd.DataFrame | None,
-    cfg: StrategyConfig = DEFAULT_CONFIG,
-) -> dict[str, float]:
-    """Extract strictly causal technical factors using only history <= as_of_date."""
-    close = hist["Close"].astype(float)
-    price = _safe_float(close.iloc[-1], 0.0)
-
-    mom_short = _pct_return(close, min(cfg.mom_short_days, max(1, len(close) - 1)))
-    mom_med = _pct_return(close, min(cfg.mom_med_days, max(1, len(close) - 1)))
-    mom_long = _pct_return(close, min(cfg.mom_long_days, max(1, len(close) - 1)))
-
-    ema_f = _ema(close, cfg.ema_fast)
-    ema_s = _ema(close, cfg.ema_slow)
-    ema_spread = ((ema_f - ema_s) / ema_s) if ema_s > 0 else 0.0
-
-    sma_200 = _sma(close, cfg.sma_regime)
-    above_200 = ((price - sma_200) / sma_200) if sma_200 > 0 else 0.0
-
-    vol = _annualized_vol(close, cfg.vol_lookback)
-    dd = _rolling_drawdown(close, cfg.drawdown_lookback)
-    rsi_val = _rsi(close, cfg.rsi_lookback)
-    z20 = _zscore_from_mean(close, cfg.mom_short_days)
-
-    # Mean-reversion signal: reward oversold pullbacks inside uptrends, penalize parabolic spikes
-    rsi_signal = _clamp((50.0 - rsi_val) / 50.0, -0.5, 0.5)
-    mr_signal = (0.5 * rsi_signal) - (0.15 * z20)
-
-    spy_mom_med = 0.0
-    spy_mom_short = 0.0
-    if spy_hist is not None and not spy_hist.empty and len(spy_hist) > 10:
-        spy_close = spy_hist["Close"].astype(float)
-        spy_mom_med = _pct_return(spy_close, min(cfg.mom_med_days, max(1, len(spy_close) - 1)))
-        spy_mom_short = _pct_return(spy_close, min(cfg.mom_short_days, max(1, len(spy_close) - 1)))
-
-    rel_strength_med = mom_med - spy_mom_med
-    rel_strength_short = mom_short - spy_mom_short
-    rel_strength = (0.7 * rel_strength_med) + (0.3 * rel_strength_short)
-
-    # Risk-adjusted momentum (Sharpe-like)
-    sharpe_mom = mom_med / max(vol, 0.10)
-
-    return {
-        "price": price,
-        "mom_short": mom_short,
-        "mom_med": mom_med,
-        "mom_long": mom_long,
-        "ema_spread": _clamp(ema_spread, -0.25, 0.25),
-        "above_200": _clamp(above_200, -0.40, 0.60),
-        "vol": vol,
-        "drawdown": dd,
-        "rsi": rsi_val,
-        "mean_reversion": mr_signal,
-        "rel_strength": _clamp(rel_strength, -0.50, 0.80),
-        "sharpe_mom": _clamp(sharpe_mom, -2.0, 3.0),
-    }
+def compute_loss(preds: torch.Tensor, targets: torch.Tensor, rank_weight: float = 0.25) -> torch.Tensor:
+    huber = F.smooth_l1_loss(preds, targets, beta=0.05)
+    if preds.numel() < 4 or rank_weight <= 0.0:
+        return huber
+    # Cross-sectional cosine correlation loss (rewards ranking winners above losers)
+    p_c = preds - preds.mean()
+    t_c = targets - targets.mean()
+    denom = (p_c.norm() * t_c.norm()).clamp_min(1e-8)
+    corr_loss = 1.0 - (p_c * t_c).sum() / denom
+    return huber + rank_weight * corr_loss
 
 
-# ---------------------------------------------------------------------------
-# Fundamental Quality & Valuation Factor Library
-# ---------------------------------------------------------------------------
-
-def compute_fundamental_factors(fund: dict[str, Any]) -> dict[str, float]:
-    """Compute bounded FCF yield, profitability quality, growth, and valuation factors."""
-    if not fund:
-        return {"fcf_yield": 0.0, "quality": 0.0, "value_pe": 0.0, "has_fundamentals": 0.0}
-
-    fcf = _safe_float(fund.get("freeCashflow"), 0.0)
-    mcap = _safe_float(fund.get("marketCap"), 0.0)
-    fcf_yield = _clamp(fcf / mcap, -0.10, 0.15) if mcap > 0 else 0.0
-
-    margins = _clamp(_safe_float(fund.get("profitMargins"), 0.0), -0.30, 0.60)
-    rev_growth = _clamp(_safe_float(fund.get("revenueGrowth"), 0.0), -0.40, 0.80)
-    roe = _clamp(_safe_float(fund.get("returnOnEquity"), 0.0), -0.30, 0.60)
-    debt_eq = _safe_float(fund.get("debtToEquity"), 0.0)
-    leverage_pen = _clamp((debt_eq - 120.0) / 400.0, 0.0, 0.25) if debt_eq > 120.0 else 0.0
-
-    quality = (0.45 * margins) + (0.35 * rev_growth) + (0.20 * roe) - leverage_pen
-
-    fwd_pe = _safe_float(fund.get("forwardPE"), 0.0)
-    if 3.0 <= fwd_pe <= 120.0:
-        # Earnings yield centered around 4% (PE=25)
-        earnings_yield = (1.0 / fwd_pe) - 0.04
-        value_pe = _clamp(earnings_yield * 2.5, -0.15, 0.20)
-    else:
-        value_pe = 0.0
-
-    return {
-        "fcf_yield": fcf_yield,
-        "quality": quality,
-        "value_pe": value_pe,
-        "has_fundamentals": 1.0,
-    }
-
-
-# ---------------------------------------------------------------------------
-# Market Regime & Breadth Detector
-# ---------------------------------------------------------------------------
-
-def detect_market_regime(
-    history_by_ticker: dict[str, pd.DataFrame],
-    cfg: StrategyConfig = DEFAULT_CONFIG,
-) -> dict[str, Any]:
-    """
-    Classify the current market environment into:
-      - 'risk_on'  : SPY in uptrend, low/moderate vol, healthy breadth
-      - 'caution'  : mixed trend, elevated vol, or weak breadth
-      - 'risk_off' : SPY downtrend + high vol or broad selloff
-    """
-    spy_hist = history_by_ticker.get("SPY")
-    spy_trend_ok = True
-    spy_vol = 0.16
-    spy_mom_20 = 0.0
-
-    if spy_hist is not None and not spy_hist.empty and len(spy_hist) >= 20:
-        spy_close = spy_hist["Close"].astype(float)
-        spy_px = _safe_float(spy_close.iloc[-1], 0.0)
-        spy_sma = _sma(spy_close, cfg.sma_regime)
-        spy_ema_f = _ema(spy_close, cfg.ema_fast)
-        spy_ema_s = _ema(spy_close, cfg.ema_slow)
-        spy_trend_ok = (spy_px >= spy_sma * 0.99) and (spy_ema_f >= spy_ema_s * 0.985)
-        spy_vol = _annualized_vol(spy_close, cfg.vol_lookback)
-        spy_mom_20 = _pct_return(spy_close, min(cfg.mom_short_days, len(spy_close) - 1))
-
-    # Universe breadth: fraction of non-SPY tickers trading above their 50d EMA
-    above_count = 0
-    total_count = 0
-    for t, df in history_by_ticker.items():
-        if t == "SPY" or df is None or df.empty or len(df) < 20:
+def setup_optimizer(model: StockAlphaNet, cfg: ModelConfig) -> torch.optim.Optimizer:
+    matrix_params = []
+    scalar_params = []
+    for name, p in model.named_parameters():
+        if not p.requires_grad:
             continue
-        c = df["Close"].astype(float)
-        if _safe_float(c.iloc[-1], 0.0) >= _ema(c, cfg.ema_slow):
-            above_count += 1
-        total_count += 1
-    breadth = (above_count / total_count) if total_count > 0 else 0.5
+        if p.ndim >= 2:
+            matrix_params.append(p)
+        else:
+            scalar_params.append(p)
+    param_groups = [
+        {"params": matrix_params, "lr": cfg.lr, "weight_decay": cfg.weight_decay},
+        {"params": scalar_params, "lr": cfg.scalar_lr, "weight_decay": 0.0},
+    ]
+    opt = torch.optim.AdamW(param_groups, betas=(cfg.beta1, cfg.beta2), eps=1e-8)
+    for g in opt.param_groups:
+        g["initial_lr"] = g["lr"]
+    return opt
 
-    if spy_vol >= cfg.regime_vol_extreme or (not spy_trend_ok and spy_mom_20 < -0.04):
-        regime = "risk_off"
-        equity_budget = cfg.risk_off_equity_budget
-    elif (not spy_trend_ok) or spy_vol >= cfg.regime_vol_high or breadth < cfg.regime_breadth_low:
-        regime = "caution"
-        equity_budget = cfg.caution_equity_budget
-    else:
-        regime = "risk_on"
-        equity_budget = cfg.risk_on_equity_budget
 
-    return {
-        "regime": regime,
-        "equity_budget": equity_budget,
-        "spy_trend_ok": spy_trend_ok,
-        "spy_vol": round(spy_vol, 4),
-        "breadth": round(breadth, 3),
-    }
+def get_lr_multiplier(progress: float, cfg: ModelConfig) -> float:
+    if progress < cfg.warmup_ratio and cfg.warmup_ratio > 0:
+        return (progress + 1e-6) / cfg.warmup_ratio
+    if progress < 1.0 - cfg.warmdown_ratio:
+        return 1.0
+    cooldown = max(0.0, (1.0 - progress) / max(1e-6, cfg.warmdown_ratio))
+    return cooldown * 1.0 + (1.0 - cooldown) * cfg.final_lr_frac
 
 
 # ---------------------------------------------------------------------------
-# Composite Alpha Scoring & Portfolio Construction
+# Portfolio Weight Mapping (Inference)
 # ---------------------------------------------------------------------------
 
-def score_ticker(
-    ticker: str,
-    hist: pd.DataFrame,
-    spy_hist: pd.DataFrame | None,
-    fund: dict[str, Any],
-    cfg: StrategyConfig = DEFAULT_CONFIG,
+@torch.no_grad()
+def predict_weights(
+    model: nn.Module,
+    latest_x: torch.Tensor,
+    latest_tickers: list[str],
+    cfg: ModelConfig | None = None,
+    device: str = "cpu",
 ) -> dict[str, float]:
-    """Return full factor breakdown and composite score for a single ticker."""
-    if hist is None or hist.empty or len(hist) < cfg.min_history_days:
-        return {"score": -999.0, "vol": 0.30}
-
-    tech = compute_technical_factors(hist, spy_hist, cfg)
-    fnd = compute_fundamental_factors(fund)
-
-    score = (
-        cfg.w_mom_med * tech["mom_med"]
-        + cfg.w_mom_long * tech["mom_long"]
-        + cfg.w_rel_strength * tech["rel_strength"]
-        + cfg.w_ema_trend * tech["ema_spread"]
-        + cfg.w_mean_reversion * tech["mean_reversion"]
-        + cfg.w_fcf_yield * fnd["fcf_yield"]
-        + cfg.w_quality * fnd["quality"]
-        + cfg.w_value_pe * fnd["value_pe"]
-        - cfg.w_vol_penalty * max(0.0, tech["vol"] - 0.15)
-        - cfg.w_drawdown_penalty * tech["drawdown"]
-    )
-
-    return {
-        "score": score,
-        "vol": tech["vol"],
-        "mom_med": tech["mom_med"],
-        "rel_strength": tech["rel_strength"],
-        "fcf_yield": fnd["fcf_yield"],
-        "quality": fnd["quality"],
-    }
-
-
-def optimize_weights(
-    candidates: list[tuple[float, str, float]],
-    equity_budget: float,
-    regime: str,
-    has_spy: bool,
-    available_defensive: list[str],
-    cfg: StrategyConfig = DEFAULT_CONFIG,
-) -> dict[str, float]:
-    """
-    Convert ranked (score, ticker, vol) candidates into risk-budgeted target weights.
-    Respects single-position caps, inverse-vol sizing, and regime cash/SPY buffers.
-    """
-    if equity_budget <= 0.01:
+    """Convert trained model predictions on today's universe into target portfolio weights."""
+    c = cfg or getattr(model, "cfg", ModelConfig())
+    if latest_x is None or latest_x.numel() == 0 or not latest_tickers:
         return {}
+    model.eval()
+    preds = model(latest_x.to(device)).squeeze(-1).detach().cpu().tolist()
+    if isinstance(preds, float):
+        preds = [preds]
 
-    picks = candidates[: cfg.max_positions]
-    if not picks:
-        if has_spy and regime != "risk_off":
-            return {"SPY": round(min(cfg.spy_defensive_allocation, equity_budget), 4)}
-        if available_defensive:
-            per = round(min(cfg.spy_defensive_allocation, equity_budget) / len(available_defensive), 4)
-            return {t: per for t in available_defensive if per >= 0.01}
-        return {}
+    scored = sorted(
+        [(float(p), t) for p, t in zip(preds, latest_tickers) if t != "SPY" and float(p) > 0.0],
+        reverse=True,
+    )[: c.top_k]
 
-    # Reserve optional SPY core floor in risk_on / caution regimes if SPY is available
-    spy_alloc = 0.0
-    if has_spy and regime in {"risk_on", "caution"} and cfg.spy_core_floor > 0:
-        spy_alloc = min(cfg.spy_core_floor, equity_budget * 0.4)
+    if not scored:
+        return {"SPY": c.spy_core_floor} if "SPY" in latest_tickers else {}
 
-    stock_budget = max(0.0, equity_budget - spy_alloc)
-
-    raw_scores: dict[str, float] = {}
-    for score, ticker, vol in picks:
-        conviction = max(0.01, score) ** cfg.conviction_tilt
-        inv_vol = (1.0 / max(vol, 0.10)) if cfg.use_inverse_vol_sizing else 1.0
-        raw_scores[ticker] = conviction * inv_vol
-
-    total_raw = sum(raw_scores.values())
-    if total_raw <= 0.0:
-        return {"SPY": round(spy_alloc, 4)} if spy_alloc > 0 else {}
+    total_score = sum(p for p, _ in scored)
+    spy_alloc = c.spy_core_floor if "SPY" in latest_tickers else 0.0
+    stock_budget = max(0.0, 1.0 - spy_alloc)
 
     weights: dict[str, float] = {}
-    for ticker, raw in raw_scores.items():
-        w = stock_budget * (raw / total_raw)
-        w = min(w, cfg.max_single_weight)
-        if w >= cfg.min_position_weight:
-            weights[ticker] = round(w, 4)
+    for p, t in scored:
+        w = min(c.max_single_weight, stock_budget * (p / total_score))
+        if w >= 0.02:
+            weights[t] = round(w, 4)
 
-    # Re-allocate capped slack into SPY if available (without exceeding equity_budget)
-    used = sum(weights.values())
-    slack = max(0.0, equity_budget - used)
-    if has_spy and (spy_alloc > 0 or slack > 0.02):
-        spy_target = min(cfg.max_single_weight, max(spy_alloc, min(slack, cfg.spy_defensive_allocation)))
-        if spy_target >= 0.01 and used + spy_target <= equity_budget + 1e-6:
-            weights["SPY"] = round(weights.get("SPY", 0.0) + spy_target, 4)
+    slack = max(0.0, 1.0 - sum(weights.values()))
+    if "SPY" in latest_tickers and slack > 0.01:
+        weights["SPY"] = round(min(c.max_single_weight, max(spy_alloc, slack * 0.5)), 4)
 
-    # Final safety normalization so sum(weights) <= equity_budget <= 1.0
     total_w = sum(weights.values())
-    cap = min(1.0, equity_budget)
-    if total_w > cap and total_w > 0:
-        scale = cap / total_w
-        weights = {k: round(v * scale, 4) for k, v in weights.items() if v * scale >= 0.005}
-
+    if total_w > 1.0 and total_w > 0:
+        scale = 1.0 / total_w
+        weights = {k: round(v * scale, 4) for k, v in weights.items() if v * scale >= 0.01}
     return weights
 
 
-def target_weights(
-    history_by_ticker: dict[str, pd.DataFrame],
-    fundamentals_by_ticker: dict[str, dict[str, Any]],
-    as_of_date: pd.Timestamp,
-    cfg: StrategyConfig = DEFAULT_CONFIG,
+def predict_weights_from_checkpoint(
+    ckpt_path: Path,
+    latest_x: torch.Tensor,
+    latest_tickers: list[str],
+    device: str | None = None,
 ) -> dict[str, float]:
-    """
-    Main entry point required by src/eval_harness.py.
-    Returns {ticker: weight} with 0 <= weight <= 1.0 and sum(weights) <= 1.0.
-    """
-    regime_info = detect_market_regime(history_by_ticker, cfg)
-    spy_hist = history_by_ticker.get("SPY")
-    has_spy = spy_hist is not None and not spy_hist.empty
+    """Load saved data/model.pt checkpoint and compute target portfolio weights."""
+    dev = device or get_best_device()
+    payload = torch.load(ckpt_path, map_location=dev, weights_only=False)
+    cfg_dict = payload.get("config", {})
+    cfg = ModelConfig(**{k: v for k, v in cfg_dict.items() if k in ModelConfig.__dataclass_fields__})
+    model = StockAlphaNet(cfg).to(dev)
+    model.load_state_dict(payload["state_dict"])
+    return predict_weights(model, latest_x, latest_tickers, cfg=cfg, device=dev)
 
-    scored: list[tuple[float, str, float]] = []
-    available_defensive: list[str] = []
 
-    for ticker, hist in history_by_ticker.items():
-        if ticker in cfg.defensive_etfs and ticker != "SPY":
-            if hist is not None and not hist.empty and len(hist) >= cfg.min_history_days:
-                available_defensive.append(ticker)
-        if ticker == "SPY":
-            continue
-        metrics = score_ticker(
-            ticker,
-            hist,
-            spy_hist,
-            fundamentals_by_ticker.get(ticker, {}),
-            cfg,
+# ---------------------------------------------------------------------------
+# Time-Budgeted Training Loop (Karpathy train.py pattern)
+# ---------------------------------------------------------------------------
+
+def train_and_eval(
+    dataset: dict[str, Any] | None = None,
+    time_budget: float = TIME_BUDGET,
+    save_path: Path | None = MODEL_PATH,
+    device: str | None = None,
+    cfg: ModelConfig | None = None,
+) -> dict[str, Any]:
+    t_start = time.time()
+    dev = device or get_best_device()
+    c = cfg or ModelConfig()
+    ds = dataset if dataset is not None else torch.load(DATASET_PATH, map_location="cpu", weights_only=False)
+
+    torch.manual_seed(42)
+    model = StockAlphaNet(c).to(dev)
+    optimizer = setup_optimizer(model, c)
+    num_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+
+    train_loader = make_dataloader(ds, split="train", batch_size=min(c.batch_size, max(16, ds["train_x"].shape[0])), device=dev)
+
+    smooth_loss = 0.0
+    total_training_time = 0.0
+    step = 0
+
+    model.train()
+    while True:
+        t0 = time.time()
+        bx, by, _ = next(train_loader)
+        preds = model(bx).squeeze(-1)
+        loss = compute_loss(preds, by, rank_weight=c.rank_loss_weight)
+        loss.backward()
+        if c.grad_clip > 0:
+            torch.nn.utils.clip_grad_norm_(model.parameters(), c.grad_clip)
+
+        progress = min(total_training_time / max(0.1, time_budget), 1.0)
+        lrm = get_lr_multiplier(progress, c)
+        for g in optimizer.param_groups:
+            g["lr"] = g["initial_lr"] * lrm
+        optimizer.step()
+        model.zero_grad(set_to_none=True)
+
+        loss_f = float(loss.detach().item())
+        if math.isnan(loss_f) or loss_f > 100.0:
+            raise RuntimeError(f"Training diverged (loss={loss_f})")
+
+        dt_sec = time.time() - t0
+        if step > 2:
+            total_training_time += dt_sec
+        smooth_loss = 0.9 * smooth_loss + 0.1 * loss_f
+
+        if step == 0:
+            gc.collect()
+
+        step += 1
+        if step >= 5 and total_training_time >= time_budget:
+            break
+
+    metrics = evaluate_score(model, ds, device=dev, top_k=c.top_k)
+    t_end = time.time()
+
+    if save_path is not None:
+        save_path.parent.mkdir(parents=True, exist_ok=True)
+        torch.save(
+            {
+                "state_dict": {k: v.detach().cpu() for k, v in model.state_dict().items()},
+                "config": asdict(c),
+                "metrics": metrics,
+                "num_params": num_params,
+                "strategy_name": STRATEGY_NAME,
+            },
+            save_path,
         )
-        if metrics["score"] > cfg.min_score_threshold:
-            scored.append((metrics["score"], ticker, metrics["vol"]))
 
-    scored.sort(reverse=True)
-    return optimize_weights(
-        candidates=scored,
-        equity_budget=regime_info["equity_budget"],
-        regime=regime_info["regime"],
-        has_spy=has_spy,
-        available_defensive=available_defensive,
-        cfg=cfg,
-    )
-
-
-def describe_strategy() -> dict[str, Any]:
-    """Return strategy metadata and hyperparameters for logging/diagnostics."""
     return {
+        **metrics,
+        "training_seconds": round(total_training_time, 1),
+        "total_seconds": round(t_end - t_start, 1),
+        "num_steps": step,
+        "num_params": num_params,
+        "num_params_K": round(num_params / 1000.0, 1),
         "strategy_name": STRATEGY_NAME,
-        "hypothesis": STRATEGY_HYPOTHESIS,
-        "config": asdict(DEFAULT_CONFIG),
     }
+
+
+if __name__ == "__main__":
+    res = train_and_eval()
+    print("---")
+    for k in (
+        "val_score",
+        "val_excess_pct",
+        "beat_spy_rate",
+        "max_drawdown_pct",
+        "training_seconds",
+        "total_seconds",
+        "num_steps",
+        "num_params_K",
+        "samples",
+    ):
+        print(f"{k}: {res.get(k)}")

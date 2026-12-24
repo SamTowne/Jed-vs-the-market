@@ -1,53 +1,45 @@
 import pandas as pd
+import torch
 
-from src.eval_harness import evaluate_strategy
+import prepare
 import train
 
 
-def _make_history(start: str, periods: int, start_price: float, daily_ret: float) -> pd.DataFrame:
+def _make_price_df(start: str, periods: int, start_price: float, daily_ret: float) -> pd.DataFrame:
     dates = pd.date_range(start=start, periods=periods, freq="B")
     prices = [start_price * ((1.0 + daily_ret) ** i) for i in range(periods)]
     return pd.DataFrame({"Date": dates, "Close": prices})
 
 
-def test_train_produces_valid_multi_factor_weights():
-    spy_hist = _make_history("2025-01-01", 260, 400.0, 0.0003)
-    nvda_hist = _make_history("2025-01-01", 260, 100.0, 0.0014)
-    weak_hist = _make_history("2025-01-01", 260, 100.0, -0.0010)
+def test_stock_alpha_net_param_count_and_training_step():
+    cfg = train.ModelConfig()
+    model = train.StockAlphaNet(cfg)
+    n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    assert 50_000 <= n_params <= 200_000
 
-    histories = {"SPY": spy_hist, "NVDA": nvda_hist, "WEAK": weak_hist}
-    fundamentals = {
-        "NVDA": {"freeCashflow": 50e9, "marketCap": 2e12, "forwardPE": 28.0, "profitMargins": 0.45, "revenueGrowth": 0.35},
-        "WEAK": {"freeCashflow": -1e9, "marketCap": 50e9, "forwardPE": 80.0, "profitMargins": -0.05, "revenueGrowth": -0.10},
-    }
+    x = torch.randn(32, prepare.NUM_FEATURES)
+    y = torch.randn(32) * 0.05
+    opt = train.setup_optimizer(model, cfg)
+    loss0 = train.compute_loss(model(x).squeeze(-1), y)
+    loss0.backward()
+    opt.step()
+    opt.zero_grad(set_to_none=True)
+    assert torch.isfinite(loss0)
 
-    weights = train.target_weights(histories, fundamentals, pd.Timestamp("2025-12-30"))
+
+def test_train_and_eval_and_predict_weights(tmp_path):
+    spy = _make_price_df("2023-01-01", 320, 400.0, 0.0003)
+    win = _make_price_df("2023-01-01", 320, 100.0, 0.0014)
+    lose = _make_price_df("2023-01-01", 320, 100.0, -0.0007)
+    ds = prepare.build_dataset_from_frames({"SPY": spy, "WIN": win, "LOSE": lose})
+
+    ckpt_path = tmp_path / "model.pt"
+    result = train.train_and_eval(dataset=ds, time_budget=1.5, save_path=ckpt_path, device="cpu")
+    assert ckpt_path.exists()
+    assert "val_score" in result
+    assert result["num_steps"] >= 1
+
+    weights = train.predict_weights_from_checkpoint(ckpt_path, ds["latest_x"], ds["latest_tickers"], device="cpu")
     assert isinstance(weights, dict)
     assert all(0.0 <= w <= 1.0 for w in weights.values())
     assert sum(weights.values()) <= 1.0 + 1e-6
-    assert weights.get("NVDA", 0.0) > weights.get("WEAK", 0.0)
-
-
-def test_regime_detector_switches_risk_off_in_bear_market():
-    bear_spy = _make_history("2025-01-01", 260, 500.0, -0.0020)
-    weak_stock = _make_history("2025-01-01", 260, 100.0, -0.0025)
-    histories = {"SPY": bear_spy, "WEAK": weak_stock}
-
-    regime = train.detect_market_regime(histories, train.DEFAULT_CONFIG)
-    assert regime["regime"] in {"risk_off", "caution"}
-    assert regime["equity_budget"] < 1.0
-
-    weights = train.target_weights(histories, {}, pd.Timestamp("2025-12-30"))
-    assert sum(weights.values()) <= regime["equity_budget"] + 1e-4
-
-
-def test_train_passes_eval_harness():
-    spy_hist = _make_history("2025-01-01", 320, 400.0, 0.0003)
-    nvda_hist = _make_history("2025-01-01", 320, 100.0, 0.0012)
-    bundles = [
-        {"ticker": "NVDA", "history": nvda_hist, "fundamentals": {"freeCashflow": 50e9, "marketCap": 2e12}},
-        {"ticker": "SPY", "history": spy_hist, "fundamentals": {}},
-    ]
-    res = evaluate_strategy(train, bundles, spy_hist, horizon_days=60, step_days=30, min_prior_days=120, min_samples=2)
-    assert res["valid"] is True
-    assert res["samples"] >= 2

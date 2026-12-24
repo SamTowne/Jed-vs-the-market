@@ -13,5 +13,9 @@
     "base_url": "http://localhost:11434",
     "api_key_env": ""
   },
+  "autoresearch": {
+    "max_experiments": 100,
+    "time_budget": 300
+  },
   "sec_user_agent": "JedVsTheMarket/1.0 (research@example.com)"
 }

@@ -14,7 +14,7 @@
     "api_key_env": ""
   },
   "autoresearch": {
-    "max_experiments": 100,
+    "max_experiments": 48,
     "time_budget": 300
   },
   "sec_user_agent": "JedVsTheMarket/1.0 (research@example.com)"

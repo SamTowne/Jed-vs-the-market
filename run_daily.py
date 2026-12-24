@@ -128,9 +128,9 @@ def main() -> None:
         cfg_path = ROOT / "watchlist.json"
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     data_dir = ROOT / "data"
-    run_date = dt.date.today().isoformat()
+    ar_date = dt.date.today().isoformat()
     llm_cfg = cfg["llm"]
-    autoresearch_cfg = cfg["autoresearch"]
+    autoresearch_cfg = cfg.get("autoresearch", {})
     model_label = f"{llm_cfg.get('provider', 'ollama')}:{llm_cfg.get('model', 'qwen3:8b')}"
     sec_ua = cfg.get("sec_user_agent", "JedVsTheMarket/1.0 (research@example.com)")
 
@@ -173,7 +173,7 @@ def main() -> None:
                     dataset=ds,
                     llm_cfg=llm_cfg,
                     **autoresearch_cfg,
-                    run_date=run_date,
+                    run_date=ar_date,
                     model_path=model_path,
                     program_path=program_path,
                 )
@@ -201,10 +201,12 @@ def main() -> None:
                 bundles=bundles,
                 spy_history=spy_hist,
                 llm_cfg=llm_cfg,
-                run_date=run_date,
+                run_date=ar_date,
                 program_path=program_path,
             )
             eval_res = ar_res.get("incumbent")
+
+    run_date = dt.date.today().isoformat()
 
     winner = {
         "strategy_id": "train_py",

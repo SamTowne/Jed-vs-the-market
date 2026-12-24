@@ -6,6 +6,7 @@ import ast
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -21,6 +22,43 @@ _FORBIDDEN_MODULES = {
     "shutil", "importlib", "ctypes", "pickle", "http", "ftplib",
 }
 _FORBIDDEN_CALLS = {"eval", "exec", "compile", "open", "__import__"}
+
+
+def _git_short_commit(cwd: Path) -> str:
+    try:
+        out = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=str(cwd),
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        if out.returncode == 0 and out.stdout.strip():
+            return out.stdout.strip()[:7]
+    except Exception:
+        pass
+    return "local"
+
+
+def _should_keep(
+    challenger_eval: dict[str, Any],
+    incumbent_eval: dict[str, Any],
+    challenger_loc: int,
+    incumbent_loc: int,
+) -> tuple[bool, str]:
+    """Karpathy keep/discard rule with simplicity criterion."""
+    if not challenger_eval.get("valid"):
+        return False, str(challenger_eval.get("error") or "invalid")
+    c_score = float(challenger_eval.get("score", -999.0))
+    i_score = float(incumbent_eval.get("score", -999.0))
+    loc_delta = challenger_loc - incumbent_loc
+    if loc_delta > 20 and c_score < i_score + 0.05:
+        return False, f"simplicity gate: +{loc_delta} LOC for only {c_score - i_score:+.3f} score"
+    if challenger_loc <= incumbent_loc and c_score >= i_score:
+        return True, "simplification win"
+    if c_score > i_score:
+        return True, "score improved"
+    return False, f"score {c_score} <= {i_score}"
 
 
 def validate_strategy_code(code: str) -> tuple[bool, str]:
@@ -67,7 +105,7 @@ def apply_strategy_mutation(incumbent_code: str, parsed: dict[str, Any]) -> tupl
         old = str(sr.get("old", ""))
         new = str(sr.get("new", ""))
         if not old or old not in incumbent_code:
-            return None, "search_replace 'old' snippet not found in active_strategy.py"
+            return None, "search_replace 'old' snippet not found in train.py"
         return incumbent_code.replace(old, new, 1), ""
 
     if isinstance(parsed.get("config_patch"), dict) and parsed["config_patch"]:
@@ -100,14 +138,14 @@ def _load_module_from_path(path: Path, mod_name: str) -> Any:
 def _append_results_tsv(data_dir: Path, row: dict[str, Any]) -> None:
     tsv_path = data_dir / "results.tsv"
     data_dir.mkdir(parents=True, exist_ok=True)
-    header = "date\tstatus\tscore\texcess_pct\tbeat_spy_pct\tstrategy_name\thypothesis\n"
+    header = "date\tcommit\tstatus\tscore\texcess_pct\tbeat_spy_pct\tloc\tstrategy_name\thypothesis\n"
     if not tsv_path.exists():
         tsv_path.write_text(header, encoding="utf-8")
     hyp = str(row.get("hypothesis", "")).replace("\t", " ").replace("\n", " ")[:180]
     name = str(row.get("strategy_name", "")).replace("\t", " ").replace("\n", " ")[:80]
     line = (
-        f"{row['date']}\t{row['status']}\t{row['score']}\t"
-        f"{row['excess_pct']}\t{row['beat_spy_pct']}\t{name}\t{hyp}\n"
+        f"{row['date']}\t{row.get('commit', 'local')}\t{row['status']}\t{row['score']}\t"
+        f"{row['excess_pct']}\t{row['beat_spy_pct']}\t{row.get('loc', 0)}\t{name}\t{hyp}\n"
     )
     with tsv_path.open("a", encoding="utf-8") as f:
         f.write(line)
@@ -259,7 +297,10 @@ Return ONLY valid JSON:
                     finally:
                         tmp_path.unlink(missing_ok=True)
 
-                    if challenger_eval.get("valid") and float(challenger_eval.get("score", -999.0)) > float(incumbent_eval.get("score", -999.0)):
+                    challenger_loc = len(code.splitlines())
+                    incumbent_loc = len(incumbent_code.splitlines())
+                    keep_ok, keep_reason = _should_keep(challenger_eval, incumbent_eval, challenger_loc, incumbent_loc)
+                    if keep_ok:
                         strategy_path.write_text(code, encoding="utf-8")
                         incumbent_code = code
                         incumbent_eval = challenger_eval
@@ -267,24 +308,23 @@ Return ONLY valid JSON:
                         kept_count += 1
                         status = "keep"
                         research_note = (
-                            f"KEPT {challenger_name} (score {challenger_eval['score']}, "
-                            f"excess {challenger_eval['mean_excess_return_pct']:+.2f}% vs SPY). {research_note}"
+                            f"KEPT {challenger_name} ({keep_reason}: score {challenger_eval['score']}, "
+                            f"excess {challenger_eval['mean_excess_return_pct']:+.2f}% vs SPY, {challenger_loc} LOC). {research_note}"
                         )
                     else:
-                        reason = challenger_eval.get("error") or (
-                            f"score {challenger_eval.get('score')} <= {incumbent_eval.get('score')}"
-                        )
-                        research_note = f"DISCARDED {challenger_name} ({reason}). {research_note}"
+                        research_note = f"DISCARDED {challenger_name} ({keep_reason}). {research_note}"
         except Exception as exc:
             challenger_eval = {"valid": False, "score": -999.0, "error": f"{type(exc).__name__}: {exc}"}
             research_note = f"Autoresearch error ({type(exc).__name__}: {exc}); kept incumbent."
 
         _append_results_tsv(data_dir, {
             "date": run_date,
+            "commit": _git_short_commit(strategy_path.parent),
             "status": status,
             "score": challenger_eval.get("score", -999.0),
             "excess_pct": challenger_eval.get("mean_excess_return_pct", 0.0),
             "beat_spy_pct": challenger_eval.get("beat_spy_rate_pct", 0.0),
+            "loc": len((code if kept else incumbent_code).splitlines()) if 'code' in locals() and code else len(incumbent_code.splitlines()),
             "strategy_name": challenger_name,
             "hypothesis": hypothesis,
         })

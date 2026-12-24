@@ -121,6 +121,7 @@ def decide_daily_trades(
     benchmark_prices: dict[str, float] | None = None,
     price_lookup=None,
     autoresearch_notes: list[dict] | None = None,
+    strategy_weights: dict[str, float] | None = None,
 ) -> tuple[list[dict], str]:
     """Decide at most one batch of BUY/SELL orders (or hold) and return (orders, research_note)."""
     as_of = as_of_date or state.get("last_updated") or dt.date.today().isoformat()
@@ -171,6 +172,7 @@ Rules:
 - You may execute AT MOST ONE batch of trades today, OR return {{"trades": []}} to do nothing.
 - Most days, doing nothing is totally fine for a long-term investor unless there is a clear bargain or rebalance need.
 - Every trade MUST be backed by autoresearch findings and match the exact prices below—no stale years, no contradictions.
+- Active `train.py` Target Weights: {json.dumps(strategy_weights or {})}
 - Recent Autoresearch Findings: {json.dumps(ar_brief)}
 - Current holdings: {json.dumps(state['holdings'])}
 - Watchlist & tested 3Y targets: {json.dumps(candidates)}
@@ -216,7 +218,25 @@ Return ONLY valid JSON:
         except Exception:
             pass
 
-    # Deterministic fallback (only when llm_cfg is None or LLM errors)
+    # Deterministic fallback (only when llm_cfg is None or LLM errors): follow train.py target_weights if provided
+    if strategy_weights and not state["holdings"]:
+        budget = round(state["cash"], 2)
+        orders = []
+        for t, w in sorted(strategy_weights.items(), key=lambda kv: kv[1], reverse=True):
+            px = price_map.get(t) or lookup_fn(t)
+            amt = round(budget * float(w), 2)
+            if px and px > 0 and amt >= 1.0:
+                orders.append({
+                    "action": "BUY",
+                    "ticker": t,
+                    "amount": amt,
+                    "price": float(px),
+                    "upside_3y_pct": 0.0,
+                    "reason": f"Allocated {w * 100:.1f}% per active train.py autoresearch strategy.",
+                })
+        if orders:
+            return orders, _default_research_note(as_of, ranked, orders, state["cash"])
+
     if not state["holdings"]:
         targets = ranked[:3]
         budget = round(state["cash"], 2)
@@ -421,6 +441,7 @@ def update_jed_portfolio(
     winner: dict | None = None,
     price_lookup=None,
     autoresearch_notes: list[dict] | None = None,
+    strategy_weights: dict[str, float] | None = None,
 ) -> dict:
     """Update Jed's portfolio, shadow indexes, and daily research log, enforcing max 1 trade batch/day."""
     port_path = data_dir / "jed_portfolio.json"
@@ -497,6 +518,7 @@ def update_jed_portfolio(
             benchmark_prices=benchmark_prices,
             price_lookup=lookup_fn,
             autoresearch_notes=autoresearch_notes,
+            strategy_weights=strategy_weights,
         )
         # Execute SELLs before BUYs so freed proceeds are available for reinvestment
         ordered = sorted(orders, key=lambda o: 0 if o.get("action") == "SELL" else 1)

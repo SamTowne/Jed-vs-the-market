@@ -1,3 +1,19 @@
+[project]
+name = "jed-vs-the-market"
+version = "0.2.0"
+description = "Autonomous Karpathy-style stock & ETF research agent vs. SPY"
+requires-python = ">=3.11"
+dependencies = [
+    "yfinance>=0.2.30",
+    "pandas>=2.0.0",
+    "requests>=2.31.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]

@@ -9,15 +9,31 @@ import json
 import subprocess
 from pathlib import Path
 
-from src.autoresearch import generate_tear_sheet_and_predictions, run_strategy_bakeoff
+import importlib.util
+import sys
+
+import pandas as pd
+
+from src.autoresearch import generate_tear_sheet_and_predictions
 from src.autoresearch_loop import load_recent_research_notes, run_autoresearch_cycle
 from src.data_fetch import fetch_ticker_bundle
+from src.eval_harness import evaluate_strategy
 from src.jed import BENCHMARKS, fetch_benchmark_prices, update_jed_portfolio
 from src.ledger import append_predictions, evaluate_accuracy_matrix
 from src.publish import render_all
 
 ROOT = Path(__file__).resolve().parent
 WEEKLY_RECAP_WEEKDAY = 6  # Sunday (0=Mon .. 6=Sun)
+
+
+def _load_train_module(strategy_path: Path):
+    spec = importlib.util.spec_from_file_location("jed_active_train", str(strategy_path))
+    if spec is None or spec.loader is None:
+        return None
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["jed_active_train"] = mod
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def should_publish_release(
@@ -103,36 +119,95 @@ def main() -> None:
     parser.add_argument("--skip-autoresearch", action="store_true", help="Skip the Karpathy autoresearch hypothesis step.")
     args = parser.parse_args()
 
-    cfg = json.loads((ROOT / "watchlist.json").read_text(encoding="utf-8"))
+    cfg_path = ROOT / "config.json"
+    if not cfg_path.exists():
+        cfg_path = ROOT / "watchlist.json"
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     data_dir = ROOT / "data"
     run_date = dt.date.today().isoformat()
     llm_cfg = cfg["llm"]
     model_label = f"{llm_cfg.get('provider', 'ollama')}:{llm_cfg.get('model', 'qwen3:8b')}"
     sec_ua = cfg.get("sec_user_agent", "JedVsTheMarket/1.0 (research@example.com)")
 
-    bundles = [
-        fetch_ticker_bundle(t, sec_ua, data_dir)
-        for t in cfg["tickers"]
-    ]
-
     strategy_path = ROOT / "train.py"
     program_path = ROOT / "program.md"
-    if not args.skip_autoresearch and strategy_path.exists():
-        spy_bundle = fetch_ticker_bundle("SPY", sec_ua, data_dir)
-        spy_hist = spy_bundle.get("history")
-        if spy_hist is not None and not spy_hist.empty:
-            ar_res = run_autoresearch_cycle(
-                strategy_path=strategy_path,
-                data_dir=data_dir,
-                bundles=bundles,
-                spy_history=spy_hist,
-                llm_cfg=llm_cfg,
-                run_date=run_date,
-                program_path=program_path,
-            )
-            print(f"Autoresearch ({ar_res['status']}): {ar_res['research_note']}")
+    train_mod = _load_train_module(strategy_path) if strategy_path.exists() else None
 
-    winner = run_strategy_bakeoff(bundles, data_dir)
+    held_tickers: list[str] = []
+    port_path = data_dir / "jed_portfolio.json"
+    if port_path.exists():
+        try:
+            held_tickers = list((json.loads(port_path.read_text(encoding="utf-8")).get("holdings") or {}).keys())
+        except Exception:
+            held_tickers = []
+
+    if train_mod and hasattr(train_mod, "get_universe"):
+        universe = train_mod.get_universe(held_tickers)
+    else:
+        universe = list(dict.fromkeys([*(cfg.get("tickers") or ["NVDA", "GOOGL", "AMZN", "SPY"]), *held_tickers]))
+
+    bundles = [fetch_ticker_bundle(t, sec_ua, data_dir) for t in universe]
+    spy_bundle = next((b for b in bundles if b.get("ticker") == "SPY"), None) or fetch_ticker_bundle("SPY", sec_ua, data_dir)
+    spy_hist = spy_bundle.get("history")
+
+    ar_res = None
+    if not args.skip_autoresearch and strategy_path.exists() and spy_hist is not None and not spy_hist.empty:
+        ar_res = run_autoresearch_cycle(
+            strategy_path=strategy_path,
+            data_dir=data_dir,
+            bundles=bundles,
+            spy_history=spy_hist,
+            llm_cfg=llm_cfg,
+            run_date=run_date,
+            program_path=program_path,
+        )
+        print(f"Autoresearch ({ar_res['status']}): {ar_res['research_note']}")
+        train_mod = _load_train_module(strategy_path)
+
+    eval_res = (ar_res or {}).get("incumbent")
+    if eval_res is None and train_mod and spy_hist is not None and not spy_hist.empty:
+        eval_res = evaluate_strategy(train_mod, bundles=bundles, spy_history=spy_hist)
+
+    winner = {
+        "strategy_id": "train_py",
+        "strategy_name": (eval_res or {}).get("strategy_name") or getattr(train_mod, "STRATEGY_NAME", "train.py"),
+        "walk_forward_mae_pct": (eval_res or {}).get("max_drawdown_pct", 0.0),
+        "range_hit_rate_pct": (eval_res or {}).get("beat_spy_rate_pct", 0.0),
+        "score": (eval_res or {}).get("score", 0.0),
+        "mean_excess_return_pct": (eval_res or {}).get("mean_excess_return_pct", 0.0),
+        "strategy": {
+            "id": "train_py",
+            "name": (eval_res or {}).get("strategy_name") or "train.py",
+            "annual_growth_bias": 0.06,
+            "mean_reversion_weight": 0.25,
+            "band_width_pct": 0.12,
+            "prompt_focus": getattr(train_mod, "STRATEGY_HYPOTHESIS", "Maximize out-of-sample excess return vs SPY."),
+        },
+    }
+
+    strategy_weights: dict[str, float] = {}
+    if train_mod and hasattr(train_mod, "target_weights"):
+        history_by_ticker = {
+            b["ticker"]: b["history"]
+            for b in bundles
+            if b.get("history") is not None and not b["history"].empty
+        }
+        if spy_hist is not None and not spy_hist.empty and "SPY" not in history_by_ticker:
+            history_by_ticker["SPY"] = spy_hist
+        fundamentals_by_ticker = {
+            b["ticker"]: {
+                "freeCashflow": b.get("fcf"),
+                "marketCap": b.get("market_cap"),
+                "forwardPE": b.get("fwd_pe"),
+                "profitMargins": b.get("op_margin"),
+                "returnOnEquity": b.get("roe"),
+            }
+            for b in bundles
+        }
+        try:
+            strategy_weights = train_mod.target_weights(history_by_ticker, fundamentals_by_ticker, pd.Timestamp(run_date))
+        except Exception:
+            strategy_weights = {}
 
     items = []
     current_prices = {}
@@ -163,6 +238,7 @@ def main() -> None:
         model_label=model_label,
         winner=winner,
         autoresearch_notes=ar_notes,
+        strategy_weights=strategy_weights,
     )
     matrix = evaluate_accuracy_matrix(data_dir, current_prices, run_date)
     digest_md, html_path, pdf_path = render_all(ROOT, run_date, model_label, winner, items, matrix, jed)

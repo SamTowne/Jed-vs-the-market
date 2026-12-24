@@ -1,6 +1,5 @@
 {
   "name": "Jed vs. The Market",
-  "tickers": ["NVDA", "GOOGL", "AMZN", "AVGO", "VST"],
   "benchmarks": ["SPY", "QQQ", "DIA"],
   "horizons_days": {
     "3m": 90,

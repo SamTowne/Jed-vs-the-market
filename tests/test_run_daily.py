@@ -22,9 +22,8 @@ def test_should_publish_release_alerts_only_on_events():
 
 def test_run_daily_main_end_to_end(tmp_path, monkeypatch):
     monkeypatch.setattr(run_daily, "ROOT", tmp_path)
-    (tmp_path / "watchlist.json").write_text(json.dumps({
+    (tmp_path / "config.json").write_text(json.dumps({
         "name": "Jed vs. The Market",
-        "tickers": ["CCI"],
         "horizons_days": {"3m": 90, "6m": 180, "12m": 365, "3y": 1095},
         "llm": {"provider": "ollama", "model": "qwen3:8b", "base_url": "http://localhost:11434"},
     }))

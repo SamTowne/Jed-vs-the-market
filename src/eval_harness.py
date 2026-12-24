@@ -213,3 +213,26 @@ def evaluate_strategy(
         "max_drawdown_pct": round(max_drawdown_pct, 2),
         "score": round(score, 3),
     }
+
+
+if __name__ == "__main__":
+    import json
+    from pathlib import Path
+    import train as active_train
+    from src.data_fetch import fetch_ticker_bundle
+
+    root = Path(__file__).resolve().parent.parent
+    cfg_path = root / "config.json"
+    cfg_data = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.exists() else {}
+    data_dir = root / "data"
+    sec_ua = cfg_data.get("sec_user_agent", "JedVsTheMarket/1.0 (research@example.com)")
+
+    universe = active_train.get_universe() if hasattr(active_train, "get_universe") else ["NVDA", "GOOGL", "AMZN", "SPY"]
+    bundles = [fetch_ticker_bundle(t, sec_ua, data_dir) for t in universe]
+    spy_bundle = fetch_ticker_bundle("SPY", sec_ua, data_dir)
+    res = evaluate_strategy(active_train, bundles=bundles, spy_history=spy_bundle.get("history"))
+    loc = len((root / "train.py").read_text(encoding="utf-8").splitlines()) if (root / "train.py").exists() else 0
+    print("---")
+    for k in ("valid", "score", "mean_excess_return_pct", "beat_spy_rate_pct", "max_drawdown_pct", "samples"):
+        print(f"{k}: {res.get(k)}")
+    print(f"loc: {loc}")

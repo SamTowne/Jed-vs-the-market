@@ -26,6 +26,24 @@ STRATEGY_HYPOTHESIS = (
     "equity exposure via SPY trend & breadth regime detection and size positions by inverse volatility."
 )
 
+# Mutable candidate universe (autoresearch may add/remove any US stock or ETF)
+CANDIDATE_UNIVERSE: tuple[str, ...] = (
+    "NVDA", "GOOGL", "AMZN", "AVGO", "VST", "MSFT", "AAPL", "META",
+    "BRK-B", "JPM", "UNH", "LLY", "XOM", "COST", "HD", "CAT",
+    "SPY", "QQQ", "TLT", "GLD", "XLV", "XLE", "XLF", "XLP", "XLK", "XLI",
+)
+
+
+def get_universe(held_tickers: list[str] | None = None) -> list[str]:
+    """Return deduplicated candidate tickers (train.py universe + any currently held positions)."""
+    seen: list[str] = []
+    for t in (*CANDIDATE_UNIVERSE, *(held_tickers or [])):
+        sym = str(t).upper().strip()
+        if sym and sym not in seen:
+            seen.append(sym)
+    return seen
+
+
 # ---------------------------------------------------------------------------
 # Strategy Configuration (Hyperparameters)
 # ---------------------------------------------------------------------------
@@ -485,30 +503,3 @@ def describe_strategy() -> dict[str, Any]:
         "hypothesis": STRATEGY_HYPOTHESIS,
         "config": asdict(DEFAULT_CONFIG),
     }
-
-
-# ---------------------------------------------------------------------------
-# Standalone Diagnostic Runner (Karpathy-style stdout metrics)
-# ---------------------------------------------------------------------------
-
-if __name__ == "__main__":
-    import json
-    from pathlib import Path
-    from src.data_fetch import fetch_ticker_bundle
-    from src.eval_harness import evaluate_strategy
-
-    root = Path(__file__).resolve().parent.parent
-    cfg_data = json.loads((root / "watchlist.json").read_text(encoding="utf-8"))
-    data_dir = root / "data"
-    sec_ua = cfg_data.get("sec_user_agent", "JedVsTheMarket/1.0 (research@example.com)")
-
-    bundles = [fetch_ticker_bundle(t, sec_ua, data_dir) for t in cfg_data["tickers"]]
-    spy_bundle = fetch_ticker_bundle("SPY", sec_ua, data_dir)
-    res = evaluate_strategy(
-        strategy_mod=__import__("strategies.active_strategy", fromlist=["target_weights"]),
-        bundles=bundles,
-        spy_history=spy_bundle.get("history"),
-    )
-    print("---")
-    for k in ("valid", "score", "mean_excess_return_pct", "beat_spy_rate_pct", "max_drawdown_pct", "samples"):
-        print(f"{k}: {res.get(k)}")

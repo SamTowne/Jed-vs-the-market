@@ -51,7 +51,7 @@ def _should_keep(
     loc_delta = challenger_loc - incumbent_loc
     if loc_delta > 20 and c_score < i_score + 0.05:
         return False, f"simplicity gate: +{loc_delta} LOC for only {c_score - i_score:+.3f} score"
-    if challenger_loc <= incumbent_loc and c_score >= i_score:
+    if challenger_loc < incumbent_loc and c_score >= i_score:
         return True, "simplification win"
     if c_score > i_score:
         return True, "score improved"
@@ -211,6 +211,7 @@ def run_pytorch_autoresearch_cycle(
     incumbent_code = strategy_path.read_text(encoding="utf-8")
     incumbent_mod = _load_module_from_path(strategy_path, f"jed_pt_incumbent_{run_date.replace('-', '_')}")
     incumbent_eval = _eval_pytorch_module(incumbent_mod, dataset, time_budget, ckpt_path)
+    baseline_score = incumbent_eval.get("score")
 
     if not llm_cfg:
         best_path.write_text(json.dumps(incumbent_eval, indent=2), encoding="utf-8")
@@ -219,6 +220,7 @@ def run_pytorch_autoresearch_cycle(
             "status": "baseline",
             "experiments_run": 0,
             "kept_count": 0,
+            "baseline_score": baseline_score,
             "hypothesis": "Trained baseline PyTorch train.py without LLM challenger.",
             "strategy_name": incumbent_eval.get("strategy_name", "train.py"),
             "research_note": f"Trained baseline {incumbent_eval.get('strategy_name')} (val_score {incumbent_eval.get('score')}).",
@@ -260,20 +262,27 @@ Return ONLY valid JSON with one mutation (`config_patch`, `search_replace`, or `
         kept = False
         status = "discard"
         code: str | None = None
+        prev_incumbent_score = incumbent_eval.get("score")
+        config_patch: dict[str, Any] | None = None
+        error_msg: str | None = None
 
         try:
             parsed = extract_json(call_llm(prompt, llm_cfg))
             hypothesis = str(parsed.get("hypothesis", hypothesis)).strip()
             challenger_name = str(parsed.get("strategy_name", challenger_name)).strip() or challenger_name
             research_note = str(parsed.get("research_note", hypothesis)).strip()
+            if isinstance(parsed.get("config_patch"), dict) and parsed["config_patch"]:
+                config_patch = parsed["config_patch"]
 
             code, mut_err = apply_strategy_mutation(incumbent_code, parsed)
             if code is None:
+                error_msg = mut_err
                 challenger_eval = {"valid": False, "score": -999.0, "error": mut_err}
                 research_note = f"Discarded ({mut_err}). {research_note}"
             else:
                 safe, safe_err = validate_strategy_code(code)
                 if not safe:
+                    error_msg = safe_err
                     challenger_eval = {"valid": False, "score": -999.0, "error": safe_err}
                     research_note = f"Discarded ({safe_err}). {research_note}"
                 else:
@@ -299,7 +308,7 @@ Return ONLY valid JSON with one mutation (`config_patch`, `search_replace`, or `
                             kept_count += 1
                             status = "keep"
                             research_note = (
-                                f"KEPT {challenger_name} ({keep_reason}: val_score {challenger_eval['score']}, "
+                                f"KEPT {challenger_name} ({keep_reason}: val_score {prev_incumbent_score} -> {challenger_eval['score']}, "
                                 f"excess {challenger_eval['mean_excess_return_pct']:+.2f}% vs SPY). {research_note}"
                             )
                         else:
@@ -308,8 +317,9 @@ Return ONLY valid JSON with one mutation (`config_patch`, `search_replace`, or `
                         tmp_py.unlink(missing_ok=True)
                         tmp_ckpt.unlink(missing_ok=True)
         except Exception as exc:
-            challenger_eval = {"valid": False, "score": -999.0, "error": f"{type(exc).__name__}: {exc}"}
-            research_note = f"Autoresearch error ({type(exc).__name__}: {exc}); kept incumbent."
+            error_msg = f"{type(exc).__name__}: {exc}"
+            challenger_eval = {"valid": False, "score": -999.0, "error": error_msg}
+            research_note = f"Autoresearch error ({error_msg}); kept incumbent."
 
         _append_results_tsv(data_dir, {
             "date": run_date,
@@ -322,7 +332,7 @@ Return ONLY valid JSON with one mutation (`config_patch`, `search_replace`, or `
             "strategy_name": challenger_name,
             "hypothesis": hypothesis,
         })
-        _append_research_note(data_dir, {
+        note_entry: dict[str, Any] = {
             "date": run_date,
             "experiment": exp_idx,
             "status": status,
@@ -330,9 +340,17 @@ Return ONLY valid JSON with one mutation (`config_patch`, `search_replace`, or `
             "strategy_name": challenger_name,
             "hypothesis": hypothesis,
             "research_note": research_note,
+            "prev_incumbent_score": prev_incumbent_score,
             "incumbent_score": incumbent_eval.get("score"),
             "challenger_score": challenger_eval.get("score"),
-        })
+            "excess_pct": challenger_eval.get("mean_excess_return_pct", 0.0),
+            "beat_spy_pct": challenger_eval.get("beat_spy_rate_pct", 0.0),
+        }
+        if config_patch:
+            note_entry["config_patch"] = config_patch
+        if error_msg:
+            note_entry["error"] = error_msg
+        _append_research_note(data_dir, note_entry)
         last_challenger_eval = challenger_eval
         last_summary = {"hypothesis": hypothesis, "strategy_name": challenger_name, "research_note": research_note}
 
@@ -342,6 +360,7 @@ Return ONLY valid JSON with one mutation (`config_patch`, `search_replace`, or `
         "status": "keep" if kept_count > 0 else "discard",
         "experiments_run": max(1, max_experiments),
         "kept_count": kept_count,
+        "baseline_score": baseline_score,
         "hypothesis": last_summary.get("hypothesis", ""),
         "strategy_name": incumbent_eval.get("strategy_name", last_summary.get("strategy_name", "train.py")),
         "research_note": (

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import importlib.util
 import json
 import subprocess
@@ -149,6 +150,7 @@ def main() -> None:
 
     strategy_weights: dict[str, float] = {}
     eval_res: dict | None = None
+    model_checkpoint_sha = ""
 
     if args.require_trained and not model_path.exists():
         raise RuntimeError(f"Pre-Day-1 gate: {model_path} not found. Run `uv run prepare.py && uv run train.py` first.")
@@ -181,9 +183,21 @@ def main() -> None:
             eval_res = train_mod.train_and_eval(dataset=ds, save_path=model_path)
 
         if model_path.exists():
+            model_checkpoint_sha = hashlib.sha256(model_path.read_bytes()).hexdigest()[:12]
             strategy_weights = train_mod.predict_weights_from_checkpoint(
                 model_path, ds["latest_x"], ds["latest_tickers"]
             )
+    elif model_path.exists():
+        model_checkpoint_sha = hashlib.sha256(model_path.read_bytes()).hexdigest()[:12]
+
+    if eval_res is None:
+        best_path = data_dir / "best_strategy.json"
+        if best_path.exists():
+            try:
+                eval_res = json.loads(best_path.read_text(encoding="utf-8"))
+            except Exception:
+                eval_res = None
+
     universe = list(dict.fromkeys([*strategy_weights.keys(), *held_tickers, "SPY"]))
     bundles = [fetch_ticker_bundle(t, sec_ua, data_dir) for t in universe]
 
@@ -196,6 +210,8 @@ def main() -> None:
         "range_hit_rate_pct": (eval_res or {}).get("beat_spy_rate_pct", 0.0),
         "score": (eval_res or {}).get("score", 0.0),
         "mean_excess_return_pct": (eval_res or {}).get("mean_excess_return_pct", 0.0),
+        "num_params": (eval_res or {}).get("num_params", 0),
+        "checkpoint_sha": model_checkpoint_sha,
         "strategy": {
             "id": "train_py",
             "name": (eval_res or {}).get("strategy_name") or "train.py",
@@ -236,6 +252,7 @@ def main() -> None:
         winner=winner,
         autoresearch_notes=ar_notes,
         strategy_weights=strategy_weights,
+        model_checkpoint_sha=model_checkpoint_sha,
     )
     matrix = evaluate_accuracy_matrix(data_dir, current_prices, run_date)
     digest_md, html_path = render_all(ROOT, run_date, model_label, winner, items, matrix, jed)

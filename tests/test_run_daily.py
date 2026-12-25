@@ -38,7 +38,7 @@ def test_run_daily_main_end_to_end(tmp_path, monkeypatch):
         "history": pd.DataFrame({"Date": dates, "Close": [85.0 + i * 0.01 for i in range(len(dates))]}),
     }
 
-    with patch("sys.argv", ["run_daily.py"]), \
+    with patch("sys.argv", ["run_daily.py", "--skip-prepare"]), \
          patch.object(run_daily, "fetch_ticker_bundle", return_value=fake_bundle), \
          patch.object(run_daily, "fetch_benchmark_prices", return_value={"SPY": 500.0, "QQQ": 400.0, "DIA": 400.0}), \
          patch("src.autoresearch.call_llm", side_effect=RuntimeError("skip llm")), \
@@ -76,6 +76,7 @@ def test_run_daily_uses_post_autoresearch_date_for_overnight_runs(tmp_path, monk
     cache_dir = tmp_path / "data" / "cache"
     cache_dir.mkdir(parents=True)
     torch.save({"latest_x": torch.zeros((1, 16)), "latest_tickers": ["SPY"]}, cache_dir / "dataset.pt")
+    (tmp_path / "data" / "model.pt").write_bytes(b"fake-checkpoint-bytes")
 
     current_day = {"d": dt.date(2026, 12, 24)}
 
@@ -113,4 +114,8 @@ def test_run_daily_uses_post_autoresearch_date_for_overnight_runs(tmp_path, monk
 
     log_entry = json.loads((tmp_path / "data" / "jed_log.jsonl").read_text(encoding="utf-8").strip())
     assert log_entry["date"] == "2026-12-25"
+    assert len(log_entry["model_checkpoint_sha"]) == 12
+    assert log_entry["model_target_weights"] == {"SPY": 1.0}
+    assert log_entry["decision_source"] == "fallback_strategy_weights"
+
 

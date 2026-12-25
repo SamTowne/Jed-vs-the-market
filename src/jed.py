@@ -122,8 +122,10 @@ def decide_daily_trades(
     price_lookup=None,
     autoresearch_notes: list[dict] | None = None,
     strategy_weights: dict[str, float] | None = None,
+    decision_meta: dict | None = None,
 ) -> tuple[list[dict], str]:
     """Decide at most one batch of BUY/SELL orders (or hold) and return (orders, research_note)."""
+    meta = decision_meta if decision_meta is not None else {}
     as_of = as_of_date or state.get("last_updated") or dt.date.today().isoformat()
     price_map = {
         it["bundle"]["ticker"]: float(it["bundle"]["price"])
@@ -147,7 +149,7 @@ def decide_daily_trades(
         ranked.append((upside_3y, t, p, target_3y, _validated_trade_reason(_llm_reason_for_item(it), it, as_of, p)))
     ranked.sort(reverse=True)
 
-    # LLM has full discretion: BUY, SELL, keep as much or as little cash as it wants, or do nothing ([])
+    # LLM has full discretion (veto power): BUY, SELL, adopt model.pt weights, keep cash, or hold ([])
     if llm_cfg:
         candidates = [
             {
@@ -171,15 +173,16 @@ Rules:
 - You may pick ANY valid U.S. stock or ETF (including SPY) if backed by research findings—you are not restricted to the seed watchlist.
 - You may execute AT MOST ONE batch of trades today, OR return {{"trades": []}} to do nothing.
 - Most days, doing nothing is totally fine for a long-term investor unless there is a clear bargain or rebalance need.
-- Every trade MUST be backed by autoresearch findings and match the exact prices below—no stale years, no contradictions.
-- Active `train.py` Target Weights: {json.dumps(strategy_weights or {})}
+- You have final veto power over the PyTorch `data/model.pt` target weights below: you may adopt them, partially rebalance toward them, or hold steady if turnover isn't worth it. Mention briefly in `research_note` why you followed or passed on the model's target weights.
+- Every trade MUST be backed by research findings and match the exact prices below—no stale years, no contradictions.
+- Active `train.py` (`data/model.pt`) Target Weights: {json.dumps(strategy_weights or {})}
 - Recent Autoresearch Findings: {json.dumps(ar_brief)}
 - Current holdings: {json.dumps(state['holdings'])}
-- Watchlist & tested 3Y targets: {json.dumps(candidates)}
+- Watchlist & 3Y baseline targets: {json.dumps(candidates)}
 
 Return ONLY valid JSON:
 {{
-  "research_note": "<1-2 crisp factual sentences logging what you reviewed today and why you acted or held>",
+  "research_note": "<1-2 crisp factual sentences logging what you reviewed today and why you followed or passed on the model weights>",
   "trades": [{{"action": "BUY" or "SELL", "ticker": "<SYMBOL>", "amount": <USD_AMOUNT>, "reason": "<1 crisp factual sentence>"}}]
 }}"""
         try:
@@ -213,10 +216,13 @@ Return ONLY valid JSON:
                             "upside_3y_pct": upside_pct,
                             "reason": _validated_trade_reason(str(tr.get("reason", "")), it, as_of, px),
                         })
+                meta["decision_source"] = "llm"
+                meta["llm_error"] = ""
                 note = raw_note or _default_research_note(as_of, ranked, orders, state["cash"])
                 return orders, note
-        except Exception:
-            pass
+            meta["llm_error"] = "LLM JSON missing valid 'trades' list"
+        except Exception as exc:
+            meta["llm_error"] = f"{type(exc).__name__}: {exc}"
 
     # Deterministic fallback (only when llm_cfg is None or LLM errors): follow train.py target_weights if provided
     if strategy_weights and not state["holdings"]:
@@ -235,12 +241,14 @@ Return ONLY valid JSON:
                     "reason": f"Allocated {w * 100:.1f}% per active train.py autoresearch strategy.",
                 })
         if orders:
+            meta["decision_source"] = "fallback_strategy_weights"
             return orders, _default_research_note(as_of, ranked, orders, state["cash"])
 
     if not state["holdings"]:
         targets = ranked[:3]
         budget = round(state["cash"], 2)
         if not targets or budget < 1.0:
+            meta["decision_source"] = "fallback_hold"
             return [], _default_research_note(as_of, ranked, [], state["cash"])
         per_pick = budget / len(targets)
         orders = [
@@ -254,6 +262,7 @@ Return ONLY valid JSON:
             }
             for upside, t, px, _, reason in targets
         ]
+        meta["decision_source"] = "fallback_top3"
         return orders, _default_research_note(as_of, ranked, orders, state["cash"])
 
     spend = min(round(period_deposit, 2), round(state["cash"], 2))
@@ -267,8 +276,10 @@ Return ONLY valid JSON:
             "upside_3y_pct": round(upside * 100.0, 2),
             "reason": reason,
         }]
+        meta["decision_source"] = "fallback_deposit"
         return orders, _default_research_note(as_of, ranked, orders, state["cash"])
 
+    meta["decision_source"] = "fallback_hold"
     return [], _default_research_note(as_of, ranked, [], state["cash"])
 
 
@@ -442,6 +453,7 @@ def update_jed_portfolio(
     price_lookup=None,
     autoresearch_notes: list[dict] | None = None,
     strategy_weights: dict[str, float] | None = None,
+    model_checkpoint_sha: str = "",
 ) -> dict:
     """Update Jed's portfolio, shadow indexes, and daily research log, enforcing max 1 trade batch/day."""
     port_path = data_dir / "jed_portfolio.json"
@@ -508,6 +520,7 @@ def update_jed_portfolio(
 
     new_trades = []
     research_note = ""
+    decision_meta: dict[str, str] = {"decision_source": "skipped_already_traded", "llm_error": ""}
     if can_trade_today:
         orders, research_note = decide_daily_trades(
             state,
@@ -519,6 +532,7 @@ def update_jed_portfolio(
             price_lookup=lookup_fn,
             autoresearch_notes=autoresearch_notes,
             strategy_weights=strategy_weights,
+            decision_meta=decision_meta,
         )
         # Execute SELLs before BUYs so freed proceeds are available for reinvestment
         ordered = sorted(orders, key=lambda o: 0 if o.get("action") == "SELL" else 1)
@@ -535,7 +549,7 @@ def update_jed_portfolio(
                     else:
                         state["holdings"][t]["shares"] = rem
                     state["cash"] = round(state["cash"] + proceeds, 2)
-                    new_trades.append({
+                    trade_rec = {
                         "date": run_date,
                         "action": "SELL",
                         "ticker": t,
@@ -544,8 +558,12 @@ def update_jed_portfolio(
                         "amount": proceeds,
                         "upside_3y_pct": order.get("upside_3y_pct", 0.0),
                         "model": model_label,
+                        "decision_source": decision_meta.get("decision_source", ""),
                         "reason": order.get("reason", ""),
-                    })
+                    }
+                    if model_checkpoint_sha:
+                        trade_rec["model_checkpoint_sha"] = model_checkpoint_sha
+                    new_trades.append(trade_rec)
             elif act == "BUY" and px > 0 and amt > 0:
                 capped_amt = min(round(amt, 2), round(state["cash"], 2))
                 if capped_amt < 1.0:
@@ -565,7 +583,7 @@ def update_jed_portfolio(
                     "avg_cost": round(total_cost / total_shares, 2) if total_shares > 0 else 0.0,
                 }
                 state["cash"] = round(max(0.0, state["cash"] - cost), 2)
-                new_trades.append({
+                trade_rec = {
                     "date": run_date,
                     "action": "BUY",
                     "ticker": t,
@@ -574,8 +592,12 @@ def update_jed_portfolio(
                     "amount": cost,
                     "upside_3y_pct": order.get("upside_3y_pct", 0.0),
                     "model": model_label,
+                    "decision_source": decision_meta.get("decision_source", ""),
                     "reason": order.get("reason", ""),
-                })
+                }
+                if model_checkpoint_sha:
+                    trade_rec["model_checkpoint_sha"] = model_checkpoint_sha
+                new_trades.append(trade_rec)
         if new_trades:
             state["last_trade_date"] = run_date
             with trades_path.open("a", encoding="utf-8") as f:
@@ -630,6 +652,18 @@ def update_jed_portfolio(
     jed_ret_pct = round(((jed_total - contrib) / contrib * 100.0) if contrib else 0.0, 2)
     cash_pct = round((state["cash"] / jed_total * 100.0) if jed_total else 0.0, 1)
 
+    actual_weights: dict[str, float] = {}
+    if jed_total > 0:
+        for h in holdings_view:
+            actual_weights[h["ticker"]] = round(h["value"] / jed_total, 4)
+        if state["cash"] > 0:
+            actual_weights["CASH"] = round(state["cash"] / jed_total, 4)
+    model_target_weights = {
+        str(k): round(float(v), 4)
+        for k, v in (strategy_weights or {}).items()
+    }
+    model_val_score = (winner or {}).get("score")
+
     bench_view = {}
     for b, shares in state["shadow_indexes"].items():
         px = benchmark_prices.get(b)
@@ -657,7 +691,14 @@ def update_jed_portfolio(
         "jed_value": jed_total,
         "jed_return_pct": jed_ret_pct,
         "benchmarks": bench_view,
+        "model_checkpoint_sha": model_checkpoint_sha,
+        "model_val_score": model_val_score,
+        "model_target_weights": model_target_weights,
+        "actual_weights": actual_weights,
+        "decision_source": decision_meta.get("decision_source", ""),
     }
+    if decision_meta.get("llm_error"):
+        snapshot["llm_error"] = decision_meta["llm_error"]
     if not state["history"] or state["history"][-1]["date"] != run_date:
         state["history"].append(snapshot)
     else:
@@ -714,12 +755,19 @@ def update_jed_portfolio(
         "research_note": research_note,
         "strategy_id": (winner or {}).get("strategy_id", ""),
         "strategy_name": (winner or {}).get("strategy_name", ""),
+        "model_checkpoint_sha": model_checkpoint_sha,
+        "model_val_score": model_val_score,
+        "model_target_weights": model_target_weights,
+        "actual_weights": actual_weights,
+        "decision_source": decision_meta.get("decision_source", ""),
         "jed_value": jed_total,
         "spy_value": spy_val,
         "spy_diff_dollars": spy_diff_dollars,
         "cash": state["cash"],
         "model": model_label,
     }
+    if decision_meta.get("llm_error"):
+        log_entry["llm_error"] = decision_meta["llm_error"]
     research_log = append_research_log(data_dir, log_entry)
 
     grade = compute_jed_grade(jed_ret_pct, bench_view, holdings_view, days_tracked=day_number)

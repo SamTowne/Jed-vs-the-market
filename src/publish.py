@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -42,6 +43,171 @@ def load_autoresearch_adjustments(data_dir: Path) -> list[str]:
 
 # Backwards-compatible alias
 load_bakeoff_adjustments = load_autoresearch_adjustments
+
+
+def _load_results_tsv_metrics(data_dir: Path) -> dict[tuple[str, int], dict[str, float]]:
+    """Parse data/results.tsv keyed by (date, 1-based experiment index within that date)."""
+    tsv_path = data_dir / "results.tsv"
+    if not tsv_path.exists():
+        return {}
+    by_date_idx: dict[tuple[str, int], dict[str, float]] = {}
+    counts: dict[str, int] = {}
+    lines = tsv_path.read_text(encoding="utf-8").splitlines()
+    for line in lines[1:]:
+        parts = line.split("\t")
+        if len(parts) < 6:
+            continue
+        date = parts[0].strip()
+        counts[date] = counts.get(date, 0) + 1
+        try:
+            by_date_idx[(date, counts[date])] = {
+                "score": float(parts[3]),
+                "excess_pct": float(parts[4]),
+                "beat_spy_pct": float(parts[5]),
+            }
+        except ValueError:
+            continue
+    return by_date_idx
+
+
+def _is_experiment_error(row: dict) -> bool:
+    if row.get("error"):
+        return True
+    score = row.get("challenger_score")
+    if score is not None and float(score) <= -900.0:
+        return True
+    note = str(row.get("research_note", ""))
+    return "Autoresearch error" in note or "TimeoutError" in note
+
+
+def summarize_autoresearch(data_dir: Path) -> dict:
+    """Build a structured summary of the latest Karpathy autoresearch night and all-time totals."""
+    notes_path = data_dir / "research_notes.jsonl"
+    best_path = data_dir / "best_strategy.json"
+    model_path = data_dir / "model.pt"
+
+    best_meta: dict = {}
+    if best_path.exists():
+        try:
+            best_meta = json.loads(best_path.read_text(encoding="utf-8"))
+        except Exception:
+            best_meta = {}
+
+    checkpoint_sha = ""
+    if model_path.exists():
+        try:
+            checkpoint_sha = hashlib.sha256(model_path.read_bytes()).hexdigest()[:12]
+        except Exception:
+            checkpoint_sha = ""
+
+    empty = {
+        "has_data": False,
+        "date": "",
+        "total": 0,
+        "kept": 0,
+        "discarded": 0,
+        "errors": 0,
+        "start_score": None,
+        "end_score": best_meta.get("score"),
+        "kept_runs": [],
+        "recent_discarded": [],
+        "all_time_total": 0,
+        "all_time_kept": 0,
+        "best": best_meta,
+        "checkpoint_sha": checkpoint_sha,
+    }
+    if not notes_path.exists():
+        return empty
+
+    notes = [
+        json.loads(line)
+        for line in notes_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    if not notes:
+        return empty
+
+    tsv_metrics = _load_results_tsv_metrics(data_dir)
+    latest_date = str(notes[-1].get("date", ""))
+    day_rows = [r for r in notes if str(r.get("date", "")) == latest_date]
+
+    start_score: float | None = None
+    running_incumbent: float | None = None
+    kept_runs: list[dict] = []
+    discarded_runs: list[dict] = []
+    error_count = 0
+
+    for idx, r in enumerate(day_rows, start=1):
+        exp_num = int(r.get("experiment") or idx)
+        tsv = tsv_metrics.get((latest_date, exp_num), {})
+        prev_score = r.get("prev_incumbent_score")
+        inc_score = r.get("incumbent_score")
+        chal_score = r.get("challenger_score")
+        is_kept = bool(r.get("kept"))
+        is_err = _is_experiment_error(r)
+
+        if start_score is None:
+            if prev_score is not None:
+                start_score = float(prev_score)
+            elif not is_kept and inc_score is not None:
+                start_score = float(inc_score)
+        if running_incumbent is None:
+            if prev_score is not None:
+                running_incumbent = float(prev_score)
+            elif not is_kept and inc_score is not None:
+                running_incumbent = float(inc_score)
+
+        if is_kept:
+            before = float(prev_score) if prev_score is not None else running_incumbent
+            after = float(chal_score) if chal_score is not None else (float(inc_score) if inc_score is not None else None)
+            kept_runs.append({
+                "experiment": exp_num,
+                "strategy_name": str(r.get("strategy_name") or "train.py"),
+                "hypothesis": str(r.get("hypothesis") or r.get("research_note") or "").strip(),
+                "prev_score": before,
+                "new_score": after,
+                "excess_pct": r.get("excess_pct") if r.get("excess_pct") is not None else tsv.get("excess_pct"),
+                "beat_spy_pct": r.get("beat_spy_pct") if r.get("beat_spy_pct") is not None else tsv.get("beat_spy_pct"),
+                "config_patch": r.get("config_patch"),
+            })
+            if after is not None:
+                running_incumbent = after
+        elif is_err:
+            error_count += 1
+        else:
+            discarded_runs.append({
+                "experiment": exp_num,
+                "strategy_name": str(r.get("strategy_name") or "train.py"),
+                "hypothesis": str(r.get("hypothesis") or "").strip(),
+                "score": chal_score,
+                "excess_pct": r.get("excess_pct") if r.get("excess_pct") is not None else tsv.get("excess_pct"),
+                "beat_spy_pct": r.get("beat_spy_pct") if r.get("beat_spy_pct") is not None else tsv.get("beat_spy_pct"),
+            })
+            if inc_score is not None:
+                running_incumbent = float(inc_score)
+
+    end_score = running_incumbent
+    if end_score is None and day_rows:
+        end_score = day_rows[-1].get("incumbent_score")
+    if end_score is None:
+        end_score = best_meta.get("score")
+
+    return {
+        "has_data": True,
+        "date": latest_date,
+        "total": len(day_rows),
+        "kept": len(kept_runs),
+        "discarded": len(discarded_runs),
+        "errors": error_count,
+        "start_score": start_score,
+        "end_score": end_score,
+        "kept_runs": kept_runs,
+        "recent_discarded": discarded_runs[-5:],
+        "all_time_total": len(notes),
+        "all_time_kept": sum(1 for r in notes if r.get("kept")),
+        "best": best_meta,
+        "checkpoint_sha": checkpoint_sha,
+    }
 
 
 def _fmt_signed_dollars(amount: float, whole: bool = False) -> str:
@@ -145,46 +311,139 @@ def render_1y_svg_chart(
     )
 
 
-def render_bakeoff_svg(winner: dict) -> str:
+def _short_strategy_label(winner: dict, ar_summary: dict | None = None) -> str:
+    raw = str(winner.get("strategy_name") or "train.py").strip()
+    num_params = winner.get("num_params") or (ar_summary or {}).get("best", {}).get("num_params") or 0
+    if "StockAlphaNet" in raw and num_params:
+        return f"StockAlphaNet (~{round(num_params / 1000.0):.0f}k)"
+    if len(raw) <= 24:
+        return raw
+    return raw[:23].rstrip() + "…"
+
+
+def render_bakeoff_svg(winner: dict, ar_summary: dict | None = None) -> str:
     """Render a dark-mode inline SVG diagram explaining the Karpathy Autoresearch & Jed pipeline (How It Works page)."""
-    strat = html.escape(winner.get("strategy_name", "train.py"))
-    score = winner.get("score", "—")
-    return f"""<svg viewBox="0 0 880 140" style="width:100%; height:auto; background:#0d1117; border:1px solid #30363d; border-radius:8px;">
+    strat = html.escape(_short_strategy_label(winner, ar_summary))
+    score = winner.get("score")
+    if score is None and ar_summary:
+        score = ar_summary.get("end_score")
+    score_txt = f"{float(score):.4f}" if isinstance(score, (int, float)) else "—"
+    return f"""<svg viewBox="0 0 880 144" style="width:100%; height:auto; background:#0d1117; border:1px solid #30363d; border-radius:8px;">
   <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#3fb950"/></marker></defs>
-  <rect x="16" y="25" width="150" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
-  <text x="91" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">1. Jed's Cashflow</text>
-  <text x="91" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">$100k Inheritance</text>
-  <text x="91" y="90" text-anchor="middle" font-size="11" fill="#8b949e">+ $2,000/mo Income</text>
-  <line x1="166" y1="68" x2="196" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="16" y="26" width="142" height="90" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="87" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">1. Jed's Cashflow</text>
+  <text x="87" y="74" text-anchor="middle" font-size="11" fill="#e6edf3">$100k Inheritance</text>
+  <text x="87" y="92" text-anchor="middle" font-size="11" fill="#8b949e">+ $2,000/mo Income</text>
+  <line x1="158" y1="71" x2="180" y2="71" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
-  <rect x="200" y="25" width="160" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
-  <text x="280" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">2. Market Universe</text>
-  <text x="280" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">Stocks &amp; Sector ETFs</text>
-  <text x="280" y="90" text-anchor="middle" font-size="11" fill="#8b949e">Owned by train.py</text>
-  <line x1="360" y1="68" x2="390" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="182" y="26" width="156" height="90" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="260" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">2. Russell 1000 Data</text>
+  <text x="260" y="74" text-anchor="middle" font-size="11" fill="#e6edf3">16 Causal Features</text>
+  <text x="260" y="92" text-anchor="middle" font-size="11" fill="#8b949e">Locked prepare.py</text>
+  <line x1="338" y1="71" x2="360" y2="71" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
-  <rect x="394" y="25" width="175" height="86" rx="8" fill="#12261e" stroke="#3fb950" stroke-width="2"/>
-  <text x="481" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">3. Karpathy Autoresearch</text>
-  <text x="481" y="69" text-anchor="middle" font-size="10.5" fill="#e6edf3">train.py + prepare.py</text>
-  <text x="481" y="87" text-anchor="middle" font-size="10" fill="#3fb950">Active: {strat[:26]}</text>
-  <text x="481" y="102" text-anchor="middle" font-size="10" fill="#8b949e">(OOS Score: {score})</text>
-  <line x1="569" y1="68" x2="599" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="362" y="26" width="186" height="90" rx="8" fill="#12261e" stroke="#3fb950" stroke-width="2"/>
+  <text x="455" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">3. Karpathy Autoresearch</text>
+  <text x="455" y="68" text-anchor="middle" font-size="10.5" fill="#e6edf3">Edit train.py &rarr; model.pt</text>
+  <text x="455" y="86" text-anchor="middle" font-size="10.5" fill="#3fb950">{strat}</text>
+  <text x="455" y="102" text-anchor="middle" font-size="10" fill="#8b949e">OOS Val Score: {score_txt}</text>
+  <line x1="548" y1="71" x2="570" y2="71" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
-  <rect x="603" y="25" width="130" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
-  <text x="668" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">4. Decide &amp; Log</text>
-  <text x="668" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">Stock, ETF, or Cash</text>
-  <text x="668" y="90" text-anchor="middle" font-size="11" fill="#8b949e">Log Every Run</text>
-  <line x1="733" y1="68" x2="758" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="572" y="26" width="164" height="90" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="654" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">4. Model + Qwen Veto</text>
+  <text x="654" y="74" text-anchor="middle" font-size="11" fill="#e6edf3">model.pt Target Weights</text>
+  <text x="654" y="92" text-anchor="middle" font-size="11" fill="#8b949e">Qwen Decides &amp; Logs</text>
+  <line x1="736" y1="71" x2="758" y2="71" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
-  <rect x="762" y="25" width="102" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
-  <text x="813" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">5. Scoreboard</text>
-  <text x="813" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">Jed vs. SPY</text>
-  <text x="813" y="90" text-anchor="middle" font-size="11" fill="#8b949e">Dollars &amp; Streaks</text>
+  <rect x="760" y="26" width="104" height="90" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="812" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">5. Scoreboard</text>
+  <text x="812" y="74" text-anchor="middle" font-size="11" fill="#e6edf3">Jed vs. SPY</text>
+  <text x="812" y="92" text-anchor="middle" font-size="11" fill="#8b949e">Dollars &amp; Streaks</text>
 </svg>"""
 
 
 # Backwards-compatible alias
 render_autoresearch_svg = render_bakeoff_svg
+
+
+def _format_score_progression(start_score: float | None, end_score: float | None) -> str:
+    if start_score is not None and end_score is not None:
+        if abs(end_score - start_score) > 1e-6:
+            return f"{start_score:+.4f} → {end_score:+.4f}"
+        return f"{end_score:+.4f} (unchanged)"
+    if end_score is not None:
+        return f"{end_score:+.4f}"
+    return "—"
+
+
+def _format_decision_source(source: str, llm_error: str = "") -> str:
+    labels = {
+        "llm": "Qwen LLM (veto-enabled)",
+        "fallback_strategy_weights": "Deterministic fallback (model.pt weights)",
+        "fallback_hold": "Deterministic fallback (held steady)",
+        "fallback_top3": "Deterministic fallback (top-3 baseline)",
+        "fallback_deposit": "Deterministic fallback (monthly deposit)",
+        "skipped_already_traded": "Already traded today (1-batch cap)",
+    }
+    label = labels.get(source, source or "Audit logging enabled Day 3+")
+    if llm_error:
+        return f"{label} ({llm_error})"
+    return label
+
+
+def _build_model_vs_actual_rows(jed: dict) -> list[dict]:
+    """Compare data/model.pt target weights against Jed's actual post-decision portfolio weights."""
+    target_w: dict[str, float] = {
+        str(k): float(v)
+        for k, v in (jed.get("model_target_weights") or {}).items()
+    }
+    actual_w: dict[str, float] = {
+        str(k): float(v)
+        for k, v in (jed.get("actual_weights") or {}).items()
+    }
+    if not actual_w:
+        jed_val = float(jed.get("jed_value") or 0.0)
+        if jed_val > 0:
+            for h in jed.get("holdings", []):
+                actual_w[h["ticker"]] = round(float(h["value"]) / jed_val, 4)
+            if float(jed.get("cash") or 0.0) > 0:
+                actual_w["CASH"] = round(float(jed["cash"]) / jed_val, 4)
+
+    if not target_w:
+        return []
+
+    tickers = sorted(
+        (set(target_w.keys()) | set(actual_w.keys())) - {"CASH"},
+        key=lambda t: (-target_w.get(t, 0.0), -actual_w.get(t, 0.0), t),
+    )
+    if "CASH" in actual_w or "CASH" in target_w:
+        tickers.append("CASH")
+
+    rows = []
+    for t in tickers:
+        tw = target_w.get(t, 0.0)
+        aw = actual_w.get(t, 0.0)
+        delta = aw - tw
+        if t == "CASH":
+            status = "Optional cash"
+        elif tw > 0 and aw == 0:
+            status = "Vetoed / not bought"
+        elif tw == 0 and aw > 0:
+            status = "Held (outside today's top-K)"
+        elif abs(delta) <= 0.02:
+            status = "Aligned with model"
+        elif delta > 0.02:
+            status = "Overweight vs. model"
+        else:
+            status = "Underweight vs. model"
+        rows.append({
+            "ticker": t,
+            "target_pct": round(tw * 100.0, 1),
+            "actual_pct": round(aw * 100.0, 1),
+            "delta_pct": round(delta * 100.0, 1),
+            "status": status,
+        })
+    return rows
 
 
 def render_weekly_recap(
@@ -348,7 +607,7 @@ def _render_how_it_works_md(
     model_label: str,
     winner: dict,
     jed: dict,
-    adjustments: list[str],
+    ar_summary: dict,
     matrix: dict,
 ) -> str:
     """Render HOW_IT_WORKS.md with all deep details moved off the front page."""
@@ -397,6 +656,86 @@ def _render_how_it_works_md(
     if not recent_md:
         recent_md = ["- No trades logged yet."]
 
+    # Structured Autoresearch Experiment Summary
+    ar_md: list[str] = []
+    if ar_summary.get("has_data"):
+        score_prog = _format_score_progression(ar_summary.get("start_score"), ar_summary.get("end_score"))
+        best_m = ar_summary.get("best") or {}
+        best_excess = best_m.get("mean_excess_return_pct")
+        best_beat = best_m.get("beat_spy_rate_pct")
+        best_extra = ""
+        if best_excess is not None and best_beat is not None:
+            best_extra = f" (`{float(best_excess):+.2f}%` excess vs. SPY · `{float(best_beat):.1f}%` beat-SPY rate)"
+        weight_status = (
+            f"**{ar_summary['kept']} kept — updated `train.py` & promoted new weights to `data/model.pt`**"
+            if ar_summary["kept"] > 0
+            else "**0 kept — incumbent `train.py` & `data/model.pt` weights unchanged**"
+        )
+        err_part = f" · {ar_summary['errors']} timeouts/errors" if ar_summary.get("errors") else ""
+        ar_md.extend([
+            f"### Overnight Experiment Summary (`{ar_summary['date']}`)",
+            f"- **Experiments Run:** {ar_summary['total']} ({ar_summary['all_time_total']} all-time, {ar_summary['all_time_kept']} kept all-time)",
+            f"- **Incumbent Weight Updates:** {weight_status}",
+            f"- **Rejected:** {ar_summary['discarded']} discarded{err_part}",
+            f"- **OOS Val Score:** `{score_prog}`{best_extra}",
+            "",
+        ])
+        if ar_summary["kept_runs"]:
+            ar_md.extend([
+                "#### Experiments That Updated Incumbent Weights",
+                "| Exp | Variant | Hypothesis | Val Score | Excess vs. SPY | Beat SPY |",
+                "|---:|---|---|---|---:|---:|",
+            ])
+            for kr in ar_summary["kept_runs"]:
+                sc = _format_score_progression(kr.get("prev_score"), kr.get("new_score"))
+                ex = f"{float(kr['excess_pct']):+.2f}%" if kr.get("excess_pct") is not None else "—"
+                bt = f"{float(kr['beat_spy_pct']):.1f}%" if kr.get("beat_spy_pct") is not None else "—"
+                hyp = kr["hypothesis"].replace("|", "/")
+                ar_md.append(f"| #{kr['experiment']} | `{kr['strategy_name']}` | {hyp} | `{sc}` | {ex} | {bt} |")
+            ar_md.append("")
+        else:
+            ar_md.append(f"*No challenger beat the incumbent on `{ar_summary['date']}`—incumbent weights stayed untouched.*\n")
+        if ar_summary["recent_discarded"]:
+            ar_md.append("<details>")
+            ar_md.append(f"<summary>Sample discarded experiments from {ar_summary['date']} (last {len(ar_summary['recent_discarded'])})</summary>")
+            ar_md.append("")
+            for dr in reversed(ar_summary["recent_discarded"]):
+                sc = f"{float(dr['score']):+.4f}" if dr.get("score") is not None else "—"
+                ar_md.append(f"- **Exp #{dr['experiment']} · `{dr['strategy_name']}`** (score `{sc}`): {dr['hypothesis']}")
+            ar_md.append("")
+            ar_md.append("</details>")
+    else:
+        ar_md.append("- No autoresearch experiments logged yet.")
+
+    # Model Signal vs. Portfolio Audit Trail
+    ckpt_sha = jed.get("model_checkpoint_sha") or winner.get("checkpoint_sha") or ar_summary.get("checkpoint_sha") or "—"
+    model_score = jed.get("model_val_score")
+    if model_score is None:
+        model_score = winner.get("score") if winner.get("score") is not None else ar_summary.get("end_score")
+    model_score_str = f"{float(model_score):.4f}" if isinstance(model_score, (int, float)) else "—"
+    decision_txt = _format_decision_source(str(jed.get("decision_source", "")), str(jed.get("llm_error", "")))
+    audit_rows = _build_model_vs_actual_rows(jed)
+
+    audit_md = [
+        "## 3. Model Signal vs. Jed's Portfolio (Decision Audit)",
+        "Before Jed decides whether to trade, `run_daily.py` runs inference with the active `data/model.pt` checkpoint across the Russell 1000 to compute target portfolio weights, fetches dated fundamentals & SEC filings for those picks plus current holdings, and hands both to `ollama:qwen3:8b`—which keeps final veto power to adopt, trim, or hold steady.",
+        "",
+        f"- **Active Checkpoint:** `data/model.pt` (`{ckpt_sha}`) · **OOS Val Score:** `{model_score_str}`",
+        f"- **Today's Decision Path:** {decision_txt}",
+    ]
+    if audit_rows:
+        audit_md.extend([
+            "",
+            "| Ticker | `model.pt` Target | Jed Actual | Delta | Status |",
+            "|---|---:|---:|---:|---|",
+        ])
+        for ar in audit_rows:
+            audit_md.append(
+                f"| **{ar['ticker']}** | {ar['target_pct']:.1f}% | {ar['actual_pct']:.1f}% | {ar['delta_pct']:+.1f}% | {ar['status']} |"
+            )
+    else:
+        audit_md.append("- **Target Weight Comparison:** Per-ticker `model.pt` target weights vs. actual holdings log automatically on every run starting Day 3.")
+
     summary = (matrix or {}).get("summary", {})
     matured_cnt = summary.get("matured_count", 0)
     inflight_cnt = summary.get("in_flight_count", 0)
@@ -422,33 +761,34 @@ def _render_how_it_works_md(
         f"- **Report Card:** {grade_status}",
         "",
         "## 2. The Pipeline (Karpathy Autoresearch)",
-        f"`$100k + $2,000/month` → `Dated Fundamentals & SEC Filings` → "
-        f"`Karpathy Autoresearch Loop ({winner['strategy_name']})` → "
-        "`Decide (Any Stock/ETF/SPY or Hold Cash) & Log Every Run` → `Score vs. SPY`",
+        f"`$100k + $2,000/month` → `Russell 1000 Price Features (locked prepare.py)` → "
+        f"`Karpathy Autoresearch (train.py → data/model.pt)` → "
+        "`model.pt Target Weights + Fundamentals + Qwen Veto` → `Score vs. SPY`",
         "",
-        "Each run follows Karpathy's `autoresearch` loop (`program.md` + `train.py` + locked `prepare.py`): "
-        "the agent proposes a hypothesis, edits `train.py`, trains and evaluates it strictly out-of-sample against `SPY` with zero lookahead, "
-        "keeps improvements (reverting losers), and logs research notes to `data/research_notes.jsonl` and `data/results.tsv`. "
-        "Jed can pick any stock or ETF (including `SPY`) or hold cash, speaking in plumber talk on the front page.",
+        "Read-only `prepare.py` downloads 5 years of Russell 1000 + core ETF prices and builds 16 strictly causal features (zero lookahead). "
+        "Overnight, the Karpathy `autoresearch` loop (`program.md`) proposes single-hypothesis edits to `train.py`, trains `StockAlphaNet` under a fixed time budget, "
+        "and evaluates out-of-sample excess return vs. `SPY`—promoting new weights to `data/model.pt` only when `val_score` improves, and reverting everything else. "
+        "All experiments are logged in `data/results.tsv` and `data/research_notes.jsonl`.",
         "",
-        "### Latest Autoresearch Results",
-        *[f"- {b}" for b in adjustments],
+        *ar_md,
         "",
-        "## 3. Jed's Research Log (Every Run, Trade or Hold)",
+        *audit_md,
+        "",
+        "## 4. Jed's Research Log (Every Run, Trade or Hold)",
         *log_md,
         "",
-        "## 4. Full Benchmark Comparison (SPY, QQQ, DIA)",
+        "## 5. Full Benchmark Comparison (SPY, QQQ, DIA)",
         *bench_rows,
         "",
-        "## 5. Detailed Holdings Ledger (Exact Shares & Cost Basis)",
+        "## 6. Detailed Holdings Ledger (Exact Shares & Cost Basis)",
         *ledger_rows,
         "",
-        "## 6. Recent Trade History (Last 15 Trades)",
+        "## 7. Recent Trade History (Last 15 Trades)",
         *recent_md,
         "",
-        "## 7. Prediction Ledger Status",
+        "## 8. Prediction Ledger Status",
         f"- **Matured predictions:** {matured_cnt} · **In-flight predictions:** {inflight_cnt}",
-        "- Raw receipts: `data/jed_portfolio.json` · `data/jed_log.jsonl` · `data/jed_trades.jsonl` · `data/predictions.jsonl` · `data/accuracy_matrix.json`",
+        "- Raw receipts: `data/jed_portfolio.json` · `data/jed_log.jsonl` · `data/jed_trades.jsonl` · `data/results.tsv` · `data/research_notes.jsonl` · `data/predictions.jsonl`",
         "",
         "> [!WARNING]",
         f"> **{DISCLAIMER}**",
@@ -460,12 +800,12 @@ def _render_how_it_works_html(
     model_label: str,
     winner: dict,
     jed: dict,
-    adjustments: list[str],
+    ar_summary: dict,
     matrix: dict,
 ) -> str:
-    """Render docs/how-it-works.html with pipeline SVG, autoresearch log, benchmarks, and shares."""
+    """Render docs/how-it-works.html with pipeline SVG, autoresearch summary, model audit trail, benchmarks, and shares."""
     all_chart_svg = render_1y_svg_chart(jed.get("chart_series", {}))
-    pipeline_svg = render_bakeoff_svg(winner)
+    pipeline_svg = render_bakeoff_svg(winner, ar_summary=ar_summary)
 
     bench_rows_html = [
         f"<tr><td><strong>Jed's Portfolio</strong></td><td class='num'><b>${jed['jed_value']:,.2f}</b></td>"
@@ -507,7 +847,103 @@ def _render_how_it_works_html(
         for tr in reversed(jed.get("recent_trades", []))
     ) or "<li>No trades logged yet.</li>"
 
-    adj_html = "".join(f"<li>{html.escape(b).replace('**', '')}</li>" for b in adjustments)
+    # Autoresearch Experiment Summary block (HTML)
+    if ar_summary.get("has_data"):
+        score_prog = _format_score_progression(ar_summary.get("start_score"), ar_summary.get("end_score"))
+        best_m = ar_summary.get("best") or {}
+        best_sub_parts = []
+        if best_m.get("mean_excess_return_pct") is not None:
+            best_sub_parts.append(f"{float(best_m['mean_excess_return_pct']):+.2f}% excess")
+        if best_m.get("beat_spy_rate_pct") is not None:
+            best_sub_parts.append(f"{float(best_m['beat_spy_rate_pct']):.1f}% beat SPY")
+        best_sub = f"<div class='sub'>{' &middot; '.join(best_sub_parts)}</div>" if best_sub_parts else ""
+        kept_badge = (
+            f"<b style='color:var(--accent);'>{ar_summary['kept']} kept</b><div class='sub'>Updated train.py &amp; model.pt</div>"
+            if ar_summary["kept"] > 0
+            else "<b>0 kept</b><div class='sub'>Incumbent weights unchanged</div>"
+        )
+        rej_sub = f"{ar_summary['errors']} timeouts/errors" if ar_summary.get("errors") else "0 timeouts/errors"
+
+        kept_table_html = ""
+        if ar_summary["kept_runs"]:
+            krows = []
+            for kr in ar_summary["kept_runs"]:
+                sc = _format_score_progression(kr.get("prev_score"), kr.get("new_score"))
+                ex = f"{float(kr['excess_pct']):+.2f}%" if kr.get("excess_pct") is not None else "&mdash;"
+                bt = f"{float(kr['beat_spy_pct']):.1f}%" if kr.get("beat_spy_pct") is not None else "&mdash;"
+                krows.append(
+                    f"<tr><td class='num'>#{kr['experiment']}</td>"
+                    f"<td><code>{html.escape(kr['strategy_name'])}</code></td>"
+                    f"<td>{html.escape(kr['hypothesis'])}</td>"
+                    f"<td class='num' style='color:var(--accent); font-weight:600;'>{html.escape(sc)}</td>"
+                    f"<td class='num'>{ex}</td><td class='num'>{bt}</td></tr>"
+                )
+            kept_table_html = (
+                "<h3 style='margin:14px 0 4px; font-size:13px; color:var(--text);'>Experiments That Updated Incumbent Weights</h3>"
+                "<table><thead><tr><th class='num'>Exp</th><th>Variant</th><th>What Changed</th>"
+                "<th class='num'>Val Score</th><th class='num'>Excess vs. SPY</th><th class='num'>Beat SPY</th></tr></thead>"
+                f"<tbody>{''.join(krows)}</tbody></table>"
+            )
+        else:
+            kept_table_html = (
+                f"<div class='sub' style='margin-top:10px;'>No challenger beat the incumbent on {html.escape(ar_summary['date'])} "
+                "&mdash; <code>train.py</code> and <code>data/model.pt</code> weights stayed unchanged.</div>"
+            )
+
+        disc_html = ""
+        if ar_summary["recent_discarded"]:
+            d_items = "".join(
+                f"<li><b>Exp #{dr['experiment']} &middot; <code>{html.escape(dr['strategy_name'])}</code></b> "
+                f"(score <code>{float(dr['score']):+.4f}</code>): {html.escape(dr['hypothesis'])}</li>"
+                for dr in reversed(ar_summary["recent_discarded"])
+                if dr.get("score") is not None
+            )
+            if d_items:
+                disc_html = (
+                    f"<details style='margin-top:12px;'><summary>Sample discarded experiments from {html.escape(ar_summary['date'])} "
+                    f"(last {len(ar_summary['recent_discarded'])})</summary><ul>{d_items}</ul></details>"
+                )
+
+        ar_section_html = (
+            f"<div class='stats' style='margin-top:12px;'>"
+            f"<div><span>Experiments ({html.escape(ar_summary['date'])})</span><b>{ar_summary['total']} run</b><div class='sub'>{ar_summary['all_time_total']} all-time ({ar_summary['all_time_kept']} kept)</div></div>"
+            f"<div><span>Incumbent Weights</span>{kept_badge}</div>"
+            f"<div><span>Rejected</span><b>{ar_summary['discarded']} discarded</b><div class='sub'>{rej_sub}</div></div>"
+            f"<div><span>OOS Val Score</span><b>{html.escape(score_prog)}</b>{best_sub}</div>"
+            f"</div>{kept_table_html}{disc_html}"
+        )
+    else:
+        ar_section_html = "<div class='sub' style='margin-top:10px;'>No autoresearch experiments logged yet.</div>"
+
+    # Model Signal vs. Jed's Portfolio Audit block (HTML)
+    ckpt_sha = jed.get("model_checkpoint_sha") or winner.get("checkpoint_sha") or ar_summary.get("checkpoint_sha") or "—"
+    model_score = jed.get("model_val_score")
+    if model_score is None:
+        model_score = winner.get("score") if winner.get("score") is not None else ar_summary.get("end_score")
+    model_score_str = f"{float(model_score):.4f}" if isinstance(model_score, (int, float)) else "—"
+    decision_txt = _format_decision_source(str(jed.get("decision_source", "")), str(jed.get("llm_error", "")))
+    audit_rows = _build_model_vs_actual_rows(jed)
+
+    if audit_rows:
+        arows_html = "".join(
+            f"<tr><td><b>{html.escape(ar['ticker'])}</b></td>"
+            f"<td class='num'>{ar['target_pct']:.1f}%</td>"
+            f"<td class='num'>{ar['actual_pct']:.1f}%</td>"
+            f"<td class='num'>{ar['delta_pct']:+.1f}%</td>"
+            f"<td>{html.escape(ar['status'])}</td></tr>"
+            for ar in audit_rows
+        )
+        audit_table_html = (
+            "<table><thead><tr><th>Ticker</th><th class='num'>model.pt Target</th>"
+            "<th class='num'>Jed Actual</th><th class='num'>Delta</th><th>Status</th></tr></thead>"
+            f"<tbody>{arows_html}</tbody></table>"
+        )
+    else:
+        audit_table_html = (
+            "<div class='sub' style='margin-top:8px;'>Per-ticker <code>model.pt</code> target weights vs. Jed's actual holdings "
+            "log automatically on every run starting Day 3.</div>"
+        )
+
     summary = (matrix or {}).get("summary", {})
     grade = jed["grade"]
     grade_text = (
@@ -542,6 +978,8 @@ def _render_how_it_works_html(
   th.num, td.num {{ text-align:right; font-variant-numeric:tabular-nums; }}
   .sub {{ font-size:11.5px; color:var(--muted); }}
   ul {{ margin:6px 0 8px; padding-left:18px; }}
+  details {{ background:#0d1117; border:1px solid var(--border); border-radius:6px; padding:8px 12px; }}
+  summary {{ cursor:pointer; font-size:12px; font-weight:600; color:#58a6ff; }}
 </style>
 </head>
 <body>
@@ -565,9 +1003,21 @@ def _render_how_it_works_html(
 
   <div class="panel">
     <h2>Karpathy Autoresearch Pipeline</h2>
-    <p class="sub" style="margin:0 0 10px;">Each run proposes a hypothesis in <code>train.py</code>, trains and evaluates it strictly out-of-sample against <code>SPY</code> in <code>prepare.py</code> (keeping winners, reverting losers), and logs research notes. Jed can pick any stock or ETF (including <code>SPY</code>) or hold cash.</p>
+    <p class="sub" style="margin:0 0 10px;">Read-only <code>prepare.py</code> computes 16 causal price features across the Russell 1000 + core ETFs (zero lookahead). Overnight, the Karpathy loop (<code>program.md</code>) edits <code>train.py</code>, trains <code>StockAlphaNet</code>, and evaluates out-of-sample excess return vs. <code>SPY</code>&mdash;promoting new weights to <code>data/model.pt</code> only when <code>val_score</code> improves and reverting everything else.</p>
     {pipeline_svg}
-    <ul style="margin-top:12px;">{adj_html}</ul>
+    {ar_section_html}
+  </div>
+
+  <div class="panel">
+    <h2>Model Signal vs. Jed's Portfolio (Decision Audit)</h2>
+    <p class="sub" style="margin:0 0 10px;">Before Jed decides whether to trade, <code>run_daily.py</code> scores today's Russell 1000 features with the active <code>data/model.pt</code> checkpoint to generate target weights, fetches dated fundamentals &amp; SEC filings for those picks plus current holdings, and hands both to <code>{html.escape(model_label)}</code>&mdash;which keeps final veto power to adopt, adjust, or hold steady.</p>
+    <div class="stats">
+      <div><span>Active Checkpoint</span><b><code>{html.escape(str(ckpt_sha))}</code></b><div class="sub">data/model.pt (SHA-256)</div></div>
+      <div><span>Model OOS Score</span><b>{html.escape(model_score_str)}</b><div class="sub">{html.escape(_short_strategy_label(winner, ar_summary))}</div></div>
+      <div><span>Decision Maker</span><b>Qwen (veto power)</b><div class="sub"><code>{html.escape(model_label)}</code></div></div>
+      <div><span>Today's Decision Path</span><b>{html.escape(decision_txt)}</b></div>
+    </div>
+    {audit_table_html}
   </div>
 
   <div class="panel">
@@ -619,7 +1069,7 @@ def render_all(
     docs_dir.mkdir(parents=True, exist_ok=True)
 
     j = _normalize_jed_view(jed, run_date)
-    adjustments = load_bakeoff_adjustments(root / "data")
+    ar_summary = summarize_autoresearch(root / "data")
 
     day_num = j["day_number"]
     jed_val = float(j["jed_value"])
@@ -645,16 +1095,19 @@ def render_all(
         f"| **Total** | **${jed_val:,.0f}** | **{_fmt_signed_dollars(jed_val - j['total_contributed'], whole=True)}** |"
     )
 
-    # Front-page research log + autoresearch findings + analyst notes behind a tap (<details>)
+    # Front-page research log + concise autoresearch summary + trades behind a tap (<details>)
     analyst_md_lines = [f"- **Research Log ({run_date}):** {j['research_note']}"]
-    notes_path = root / "data" / "research_notes.jsonl"
-    if notes_path.exists():
-        raw_notes = [json.loads(l) for l in notes_path.read_text(encoding="utf-8").splitlines() if l.strip()]
-        if raw_notes:
-            latest_ar = raw_notes[-1]
-            analyst_md_lines.append(
-                f"- **Autoresearch ({latest_ar.get('status', 'run').upper()}):** {latest_ar.get('research_note', '')}"
-            )
+    if ar_summary.get("has_data"):
+        score_prog = _format_score_progression(ar_summary.get("start_score"), ar_summary.get("end_score"))
+        weight_txt = (
+            f"{ar_summary['kept']} kept (updated `model.pt` weights)"
+            if ar_summary["kept"] > 0
+            else "0 kept (incumbent weights unchanged)"
+        )
+        analyst_md_lines.append(
+            f"- **Autoresearch ({ar_summary['date']}):** {ar_summary['total']} experiments — "
+            f"{weight_txt}; OOS val_score `{score_prog}`."
+        )
     for tr in today_trades:
         analyst_md_lines.append(
             f"- **{tr['action']} {tr['ticker']}** (${tr['amount']:,.0f} @ ${tr['price']:.2f}) — {tr.get('reason') or 'Tested strategy pick.'}"
@@ -703,9 +1156,9 @@ def render_all(
     digest_md_path.write_text(shared_body + "\n", encoding="utf-8")
 
     # Write HOW_IT_WORKS.md + docs/how-it-works.html + out/weekly_recap.md
-    how_md = _render_how_it_works_md(run_date, model_label, winner, j, adjustments, matrix)
+    how_md = _render_how_it_works_md(run_date, model_label, winner, j, ar_summary, matrix)
     (root / "HOW_IT_WORKS.md").write_text(how_md + "\n", encoding="utf-8")
-    how_html = _render_how_it_works_html(run_date, model_label, winner, j, adjustments, matrix)
+    how_html = _render_how_it_works_html(run_date, model_label, winner, j, ar_summary, matrix)
     (docs_dir / "how-it-works.html").write_text(how_html, encoding="utf-8")
     render_weekly_recap(out_dir, run_date, j)
 
@@ -721,6 +1174,18 @@ def render_all(
         f"<li><b>Research Log ({html.escape(run_date)})</b>"
         f"<div class='sub'>{html.escape(j['research_note'])}</div></li>"
     ]
+    if ar_summary.get("has_data"):
+        score_prog = _format_score_progression(ar_summary.get("start_score"), ar_summary.get("end_score"))
+        weight_txt = (
+            f"{ar_summary['kept']} kept (updated model.pt weights)"
+            if ar_summary["kept"] > 0
+            else "0 kept (incumbent weights unchanged)"
+        )
+        analyst_items_html.append(
+            f"<li><b>Autoresearch ({html.escape(ar_summary['date'])})</b>"
+            f"<div class='sub'>{ar_summary['total']} experiments &mdash; {html.escape(weight_txt)}; "
+            f"OOS val_score {html.escape(score_prog)}.</div></li>"
+        )
     for tr in today_trades:
         analyst_items_html.append(
             f"<li><b>{html.escape(tr['action'])} {html.escape(tr['ticker'])}</b> "

@@ -10,7 +10,7 @@
 <summary>Tap for today's research log &amp; analyst reasoning</summary>
 
 - **Research Log (2026-12-25):** Reviewed 16 tickers on 2026-12-25 (top 3Y model upside is KTOS (+39.6% to $46.90 from $33.60)). Held steady with $2,240.00 in cash.
-- **Autoresearch (DISCARD):** DISCARDED StockAlphaNet+FocusHuber (score -2.361 <= 4.6521). This tweak reduces the emphasis on rank correlation, potentially improving the model's ability to predict absolute returns. If val_score improves, it validates that direct return prediction is more effective than ranking-focused optimization for this dataset.
+- **Autoresearch (2026-12-25):** 48 experiments — 4 kept (updated `model.pt` weights); OOS val_score `-1.7713 → +4.6521`.
 
 </details>
 

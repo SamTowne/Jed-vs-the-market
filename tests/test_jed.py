@@ -154,3 +154,45 @@ def test_jed_voice_rejects_wall_street_jargon():
     assert "alpha" not in line.lower()
     assert "ebitda" not in line.lower()
     assert "AMZN" in line
+
+
+def test_model_audit_trail_logged_for_llm_veto_and_fallback(tmp_path):
+    items = [_item("NVDA", 100.0, 140.0), _item("KTOS", 50.0, 75.0)]
+    bench = {"SPY": 500.0, "QQQ": 400.0, "DIA": 400.0}
+    winner = {"strategy_id": "train_py", "strategy_name": "StockAlphaNet", "score": 4.6521}
+    weights = {"NVDA": 0.60, "KTOS": 0.25, "SPY": 0.15}
+
+    # Day 1: LLM errors -> deterministic fallback buys strategy_weights and logs llm_error
+    with patch("src.jed.call_llm", side_effect=TimeoutError("timed out")):
+        d1 = update_jed_portfolio(
+            tmp_path, "2026-12-24", items, bench,
+            llm_cfg={"provider": "ollama"}, winner=winner,
+            strategy_weights=weights, model_checkpoint_sha="abc123def456",
+        )
+    assert d1["decision_source"] == "fallback_strategy_weights"
+    assert "TimeoutError" in d1["llm_error"]
+    assert d1["model_checkpoint_sha"] == "abc123def456"
+    assert d1["model_target_weights"] == weights
+    assert d1["today_trades"][0]["model_checkpoint_sha"] == "abc123def456"
+    assert d1["today_trades"][0]["decision_source"] == "fallback_strategy_weights"
+
+    # Day 2: LLM exercises veto power and holds steady despite new target weights
+    llm_hold = json.dumps({"research_note": "Passing on new model picks to avoid churn.", "trades": []})
+    with patch("src.jed.call_llm", return_value=llm_hold):
+        d2 = update_jed_portfolio(
+            tmp_path, "2026-12-25", items, bench,
+            llm_cfg={"provider": "ollama"}, winner=winner,
+            strategy_weights={"KTOS": 0.85, "SPY": 0.15}, model_checkpoint_sha="999888777666",
+        )
+    assert d2["decision_source"] == "llm"
+    assert d2.get("llm_error", "") == ""
+    assert d2["model_checkpoint_sha"] == "999888777666"
+    assert d2["model_target_weights"] == {"KTOS": 0.85, "SPY": 0.15}
+    assert "NVDA" in d2["actual_weights"]
+
+    log_rows = [json.loads(l) for l in (tmp_path / "jed_log.jsonl").read_text().strip().splitlines()]
+    assert log_rows[0]["decision_source"] == "fallback_strategy_weights"
+    assert log_rows[1]["decision_source"] == "llm"
+    assert log_rows[1]["model_checkpoint_sha"] == "999888777666"
+    assert log_rows[1]["model_target_weights"] == {"KTOS": 0.85, "SPY": 0.15}
+

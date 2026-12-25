@@ -24,6 +24,8 @@
   th.num, td.num { text-align:right; font-variant-numeric:tabular-nums; }
   .sub { font-size:11.5px; color:var(--muted); }
   ul { margin:6px 0 8px; padding-left:18px; }
+  details { background:#0d1117; border:1px solid var(--border); border-radius:6px; padding:8px 12px; }
+  summary { cursor:pointer; font-size:12px; font-weight:600; color:#58a6ff; }
 </style>
 </head>
 <body>
@@ -47,40 +49,52 @@
 
   <div class="panel">
     <h2>Karpathy Autoresearch Pipeline</h2>
-    <p class="sub" style="margin:0 0 10px;">Each run proposes a hypothesis in <code>train.py</code>, evaluates it strictly out-of-sample against <code>SPY</code> in <code>src/eval_harness.py</code> (keeping winners, reverting losers), and logs research notes. Jed can pick any stock or ETF (including <code>SPY</code>) or hold cash.</p>
-    <svg viewBox="0 0 880 140" style="width:100%; height:auto; background:#0d1117; border:1px solid #30363d; border-radius:8px;">
+    <p class="sub" style="margin:0 0 10px;">Read-only <code>prepare.py</code> computes 16 causal price features across the Russell 1000 + core ETFs (zero lookahead). Overnight, the Karpathy loop (<code>program.md</code>) edits <code>train.py</code>, trains <code>StockAlphaNet</code>, and evaluates out-of-sample excess return vs. <code>SPY</code>&mdash;promoting new weights to <code>data/model.pt</code> only when <code>val_score</code> improves and reverting everything else.</p>
+    <svg viewBox="0 0 880 144" style="width:100%; height:auto; background:#0d1117; border:1px solid #30363d; border-radius:8px;">
   <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#3fb950"/></marker></defs>
-  <rect x="16" y="25" width="150" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
-  <text x="91" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">1. Jed's Cashflow</text>
-  <text x="91" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">$100k Inheritance</text>
-  <text x="91" y="90" text-anchor="middle" font-size="11" fill="#8b949e">+ $2,000/mo Income</text>
-  <line x1="166" y1="68" x2="196" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="16" y="26" width="142" height="90" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="87" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">1. Jed's Cashflow</text>
+  <text x="87" y="74" text-anchor="middle" font-size="11" fill="#e6edf3">$100k Inheritance</text>
+  <text x="87" y="92" text-anchor="middle" font-size="11" fill="#8b949e">+ $2,000/mo Income</text>
+  <line x1="158" y1="71" x2="180" y2="71" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
-  <rect x="200" y="25" width="160" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
-  <text x="280" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">2. Market Universe</text>
-  <text x="280" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">Stocks &amp; Sector ETFs</text>
-  <text x="280" y="90" text-anchor="middle" font-size="11" fill="#8b949e">Owned by train.py</text>
-  <line x1="360" y1="68" x2="390" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="182" y="26" width="156" height="90" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="260" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">2. Russell 1000 Data</text>
+  <text x="260" y="74" text-anchor="middle" font-size="11" fill="#e6edf3">16 Causal Features</text>
+  <text x="260" y="92" text-anchor="middle" font-size="11" fill="#8b949e">Locked prepare.py</text>
+  <line x1="338" y1="71" x2="360" y2="71" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
-  <rect x="394" y="25" width="175" height="86" rx="8" fill="#12261e" stroke="#3fb950" stroke-width="2"/>
-  <text x="481" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">3. Karpathy Autoresearch</text>
-  <text x="481" y="69" text-anchor="middle" font-size="10.5" fill="#e6edf3">train.py + eval_harness.py</text>
-  <text x="481" y="87" text-anchor="middle" font-size="10" fill="#3fb950">Active: StockAlphaNet (~114k P</text>
-  <text x="481" y="102" text-anchor="middle" font-size="10" fill="#8b949e">(OOS Score: 4.6521)</text>
-  <line x1="569" y1="68" x2="599" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="362" y="26" width="186" height="90" rx="8" fill="#12261e" stroke="#3fb950" stroke-width="2"/>
+  <text x="455" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">3. Karpathy Autoresearch</text>
+  <text x="455" y="68" text-anchor="middle" font-size="10.5" fill="#e6edf3">Edit train.py &rarr; model.pt</text>
+  <text x="455" y="86" text-anchor="middle" font-size="10.5" fill="#3fb950">StockAlphaNet (~112k)</text>
+  <text x="455" y="102" text-anchor="middle" font-size="10" fill="#8b949e">OOS Val Score: 4.6521</text>
+  <line x1="548" y1="71" x2="570" y2="71" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
-  <rect x="603" y="25" width="130" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
-  <text x="668" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">4. Decide &amp; Log</text>
-  <text x="668" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">Stock, ETF, or Cash</text>
-  <text x="668" y="90" text-anchor="middle" font-size="11" fill="#8b949e">Log Every Run</text>
-  <line x1="733" y1="68" x2="758" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="572" y="26" width="164" height="90" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="654" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">4. Model + Qwen Veto</text>
+  <text x="654" y="74" text-anchor="middle" font-size="11" fill="#e6edf3">model.pt Target Weights</text>
+  <text x="654" y="92" text-anchor="middle" font-size="11" fill="#8b949e">Qwen Decides &amp; Logs</text>
+  <line x1="736" y1="71" x2="758" y2="71" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
-  <rect x="762" y="25" width="102" height="86" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
-  <text x="813" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">5. Scoreboard</text>
-  <text x="813" y="72" text-anchor="middle" font-size="11" fill="#e6edf3">Jed vs. SPY</text>
-  <text x="813" y="90" text-anchor="middle" font-size="11" fill="#8b949e">Dollars &amp; Streaks</text>
+  <rect x="760" y="26" width="104" height="90" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="812" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">5. Scoreboard</text>
+  <text x="812" y="74" text-anchor="middle" font-size="11" fill="#e6edf3">Jed vs. SPY</text>
+  <text x="812" y="92" text-anchor="middle" font-size="11" fill="#8b949e">Dollars &amp; Streaks</text>
 </svg>
-    <ul style="margin-top:12px;"><li>DISCARDED — StockAlphaNet (~114k PyTorch ResNet) (score -999.0): Autoresearch error (TimeoutError: timed out); kept incumbent.</li><li>DISCARDED — StockAlphaNet (~114k PyTorch ResNet) (score -999.0): Autoresearch error (TimeoutError: timed out); kept incumbent.</li><li>DISCARDED — StockAlphaNet+LighterResNet (score -1.7825): DISCARDED StockAlphaNet+LighterResNet (score -1.7825 &lt;= 4.6521). This minimal architectural change reduces complexity while preserving key features. If val_score improves, it validates that simpler models can outperform deeper architectures in this domain.</li><li>DISCARDED — StockAlphaNet+HigherSoftcap (score -0.4868): DISCARDED StockAlphaNet+HigherSoftcap (score -0.4868 &lt;= 4.6521). This tweak expands the prediction range, potentially capturing more alpha from top-performing stocks. If val_score improves, it validates the benefit of increased prediction flexibility without compromising risk control.</li><li>DISCARDED — StockAlphaNet+FocusHuber (score -2.361): DISCARDED StockAlphaNet+FocusHuber (score -2.361 &lt;= 4.6521). This tweak reduces the emphasis on rank correlation, potentially improving the model&#x27;s ability to predict absolute returns. If val_score improves, it validates that direct return prediction is more effective than ranking-focused optimization for this dataset.</li></ul>
+    <div class='stats' style='margin-top:12px;'><div><span>Experiments (2026-12-25)</span><b>48 run</b><div class='sub'>51 all-time (4 kept)</div></div><div><span>Incumbent Weights</span><b style='color:var(--accent);'>4 kept</b><div class='sub'>Updated train.py &amp; model.pt</div></div><div><span>Rejected</span><b>36 discarded</b><div class='sub'>8 timeouts/errors</div></div><div><span>OOS Val Score</span><b>-1.7713 → +4.6521</b><div class='sub'>+3.25% excess &middot; 65.2% beat SPY</div></div></div><h3 style='margin:14px 0 4px; font-size:13px; color:var(--text);'>Experiments That Updated Incumbent Weights</h3><table><thead><tr><th class='num'>Exp</th><th>Variant</th><th>What Changed</th><th class='num'>Val Score</th><th class='num'>Excess vs. SPY</th><th class='num'>Beat SPY</th></tr></thead><tbody><tr><td class='num'>#4</td><td><code>StockAlphaNet+LRAdjust</code></td><td>Adjusting LR schedule warmup and warmdown ratios to prioritize stable early convergence and reduce cooldown period, which could improve optimization and val_score.</td><td class='num' style='color:var(--accent); font-weight:600;'>-1.7713 → -0.1729</td><td class='num'>+0.01%</td><td class='num'>52.2%</td></tr><tr><td class='num'>#11</td><td><code>StockAlphaNet+RankBoost</code></td><td>Increasing the rank loss weight emphasizes cross-sectional ranking, improving the model&#x27;s ability to predict relative performance against SPY.</td><td class='num' style='color:var(--accent); font-weight:600;'>-0.1729 → +1.1917</td><td class='num'>+0.89%</td><td class='num'>60.9%</td></tr><tr><td class='num'>#21</td><td><code>StockAlphaNet+Beta2Boost</code></td><td>Adjusting the optimizer&#x27;s beta2 parameter to 0.99 to improve gradient smoothing and convergence during training, potentially enhancing val_score.</td><td class='num' style='color:var(--accent); font-weight:600;'>+1.1917 → +2.5232</td><td class='num'>+2.41%</td><td class='num'>60.9%</td></tr><tr><td class='num'>#27</td><td><code>StockAlphaNet+Beta1Boost</code></td><td>Adjusting the optimizer&#x27;s beta1 parameter to 0.95 to improve gradient smoothing and convergence during training, potentially enhancing val_score.</td><td class='num' style='color:var(--accent); font-weight:600;'>+2.5232 → +4.6521</td><td class='num'>+3.25%</td><td class='num'>65.2%</td></tr></tbody></table><details style='margin-top:12px;'><summary>Sample discarded experiments from 2026-12-25 (last 5)</summary><ul><li><b>Exp #48 &middot; <code>StockAlphaNet+FocusHuber</code></b> (score <code>-2.3610</code>): Reducing the rank loss weight to 0.25 prioritizes absolute return prediction over ranking, which may improve the model&#x27;s ability to capture direct alpha signals in the Russell 1000 dataset.</li><li><b>Exp #47 &middot; <code>StockAlphaNet+HigherSoftcap</code></b> (score <code>-0.4868</code>): Increasing the softcap from 0.50 to 0.75 allows the model to predict higher potential returns, improving excess return over SPY while maintaining risk constraints.</li><li><b>Exp #46 &middot; <code>StockAlphaNet+LighterResNet</code></b> (score <code>-1.7825</code>): Reducing the number of ResNet layers from 3 to 2 simplifies the model architecture, improving generalization while maintaining sufficient capacity for cross-sectional pattern recognition.</li><li><b>Exp #43 &middot; <code>StockAlphaNet+AggressiveAllocation</code></b> (score <code>-1.1187</code>): Increasing the max_single_weight from 0.22 to 0.30 allows more allocation to high-performing stocks, potentially increasing excess returns over SPY while maintaining risk constraints.</li><li><b>Exp #42 &middot; <code>StockAlphaNet+RankBoost</code></b> (score <code>-1.0134</code>): Increasing the rank loss weight to 0.5 emphasizes ranking accuracy, which could improve the model&#x27;s ability to predict relative performance and thus increase the excess return over SPY.</li></ul></details>
+  </div>
+
+  <div class="panel">
+    <h2>Model Signal vs. Jed's Portfolio (Decision Audit)</h2>
+    <p class="sub" style="margin:0 0 10px;">Before Jed decides whether to trade, <code>run_daily.py</code> scores today's Russell 1000 features with the active <code>data/model.pt</code> checkpoint to generate target weights, fetches dated fundamentals &amp; SEC filings for those picks plus current holdings, and hands both to <code>ollama:qwen3:8b</code>&mdash;which keeps final veto power to adopt, adjust, or hold steady.</p>
+    <div class="stats">
+      <div><span>Active Checkpoint</span><b><code>4030687d80d1</code></b><div class="sub">data/model.pt (SHA-256)</div></div>
+      <div><span>Model OOS Score</span><b>4.6521</b><div class="sub">StockAlphaNet (~112k)</div></div>
+      <div><span>Decision Maker</span><b>Qwen (veto power)</b><div class="sub"><code>ollama:qwen3:8b</code></div></div>
+      <div><span>Today's Decision Path</span><b>Audit logging enabled Day 3+</b></div>
+    </div>
+    <div class='sub' style='margin-top:8px;'>Per-ticker <code>model.pt</code> target weights vs. Jed's actual holdings log automatically on every run starting Day 3.</div>
   </div>
 
   <div class="panel">

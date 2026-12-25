@@ -58,5 +58,15 @@ def train_and_eval(dataset=None, time_budget=1.0, save_path=None):
         )
 
     assert res["kept"] is True
+    assert res["baseline_score"] == 1.0
     assert (data_dir / "model.pt").exists()
     assert "BetterNet" in strat_path.read_text(encoding="utf-8")
+
+    notes = [json.loads(l) for l in (data_dir / "research_notes.jsonl").read_text().strip().splitlines()]
+    assert len(notes) == 1
+    assert notes[0]["prev_incumbent_score"] == 1.0
+    assert notes[0]["incumbent_score"] == 2.5
+    assert "score improved" in notes[0]["research_note"]
+    assert notes[0]["excess_pct"] == 1.0
+    assert notes[0]["beat_spy_pct"] == 60.0
+

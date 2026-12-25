@@ -1,6 +1,6 @@
 {
   "start_date": "2026-12-24",
-  "last_updated": "2026-12-24",
+  "last_updated": "2026-12-25",
   "last_trade_date": "2026-12-24",
   "total_contributed": 100000.0,
   "cash": 2240.0,
@@ -80,6 +80,39 @@
       "today_summary": "Today: bought SNDK, SPY, GPK, MRVL, AVAV, COIN, VICR, SMTC, TER.",
       "jed_line": "Bought a bunch, left enough for my next pipe fix.",
       "research_note": "Reviewed 9 tickers on 2026-12-24 (top 3Y model upside is COIN (+36.6% to $138.04 from $101.09)). Executed: BUY SNDK ($22,000), BUY SPY ($15,000), BUY GPK ($9,980), BUY MRVL ($9,670), BUY AVAV ($9,210), BUY COIN ($8,430), BUY VICR ($8,130), BUY SMTC ($7,860), BUY TER ($7,480)."
+    },
+    {
+      "date": "2026-12-25",
+      "monthly_contribution": 2000.0,
+      "period_deposit": 0.0,
+      "total_contributed": 100000.0,
+      "cash": 2240.0,
+      "cash_pct": 2.3,
+      "jed_value": 98807.13,
+      "jed_return_pct": -1.19,
+      "benchmarks": {
+        "SPY": {
+          "value": 100207.12,
+          "return_pct": 0.21,
+          "alpha_vs_jed_pct": -1.4,
+          "diff_dollars": -1399.99
+        },
+        "QQQ": {
+          "value": 99810.89,
+          "return_pct": -0.19,
+          "alpha_vs_jed_pct": -1.0,
+          "diff_dollars": -1003.76
+        },
+        "DIA": {
+          "value": 100352.06,
+          "return_pct": 0.35,
+          "alpha_vs_jed_pct": -1.54,
+          "diff_dollars": -1544.93
+        }
+      },
+      "today_summary": "Today: Jed did nothing.",
+      "jed_line": "Cash in the coffer, no moves today.",
+      "research_note": "Reviewed 16 tickers on 2026-12-25 (top 3Y model upside is KTOS (+39.6% to $46.90 from $33.60)). Held steady with $2,240.00 in cash."
     }
   ]
 }

@@ -1,10 +1,10 @@
-# ⚡ Jed Weekly Recap · Day 1 (2026-12-24)
+# ⚡ Jed Weekly Recap · Day 2 (2026-12-25)
 
-> 🔧 **Jed $100,000** · SPY $100,000 · **Tied**
-> ⬜ **Tied with SPY** (0W–0L this week)
+> 🔧 **Jed $98,807** · SPY $100,207 · **SPY +$1,400**
+> ⬜🟥 **1 day behind SPY** (0W–1L this week)
 
-- **Cumulative Lead vs. SPY:** Tied
-- **Cash:** $2,240 (2.2% of portfolio)
+- **7-Day Swing vs. SPY:** -$1,400
+- **Cash:** $2,240 (2.3% of portfolio)
 
 ## Trades This Week
 - `2026-12-24` **BUY SNDK** ($22,000)

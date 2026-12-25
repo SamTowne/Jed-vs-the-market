@@ -51,16 +51,16 @@ class ModelConfig:
     lr: float = 1.5e-3
     scalar_lr: float = 5e-3
     weight_decay: float = 1e-2
-    beta1: float = 0.90
-    beta2: float = 0.95
+    beta1: float = 0.95
+    beta2: float = 0.99
     grad_clip: float = 1.0
     batch_size: int = 512
-    warmup_ratio: float = 0.08
-    warmdown_ratio: float = 0.40
+    warmup_ratio: float = 0.15
+    warmdown_ratio: float = 0.25
     final_lr_frac: float = 0.05
 
     # Loss & portfolio mapping
-    rank_loss_weight: float = 0.25
+    rank_loss_weight: float = 0.35
     top_k: int = 8
     max_single_weight: float = 0.22
     spy_core_floor: float = 0.15

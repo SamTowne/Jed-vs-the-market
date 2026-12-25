@@ -1,11 +1,10 @@
-"""Render 5-second scoreboard (README.md, docs/index.html, out/digest.md), How It Works page, research log, weekly recap, and PDF."""
+"""Render 5-second scoreboard (README.md, docs/index.html, out/digest.md), How It Works page, research log, and weekly recap."""
 
 from __future__ import annotations
 
 import datetime as dt
 import html
 import json
-import subprocess
 from pathlib import Path
 
 REPO_SLUG = "SamTowne/Jed-vs-the-market"
@@ -23,43 +22,26 @@ DISCLAIMER = (
 )
 
 
-def load_bakeoff_adjustments(data_dir: Path) -> list[str]:
-    """Return bullet lines summarizing the latest Karpathy autoresearch experiments (or legacy bake-off)."""
+def load_autoresearch_adjustments(data_dir: Path) -> list[str]:
+    """Return bullet lines summarizing the latest Karpathy autoresearch experiments."""
     notes_path = data_dir / "research_notes.jsonl"
-    if notes_path.exists():
-        notes = [json.loads(line) for line in notes_path.read_text(encoding="utf-8").splitlines() if line.strip()]
-        if notes:
-            bullets = []
-            for r in notes[-5:]:
-                status = "KEPT" if r.get("kept") else "DISCARDED"
-                name = r.get("strategy_name") or "train.py"
-                score = r.get("challenger_score")
-                score_str = f" (score {score})" if score is not None else ""
-                bullets.append(f"**{status} — {name}**{score_str}: {r.get('research_note', r.get('hypothesis', ''))}")
-            return bullets
-
-    exp_path = data_dir / "autoresearch_experiments.jsonl"
-    if not exp_path.exists():
+    if not notes_path.exists():
         return ["No autoresearch experiments logged yet."]
-    rows = [json.loads(line) for line in exp_path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    if not rows:
+    notes = [json.loads(line) for line in notes_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if not notes:
         return ["No autoresearch experiments logged yet."]
-    latest_ts = rows[-1].get("timestamp", "")[:10]
-    latest_batch = [r for r in rows if r.get("timestamp", "").startswith(latest_ts)][-3:]
     bullets = []
-    for r in latest_batch:
-        status = "WINNER (active)" if r.get("kept") else "RUNNER-UP"
-        windows = f", {r['eval_windows']} windows" if r.get("eval_windows") else ""
-        bullets.append(
-            f"**{status} — {r['strategy_name']}** (`{r['strategy_id']}`): "
-            f"rolling walk-forward MAE {r['walk_forward_mae_pct']}%, range hit {r['range_hit_rate_pct']}% "
-            f"({r['samples']} samples{windows})."
-        )
+    for r in notes[-5:]:
+        status = "KEPT" if r.get("kept") else "DISCARDED"
+        name = r.get("strategy_name") or "train.py"
+        score = r.get("challenger_score")
+        score_str = f" (score {score})" if score is not None else ""
+        bullets.append(f"**{status} — {name}**{score_str}: {r.get('research_note', r.get('hypothesis', ''))}")
     return bullets
 
 
 # Backwards-compatible alias
-load_autoresearch_adjustments = load_bakeoff_adjustments
+load_bakeoff_adjustments = load_autoresearch_adjustments
 
 
 def _fmt_signed_dollars(amount: float, whole: bool = False) -> str:
@@ -183,8 +165,8 @@ def render_bakeoff_svg(winner: dict) -> str:
 
   <rect x="394" y="25" width="175" height="86" rx="8" fill="#12261e" stroke="#3fb950" stroke-width="2"/>
   <text x="481" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">3. Karpathy Autoresearch</text>
-  <text x="481" y="69" text-anchor="middle" font-size="10.5" fill="#e6edf3">train.py + eval_harness.py</text>
-  <text x="481" y="87" text-anchor="middle" font-size="10" fill="#3fb950">Active: {strat[:22]}</text>
+  <text x="481" y="69" text-anchor="middle" font-size="10.5" fill="#e6edf3">train.py + prepare.py</text>
+  <text x="481" y="87" text-anchor="middle" font-size="10" fill="#3fb950">Active: {strat[:26]}</text>
   <text x="481" y="102" text-anchor="middle" font-size="10" fill="#8b949e">(OOS Score: {score})</text>
   <line x1="569" y1="68" x2="599" y2="68" stroke="#3fb950" stroke-width="2" marker-end="url(#arr)"/>
 
@@ -444,8 +426,8 @@ def _render_how_it_works_md(
         f"`Karpathy Autoresearch Loop ({winner['strategy_name']})` → "
         "`Decide (Any Stock/ETF/SPY or Hold Cash) & Log Every Run` → `Score vs. SPY`",
         "",
-        "Each run follows Karpathy's `autoresearch` loop (`program.md` + `train.py` + locked `src/eval_harness.py`): "
-        "the agent proposes a hypothesis, edits the sandboxed strategy module, evaluates it strictly out-of-sample against `SPY` with zero lookahead, "
+        "Each run follows Karpathy's `autoresearch` loop (`program.md` + `train.py` + locked `prepare.py`): "
+        "the agent proposes a hypothesis, edits `train.py`, trains and evaluates it strictly out-of-sample against `SPY` with zero lookahead, "
         "keeps improvements (reverting losers), and logs research notes to `data/research_notes.jsonl` and `data/results.tsv`. "
         "Jed can pick any stock or ETF (including `SPY`) or hold cash, speaking in plumber talk on the front page.",
         "",
@@ -481,7 +463,7 @@ def _render_how_it_works_html(
     adjustments: list[str],
     matrix: dict,
 ) -> str:
-    """Render docs/how-it-works.html with pipeline SVG, strategy MAE, research log, salary, full benchmarks, and shares."""
+    """Render docs/how-it-works.html with pipeline SVG, autoresearch log, benchmarks, and shares."""
     all_chart_svg = render_1y_svg_chart(jed.get("chart_series", {}))
     pipeline_svg = render_bakeoff_svg(winner)
 
@@ -583,7 +565,7 @@ def _render_how_it_works_html(
 
   <div class="panel">
     <h2>Karpathy Autoresearch Pipeline</h2>
-    <p class="sub" style="margin:0 0 10px;">Each run proposes a hypothesis in <code>train.py</code>, evaluates it strictly out-of-sample against <code>SPY</code> in <code>src/eval_harness.py</code> (keeping winners, reverting losers), and logs research notes. Jed can pick any stock or ETF (including <code>SPY</code>) or hold cash.</p>
+    <p class="sub" style="margin:0 0 10px;">Each run proposes a hypothesis in <code>train.py</code>, trains and evaluates it strictly out-of-sample against <code>SPY</code> in <code>prepare.py</code> (keeping winners, reverting losers), and logs research notes. Jed can pick any stock or ETF (including <code>SPY</code>) or hold cash.</p>
     {pipeline_svg}
     <ul style="margin-top:12px;">{adj_html}</ul>
   </div>
@@ -629,8 +611,8 @@ def render_all(
     items: list[dict],
     matrix: dict,
     jed: dict,
-) -> tuple[Path, Path, Path]:
-    """Write 5-second scoreboard (README.md, out/digest.md, docs/index.html), How It Works, weekly recap, and PDF."""
+) -> tuple[Path, Path]:
+    """Write 5-second scoreboard (README.md, out/digest.md, docs/index.html), How It Works, and weekly recap."""
     out_dir = root / "out"
     docs_dir = root / "docs"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -793,7 +775,6 @@ def render_all(
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{html.escape(HERO_TITLE)} &middot; Day {day_num}</title>
 <style>
-  @page {{ size: letter; margin: 0.5in; }}
   :root {{ --bg:#0d1117; --card:#161b22; --text:#e6edf3; --muted:#8b949e; --border:#30363d; --accent:#3fb950; --danger:#f85149; --blue:#58a6ff; }}
   body {{ font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); margin:0; padding:24px; font-size:14px; line-height:1.45; }}
   .wrap {{ max-width:760px; margin:0 auto; }}
@@ -871,7 +852,7 @@ def render_all(
       <thead><tr><th>Position</th><th class="num">Value</th><th class="num">Gain / Loss</th></tr></thead>
       <tbody>{front_holdings_html}</tbody>
     </table>
-    <div class="sub" style="margin-top:8px;">Exact share counts, average cost, plumber wage math, and full research log live on <a href="how-it-works.html">How it works</a>.</div>
+    <div class="sub" style="margin-top:8px;">Exact share counts, average cost, monthly deposits, and full research log live on <a href="how-it-works.html">How it works</a>.</div>
   </div>
 
   {grade_html}
@@ -887,13 +868,4 @@ def render_all(
 """
     html_path = docs_dir / "index.html"
     html_path.write_text(html_doc, encoding="utf-8")
-
-    pdf_path = out_dir / "digest.pdf"
-    chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-    if Path(chrome).exists():
-        subprocess.run(
-            [chrome, "--headless", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={pdf_path}", html_path.as_uri()],
-            check=True,
-            capture_output=True,
-        )
-    return digest_md_path, html_path, pdf_path
+    return digest_md_path, html_path

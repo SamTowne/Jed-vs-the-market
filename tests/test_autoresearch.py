@@ -4,11 +4,8 @@ from unittest.mock import patch
 import pandas as pd
 
 from src.autoresearch import (
-    STRATEGIES,
-    _price_at_or_before,
     compute_quant_baselines,
     generate_tear_sheet_and_predictions,
-    run_strategy_bakeoff,
     validate_reasoning_text,
 )
 
@@ -39,26 +36,6 @@ def _sample_bundle(ticker="CCI"):
     }
 
 
-def test_price_at_or_before():
-    b = _sample_bundle()
-    p = _price_at_or_before(b["history"], pd.Timestamp("2026-12-23"))
-    assert p is not None and p > 80.0
-    assert _price_at_or_before(b["history"], pd.Timestamp("1990-01-01")) is None
-
-
-def test_strategy_bakeoff_uses_rolling_windows_not_just_today(tmp_path):
-    winner = run_strategy_bakeoff([_sample_bundle()], tmp_path)
-    assert winner["kept"] is True
-    assert winner["mode"] == "strategy_bakeoff"
-    assert winner["evaluation_method"] == "rolling_walk_forward"
-    # Rolling origins across 600 days produce many distinct evaluation endpoints (not 1 endpoint = today)
-    assert winner["eval_windows"] > 3
-    assert winner["samples"] > 3
-    assert (tmp_path / "best_strategy.json").exists()
-    exp_lines = (tmp_path / "autoresearch_experiments.jsonl").read_text().strip().splitlines()
-    assert len(exp_lines) == len(STRATEGIES)
-
-
 def test_validate_reasoning_rejects_stale_dates_and_contradictions():
     # Stale Q4 2023 citation on 2026-12-23
     stale = validate_reasoning_text(
@@ -84,9 +61,20 @@ def test_validate_reasoning_rejects_stale_dates_and_contradictions():
     assert ok == []
 
 
-def test_generate_tear_sheet_uses_tested_quant_targets_and_rejects_bad_llm_output(tmp_path):
+def test_generate_tear_sheet_uses_tested_quant_targets_and_rejects_bad_llm_output():
     bundle = _sample_bundle()
-    winner = run_strategy_bakeoff([bundle], tmp_path)
+    winner = {
+        "strategy_id": "train_py",
+        "strategy_name": "StockAlphaNet",
+        "strategy": {
+            "id": "train_py",
+            "name": "StockAlphaNet",
+            "annual_growth_bias": 0.06,
+            "mean_reversion_weight": 0.25,
+            "band_width_pct": 0.12,
+            "prompt_focus": "Maximize out-of-sample excess return vs SPY.",
+        },
+    }
     horizons = {"3m": 90, "6m": 180, "12m": 365, "3y": 1095}
     quant = compute_quant_baselines(bundle, winner, horizons)
 

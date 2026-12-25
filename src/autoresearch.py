@@ -1,44 +1,12 @@
-"""Walk-forward strategy bake-off, dated tear-sheet synthesis, and reasoning validation."""
+"""Dated tear-sheet synthesis, quantitative baseline targets, and reasoning validation."""
 
 from __future__ import annotations
 
 import datetime as dt
 import json
 import re
-from pathlib import Path
-
-import pandas as pd
 
 from src.llm import call_llm, extract_json
-
-# Three candidate value-investing formulas evaluated via rolling walk-forward bake-off.
-# Called a "strategy bake-off" (not autoresearch) until the loop generates and tests new hypotheses.
-STRATEGIES = [
-    {
-        "id": "baseline_fcf_anchoring",
-        "name": "Baseline FCF & Dividend Anchoring",
-        "annual_growth_bias": 0.06,
-        "mean_reversion_weight": 0.25,
-        "band_width_pct": 0.12,
-        "prompt_focus": "Anchor intrinsic value on normalized Free Cash Flow yield, dividend sustainability, and mean-reversion toward historical multiples.",
-    },
-    {
-        "id": "conservative_margin_of_safety",
-        "name": "Conservative Margin-of-Safety (Graham/Buffett)",
-        "annual_growth_bias": 0.04,
-        "mean_reversion_weight": 0.40,
-        "band_width_pct": 0.15,
-        "prompt_focus": "Apply a conservative discount rate for high leverage, penalize stretched multiples, and emphasize downside protection.",
-    },
-    {
-        "id": "catalyst_re_rating",
-        "name": "Long-Term Catalyst & Multiple Re-Rating",
-        "annual_growth_bias": 0.08,
-        "mean_reversion_weight": 0.15,
-        "band_width_pct": 0.14,
-        "prompt_focus": "Weight 3-year operational catalysts (deleveraging, margin expansion, secular demand) alongside current FCF.",
-    },
-]
 
 _YEAR_RE = re.compile(r"\b(19\d{2}|20\d{2})\b")
 _DISCOUNT_RE = re.compile(
@@ -52,44 +20,12 @@ _UPSIDE_RE = re.compile(
 )
 
 
-def _price_at_or_before(hist: pd.DataFrame, target_date: pd.Timestamp) -> float | None:
-    sub = hist[hist["Date"] <= target_date]
-    if sub.empty:
-        return None
-    return float(sub["Close"].iloc[-1])
-
-
-def _rolling_origins(
-    first_dt: pd.Timestamp,
-    last_dt: pd.Timestamp,
-    horizon_days: int,
-    step_days: int = 60,
-    min_prior_days: int = 60,
-) -> list[pd.Timestamp]:
-    """Generate distinct historical origin dates where origin + horizon_days <= last_dt."""
-    latest_origin = last_dt - pd.Timedelta(days=horizon_days)
-    earliest_origin = first_dt + pd.Timedelta(days=min_prior_days)
-    if latest_origin < earliest_origin:
-        # Fallback for shorter histories if origin is still inside the series
-        if latest_origin >= first_dt:
-            return [latest_origin]
-        return []
-
-    origins: list[pd.Timestamp] = []
-    cur = latest_origin
-    while cur >= earliest_origin:
-        origins.append(cur)
-        cur = cur - pd.Timedelta(days=step_days)
-    origins.reverse()
-    return origins
-
-
 def compute_quant_baselines(
     bundle: dict,
     winner: dict,
     horizons_days: dict[str, int],
 ) -> dict[str, dict[str, float]]:
-    """Compute tested quantitative price targets using the winning bake-off strategy formula."""
+    """Compute quantitative baseline price targets for each horizon."""
     strat = winner["strategy"]
     price = float(bundle.get("price") or 0.0)
     hist = bundle.get("history")
@@ -114,88 +50,6 @@ def compute_quant_baselines(
             "upside_pct": round(upside_pct, 1),
         }
     return quant_baselines
-
-
-def run_strategy_bakeoff(
-    bundles: list[dict],
-    data_dir: Path,
-    step_days: int = 60,
-) -> dict:
-    """Evaluate candidate formulas across rolling historical (origin, origin + horizon) windows."""
-    exp_path = data_dir / "autoresearch_experiments.jsonl"
-    best_path = data_dir / "best_strategy.json"
-    horizons = [90, 180, 365]  # 3m, 6m, 12m out-of-sample windows
-
-    results = []
-    for strat in STRATEGIES:
-        errors: list[float] = []
-        hits: list[float] = []
-        distinct_eval_dates: set[str] = set()
-
-        for b in bundles:
-            hist = b.get("history")
-            if hist is None or hist.empty or len(hist) < 120:
-                continue
-            hist_sorted = hist.sort_values("Date")
-            first_dt = pd.Timestamp(hist_sorted["Date"].iloc[0]).normalize()
-            last_dt = pd.Timestamp(hist_sorted["Date"].iloc[-1]).normalize()
-
-            for h_days in horizons:
-                origins = _rolling_origins(first_dt, last_dt, h_days, step_days=step_days)
-                for origin in origins:
-                    eval_date = origin + pd.Timedelta(days=h_days)
-                    p0 = _price_at_or_before(hist_sorted, origin)
-                    p_actual = _price_at_or_before(hist_sorted, eval_date)
-                    if not p0 or not p_actual or p_actual <= 0:
-                        continue
-                    # Trailing 1Y mean price strictly up to origin (no lookahead)
-                    win = hist_sorted[
-                        (hist_sorted["Date"] <= origin)
-                        & (hist_sorted["Date"] >= origin - pd.Timedelta(days=365))
-                    ]
-                    fair_anchor = float(win["Close"].mean()) if not win.empty else p0
-                    t_years = h_days / 365.0
-                    reversion = (fair_anchor - p0) * strat["mean_reversion_weight"]
-                    pred = p0 * ((1.0 + strat["annual_growth_bias"]) ** t_years) + reversion * min(t_years, 1.0)
-                    band = strat["band_width_pct"] * (t_years ** 0.5)
-                    lo, hi = pred * (1.0 - band), pred * (1.0 + band)
-
-                    err_pct = abs(p_actual - pred) / p_actual * 100.0
-                    errors.append(err_pct)
-                    hits.append(1.0 if lo <= p_actual <= hi else 0.0)
-                    distinct_eval_dates.add(eval_date.strftime("%Y-%m-%d"))
-
-        mae_pct = sum(errors) / len(errors) if errors else 999.0
-        hit_rate = (sum(hits) / len(hits) * 100.0) if hits else 0.0
-        results.append({
-            "timestamp": dt.datetime.now(dt.timezone.utc).isoformat(),
-            "mode": "strategy_bakeoff",
-            "evaluation_method": "rolling_walk_forward",
-            "strategy_id": strat["id"],
-            "strategy_name": strat["name"],
-            "samples": len(errors),
-            "eval_windows": len(distinct_eval_dates),
-            "walk_forward_mae_pct": round(mae_pct, 2),
-            "range_hit_rate_pct": round(hit_rate, 1),
-            "strategy": strat,
-        })
-
-    results.sort(key=lambda r: (r["walk_forward_mae_pct"], -r["range_hit_rate_pct"]))
-    winner = results[0]
-    for i, r in enumerate(results):
-        r["kept"] = (i == 0)
-
-    data_dir.mkdir(parents=True, exist_ok=True)
-    with exp_path.open("a", encoding="utf-8") as f:
-        for r in results:
-            f.write(json.dumps({k: v for k, v in r.items() if k != "strategy"}) + "\n")
-
-    best_path.write_text(json.dumps(winner, indent=2), encoding="utf-8")
-    return winner
-
-
-# Backwards-compatible alias
-run_walk_forward_autoresearch = run_strategy_bakeoff
 
 
 def validate_reasoning_text(
@@ -337,7 +191,7 @@ def generate_tear_sheet_and_predictions(
 
     base_prompt = f"""You are a concise, plain-English value investing analyst. Zero fluff.
 As-of Date: {as_of}
-Winning Strategy (from rolling walk-forward bake-off): {strat['name']} ({strat['prompt_focus']})
+Active Strategy: {strat['name']} ({strat['prompt_focus']})
 
 Dated Facts for {bundle['name']} ({bundle['ticker']}) as of {as_of}:
 - Current Price: ${price:.2f} | 52W Range: {bundle.get('low_52w')} - {bundle.get('high_52w')}

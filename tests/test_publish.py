@@ -1,32 +1,32 @@
 import json
-from unittest.mock import patch
 
 from src.publish import (
-    load_bakeoff_adjustments,
+    load_autoresearch_adjustments,
     render_1y_svg_chart,
     render_all,
-    render_bakeoff_svg,
+    render_autoresearch_svg,
 )
 
 
-def test_svg_charts_and_bakeoff_adjustments(tmp_path):
+def test_svg_charts_and_autoresearch_adjustments(tmp_path):
     data_dir = tmp_path / "data"
     data_dir.mkdir()
-    exp = [
-        {"timestamp": "2026-12-23T00:00:00Z", "strategy_id": "s1", "strategy_name": "Strat 1", "samples": 45, "eval_windows": 12, "walk_forward_mae_pct": 11.0, "range_hit_rate_pct": 44.4, "kept": False},
-        {"timestamp": "2026-12-23T00:00:00Z", "strategy_id": "s2", "strategy_name": "Strat 2", "samples": 45, "eval_windows": 12, "walk_forward_mae_pct": 9.48, "range_hit_rate_pct": 55.6, "kept": True},
+    notes = [
+        {"date": "2026-12-23", "experiment": 1, "kept": False, "strategy_name": "Strat 1", "challenger_score": 0.5, "research_note": "No improvement."},
+        {"date": "2026-12-23", "experiment": 2, "kept": True, "strategy_name": "Strat 2", "challenger_score": 1.25, "research_note": "Improved OOS score."},
     ]
-    (data_dir / "autoresearch_experiments.jsonl").write_text("\n".join(json.dumps(e) for e in exp) + "\n")
+    (data_dir / "research_notes.jsonl").write_text("\n".join(json.dumps(n) for n in notes) + "\n")
 
-    bullets = load_bakeoff_adjustments(data_dir)
+    bullets = load_autoresearch_adjustments(data_dir)
     assert len(bullets) == 2
-    assert "WINNER (active)" in bullets[1]
+    assert "KEPT — Strat 2" in bullets[1]
 
     chart = render_1y_svg_chart({"JED": [("2026-01-01", 100000.0), ("2026-12-23", 112000.0)], "SPY": [("2026-01-01", 100000.0), ("2026-12-23", 108000.0)]})
     assert "<svg" in chart and "<polyline" in chart
 
-    pipe = render_bakeoff_svg({"strategy_name": "Strat 2", "score": 1.25})
+    pipe = render_autoresearch_svg({"strategy_name": "Strat 2", "score": 1.25})
     assert "<svg" in pipe and "Karpathy Autoresearch" in pipe
+    assert "prepare.py" in pipe
     assert "Reserve" not in pipe
 
 
@@ -40,8 +40,6 @@ def test_front_page_scoreboard_research_log_and_no_cash_reserve_rule(tmp_path):
         "jed_return_pct": 0.44,
         "spy_value": 100288.0,
         "spy_diff_dollars": 327.0,
-        "annual_salary": 65005.62,
-        "daily_budget": 178.10,
         "cash": 0.0,
         "cash_pct": 0.0,
         "total_contributed": 100356.18,
@@ -72,8 +70,7 @@ def test_front_page_scoreboard_research_log_and_no_cash_reserve_rule(tmp_path):
         },
     }
 
-    with patch("pathlib.Path.exists", return_value=False):
-        digest_md, html_path, _ = render_all(tmp_path, "2026-12-24", "ollama:qwen3:8b", winner, [], {}, jed)
+    digest_md, html_path = render_all(tmp_path, "2026-12-24", "ollama:qwen3:8b", winner, [], {}, jed)
 
     readme_text = (tmp_path / "README.md").read_text()
     html_text = html_path.read_text()

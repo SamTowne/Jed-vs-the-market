@@ -82,7 +82,7 @@ def _llm_reason_for_item(it: dict) -> str:
     a = it.get("analysis", {})
     thesis = str(a.get("long_term_thesis", "")).strip()
     val = str(a.get("valuation", "")).strip()
-    return f"{thesis} {val}".strip() or "Selected by tested strategy bake-off 3-year upside ranking."
+    return f"{thesis} {val}".strip() or "Selected by active train.py autoresearch strategy."
 
 
 def _validated_trade_reason(

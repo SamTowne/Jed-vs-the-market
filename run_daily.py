@@ -1,25 +1,21 @@
 #!/usr/bin/env python3
-"""Daily runner for Jed vs. The Market: fetch, strategy bake-off, decide & log, render scoreboard, and alert selectively."""
+"""Daily runner for Jed vs. The Market: prepare Russell 1000, PyTorch autoresearch, decide & log, render scoreboard, and publish."""
 
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import importlib.util
 import json
 import subprocess
-from pathlib import Path
-
-import importlib.util
 import sys
-
-import pandas as pd
+from pathlib import Path
 
 import torch
 
 from src.autoresearch import generate_tear_sheet_and_predictions
-from src.autoresearch_loop import load_recent_research_notes, run_autoresearch_cycle, run_pytorch_autoresearch_cycle
+from src.autoresearch_loop import load_recent_research_notes, run_pytorch_autoresearch_cycle
 from src.data_fetch import fetch_ticker_bundle
-from src.eval_harness import evaluate_strategy
 from src.jed import BENCHMARKS, fetch_benchmark_prices, update_jed_portfolio
 from src.ledger import append_predictions, evaluate_accuracy_matrix
 from src.publish import render_all
@@ -74,8 +70,7 @@ def _release_title_for_reasons(run_date: str, reasons: list[str]) -> str:
 def publish_to_github(
     run_date: str,
     digest_md: Path,
-    digest_pdf: Path,
-    extra_assets: list[Path],
+    extra_assets: list[Path] | None = None,
     jed: dict | None = None,
     force_release: bool = False,
 ) -> bool:
@@ -84,6 +79,11 @@ def publish_to_github(
     diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(ROOT))
     if diff.returncode != 0:
         subprocess.run(["git", "commit", "-m", f"Jed daily log ({run_date})"], cwd=str(ROOT), check=True)
+
+    # Rebase on origin/main in case main advanced during the overnight run
+    rebase = subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=str(ROOT))
+    if rebase.returncode != 0:
+        subprocess.run(["git", "rebase", "--abort"], cwd=str(ROOT))
     subprocess.run(["git", "push", "-u", "origin", "main"], cwd=str(ROOT), check=True)
 
     alert, reasons = should_publish_release(jed or {}, run_date, force_release=force_release)
@@ -96,10 +96,11 @@ def publish_to_github(
     title = _release_title_for_reasons(run_date, reasons)
 
     tag = f"Jed-Market-{run_date}"
-    assets = [str(p) for p in [digest_pdf, digest_md, recap_md, *extra_assets] if p.exists()]
+    assets = [str(p) for p in (extra_assets or []) if p.exists()]
     exists = subprocess.run(["gh", "release", "view", tag], cwd=str(ROOT), capture_output=True)
     if exists.returncode == 0:
-        subprocess.run(["gh", "release", "upload", tag, "--clobber", *assets], cwd=str(ROOT), check=True)
+        if assets:
+            subprocess.run(["gh", "release", "upload", tag, "--clobber", *assets], cwd=str(ROOT), check=True)
     else:
         subprocess.run(
             [
@@ -111,6 +112,7 @@ def publish_to_github(
             cwd=str(ROOT),
             check=True,
         )
+    subprocess.run(["git", "fetch", "--tags", "origin"], cwd=str(ROOT))
     return True
 
 
@@ -123,10 +125,7 @@ def main() -> None:
     parser.add_argument("--require-trained", action="store_true", help="Fail if data/model.pt is not yet trained.")
     args = parser.parse_args()
 
-    cfg_path = ROOT / "config.json"
-    if not cfg_path.exists():
-        cfg_path = ROOT / "watchlist.json"
-    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     data_dir = ROOT / "data"
     ar_date = dt.date.today().isoformat()
     llm_cfg = cfg["llm"]
@@ -148,63 +147,45 @@ def main() -> None:
         except Exception:
             held_tickers = []
 
-    is_pytorch_mode = bool(train_mod and hasattr(train_mod, "train_and_eval") and hasattr(train_mod, "predict_weights_from_checkpoint"))
     strategy_weights: dict[str, float] = {}
     eval_res: dict | None = None
 
-    if is_pytorch_mode:
-        if args.require_trained and not model_path.exists():
-            raise RuntimeError(f"Pre-Day-1 gate: {model_path} not found. Run `uv run prepare.py && uv run train.py` first.")
+    if args.require_trained and not model_path.exists():
+        raise RuntimeError(f"Pre-Day-1 gate: {model_path} not found. Run `uv run prepare.py && uv run train.py` first.")
 
-        needs_prepare = (
-            not dataset_path.exists()
-            or (dt.datetime.now().timestamp() - dataset_path.stat().st_mtime) > 12 * 3600
-        )
-        if not args.skip_prepare and needs_prepare:
-            import prepare
-            prepare.prepare_all()
+    needs_prepare = (
+        not dataset_path.exists()
+        or (dt.datetime.now().timestamp() - dataset_path.stat().st_mtime) > 12 * 3600
+    )
+    if not args.skip_prepare and needs_prepare:
+        import prepare
+        prepare.prepare_all()
 
-        if dataset_path.exists():
-            ds = torch.load(dataset_path, map_location="cpu", weights_only=False)
-            if not args.skip_autoresearch:
-                ar_res = run_pytorch_autoresearch_cycle(
-                    strategy_path=strategy_path,
-                    data_dir=data_dir,
-                    dataset=ds,
-                    llm_cfg=llm_cfg,
-                    **autoresearch_cfg,
-                    run_date=ar_date,
-                    model_path=model_path,
-                    program_path=program_path,
-                )
-                print(f"Autoresearch ({ar_res['status']}): {ar_res['research_note']}")
-                eval_res = ar_res.get("incumbent")
-                train_mod = _load_train_module(strategy_path)
-            elif not model_path.exists():
-                eval_res = train_mod.train_and_eval(dataset=ds, save_path=model_path)
-
-            if model_path.exists():
-                strategy_weights = train_mod.predict_weights_from_checkpoint(
-                    model_path, ds["latest_x"], ds["latest_tickers"]
-                )
-        universe = list(dict.fromkeys([*strategy_weights.keys(), *held_tickers, "SPY"]))
-        bundles = [fetch_ticker_bundle(t, sec_ua, data_dir) for t in universe]
-    else:
-        universe = list(dict.fromkeys([*(cfg.get("tickers") or ["NVDA", "GOOGL", "AMZN", "SPY"]), *held_tickers]))
-        bundles = [fetch_ticker_bundle(t, sec_ua, data_dir) for t in universe]
-        spy_bundle = next((b for b in bundles if b.get("ticker") == "SPY"), None) or fetch_ticker_bundle("SPY", sec_ua, data_dir)
-        spy_hist = spy_bundle.get("history")
-        if not args.skip_autoresearch and strategy_path.exists() and spy_hist is not None and not spy_hist.empty:
-            ar_res = run_autoresearch_cycle(
+    if train_mod is not None and dataset_path.exists():
+        ds = torch.load(dataset_path, map_location="cpu", weights_only=False)
+        if not args.skip_autoresearch:
+            ar_res = run_pytorch_autoresearch_cycle(
                 strategy_path=strategy_path,
                 data_dir=data_dir,
-                bundles=bundles,
-                spy_history=spy_hist,
+                dataset=ds,
                 llm_cfg=llm_cfg,
+                **autoresearch_cfg,
                 run_date=ar_date,
+                model_path=model_path,
                 program_path=program_path,
             )
+            print(f"Autoresearch ({ar_res['status']}): {ar_res['research_note']}")
             eval_res = ar_res.get("incumbent")
+            train_mod = _load_train_module(strategy_path)
+        elif not model_path.exists():
+            eval_res = train_mod.train_and_eval(dataset=ds, save_path=model_path)
+
+        if model_path.exists():
+            strategy_weights = train_mod.predict_weights_from_checkpoint(
+                model_path, ds["latest_x"], ds["latest_tickers"]
+            )
+    universe = list(dict.fromkeys([*strategy_weights.keys(), *held_tickers, "SPY"]))
+    bundles = [fetch_ticker_bundle(t, sec_ua, data_dir) for t in universe]
 
     run_date = dt.date.today().isoformat()
 
@@ -257,21 +238,13 @@ def main() -> None:
         strategy_weights=strategy_weights,
     )
     matrix = evaluate_accuracy_matrix(data_dir, current_prices, run_date)
-    digest_md, html_path, pdf_path = render_all(ROOT, run_date, model_label, winner, items, matrix, jed)
-    print(f"Generated {digest_md}, {html_path}, {pdf_path}")
+    digest_md, html_path = render_all(ROOT, run_date, model_label, winner, items, matrix, jed)
+    print(f"Generated {digest_md}, {html_path}")
 
     if args.publish:
         publish_to_github(
             run_date,
             digest_md,
-            pdf_path,
-            [
-                data_dir / "predictions.jsonl",
-                data_dir / "jed_portfolio.json",
-                data_dir / "jed_log.jsonl",
-                data_dir / "research_notes.jsonl",
-                data_dir / "results.tsv",
-            ],
             jed=jed,
             force_release=args.force_release,
         )

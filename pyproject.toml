@@ -2,6 +2,7 @@
 name = "jed-vs-the-market"
 version = "0.2.0"
 description = "Autonomous Karpathy-style stock & ETF research agent vs. SPY"
+license = "MIT"
 requires-python = ">=3.11"
 dependencies = [
     "yfinance>=0.2.30",

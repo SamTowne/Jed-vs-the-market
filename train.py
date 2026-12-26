@@ -41,9 +41,9 @@ STRATEGY_HYPOTHESIS = (
 @dataclass
 class ModelConfig:
     n_features: int = NUM_FEATURES
-    d_model: int = 96
+    d_model: int = 64
     n_layers: int = 3
-    mlp_mult: int = 2
+    mlp_mult: int = 1
     dropout: float = 0.15
     softcap: float = 0.50
 
@@ -60,9 +60,9 @@ class ModelConfig:
     final_lr_frac: float = 0.05
 
     # Loss & portfolio mapping
-    rank_loss_weight: float = 0.35
+    rank_loss_weight: float = 0.5
     top_k: int = 8
-    max_single_weight: float = 0.22
+    max_single_weight: float = 0.25
     spy_core_floor: float = 0.15
 
 

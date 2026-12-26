@@ -1,6 +1,6 @@
 {
   "start_date": "2026-12-24",
-  "last_updated": "2026-12-25",
+  "last_updated": "2026-12-26",
   "last_trade_date": "2026-12-24",
   "total_contributed": 100000.0,
   "cash": 2240.0,
@@ -113,6 +113,65 @@
       "today_summary": "Today: Jed did nothing.",
       "jed_line": "Cash in the coffer, no moves today.",
       "research_note": "Reviewed 16 tickers on 2026-12-25 (top 3Y model upside is KTOS (+39.6% to $46.90 from $33.60)). Held steady with $2,240.00 in cash."
+    },
+    {
+      "date": "2026-12-26",
+      "monthly_contribution": 2000.0,
+      "period_deposit": 0.0,
+      "total_contributed": 100000.0,
+      "cash": 2240.0,
+      "cash_pct": 2.3,
+      "jed_value": 98807.13,
+      "jed_return_pct": -1.19,
+      "benchmarks": {
+        "SPY": {
+          "value": 100207.12,
+          "return_pct": 0.21,
+          "alpha_vs_jed_pct": -1.4,
+          "diff_dollars": -1399.99
+        },
+        "QQQ": {
+          "value": 99810.89,
+          "return_pct": -0.19,
+          "alpha_vs_jed_pct": -1.0,
+          "diff_dollars": -1003.76
+        },
+        "DIA": {
+          "value": 100352.06,
+          "return_pct": 0.35,
+          "alpha_vs_jed_pct": -1.54,
+          "diff_dollars": -1544.93
+        }
+      },
+      "model_checkpoint_sha": "e25549e5d091",
+      "model_val_score": 3.5793,
+      "model_target_weights": {
+        "AVAV": 0.1469,
+        "RRC": 0.139,
+        "ACN": 0.1208,
+        "FFIV": 0.099,
+        "JBL": 0.0927,
+        "KTOS": 0.0923,
+        "AMD": 0.0857,
+        "MTZ": 0.0736,
+        "SPY": 0.15
+      },
+      "actual_weights": {
+        "SNDK": 0.2149,
+        "SPY": 0.1522,
+        "GPK": 0.1029,
+        "MRVL": 0.0964,
+        "AVAV": 0.0921,
+        "COIN": 0.0858,
+        "VICR": 0.0811,
+        "SMTC": 0.0776,
+        "TER": 0.0743,
+        "CASH": 0.0227
+      },
+      "decision_source": "llm",
+      "today_summary": "Today: Jed did nothing.",
+      "jed_line": "Left the wrench in the bag, SPY's got the lead.",
+      "research_note": "Reviewed model weights and watchlist 3Y targets; discarded model weights due to recent autoresearch errors. Prioritized high-upside watchlist stocks but available cash ($2240) insufficient to meaningfully impact portfolio without overcommitting."
     }
   ]
 }

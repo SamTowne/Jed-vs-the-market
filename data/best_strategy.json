@@ -1,11 +1,11 @@
 {
   "valid": true,
   "strategy_name": "StockAlphaNet (~114k PyTorch ResNet)",
-  "score": 4.6521,
-  "mean_excess_return_pct": 3.251,
-  "beat_spy_rate_pct": 65.2,
-  "max_drawdown_pct": 10.48,
+  "score": 3.5793,
+  "mean_excess_return_pct": 3.006,
+  "beat_spy_rate_pct": 56.5,
+  "max_drawdown_pct": 10.31,
   "samples": 23,
-  "num_params": 112230,
-  "num_steps": 146260
+  "num_params": 25670,
+  "num_steps": 153489
 }

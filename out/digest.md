@@ -1,16 +1,16 @@
-# ⚡ JED vs. THE MARKET · Day 2
+# ⚡ JED vs. THE MARKET · Day 3
 
 > 🔧 **Jed $98,807** · SPY $100,207 · **SPY +$1,400**
-> Today: Jed did nothing. *"Cash in the coffer, no moves today."*
-> ⬜🟥 **1 day behind SPY** *(one square per day: beat SPY or not)*
+> Today: Jed did nothing. *"Left the wrench in the bag, SPY's got the lead."*
+> ⬜🟥🟥 **2 days behind SPY** *(one square per day: beat SPY or not)*
 
-**Live Scoreboard:** https://samtowne.github.io/Jed-vs-the-market/ · [How It Works](HOW_IT_WORKS.md) · **Updated:** `2026-12-25`
+**Live Scoreboard:** https://samtowne.github.io/Jed-vs-the-market/ · [How It Works](HOW_IT_WORKS.md) · **Updated:** `2026-12-26`
 
 <details>
 <summary>Tap for today's research log &amp; analyst reasoning</summary>
 
-- **Research Log (2026-12-25):** Reviewed 16 tickers on 2026-12-25 (top 3Y model upside is KTOS (+39.6% to $46.90 from $33.60)). Held steady with $2,240.00 in cash.
-- **Autoresearch (2026-12-25):** 48 experiments — 4 kept (updated `model.pt` weights); OOS val_score `-1.7713 → +4.6521`.
+- **Research Log (2026-12-26):** Reviewed model weights and watchlist 3Y targets; discarded model weights due to recent autoresearch errors. Prioritized high-upside watchlist stocks but available cash ($2240) insufficient to meaningfully impact portfolio without overcommitting.
+- **Autoresearch (2026-12-25):** 96 experiments — 7 kept (updated `model.pt` weights); OOS val_score `-1.7713 → +3.5793`.
 
 </details>
 

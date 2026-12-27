@@ -5,6 +5,9 @@
     <key>Label</key>
     <string>com.st.jed-vs-the-market</string>
 
+    <key>UserName</key>
+    <string>st</string>
+
     <key>ProgramArguments</key>
     <array>
         <string>/bin/bash</string>
@@ -30,8 +33,10 @@
 
     <key>EnvironmentVariables</key>
     <dict>
+        <key>HOME</key>
+        <string>/Users/st</string>
         <key>PATH</key>
-        <string>/opt/homebrew/bin:/Users/st/.pyenv/shims:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <string>/opt/homebrew/bin:/Users/st/.local/bin:/Users/st/.pyenv/shims:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
     </dict>
 </dict>
 </plist>

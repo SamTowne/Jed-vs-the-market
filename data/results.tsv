@@ -98,3 +98,51 @@ date	commit	status	score	excess_pct	beat_spy_pct	loc	strategy_name	hypothesis
 2026-12-25	290559d	discard	-2.0991	-0.286	52.2	336	StockAlphaNet+Slimmer	Reducing the model's width (d_model) from 64 to 32 decreases parameter count while maintaining capacity, potentially improving generalization and val_score.
 2026-12-25	290559d	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
 2026-12-25	290559d	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	keep	1.7494	0.955	60.9	336	StockAlphaNet+BroaderTopK	Increasing `top_k` from 8 to 16 allows the model to consider more stocks in the portfolio, potentially capturing more alpha while maintaining diversification.
+2026-12-26	f518d64	keep	1.9634	0.442	65.2	336	StockAlphaNet+ExtendedWarmup2	Extending the warmup phase and adjusting the warmdown ratio to maintain a higher learning rate for more steps, improving training stability and final performance.
+2026-12-26	f518d64	discard	-0.4909	-0.011	47.8	336	StockAlphaNet+ExtendedWarmup3	Extending the warmup phase further and adjusting the warmdown ratio to maintain higher learning rates during later stages improves convergence and generalization.
+2026-12-26	f518d64	keep	2.265	1.178	60.9	336	StockAlphaNet+RankBoost	Increasing the rank loss weight from 0.5 to 0.75 prioritizes ranking over regression, potentially improving the model's ability to capture alpha relative to SPY.
+2026-12-26	f518d64	discard	-0.9954	0.092	39.1	336	StockAlphaNet+RankBoost2	Increasing the rank loss weight to 0.9 to prioritize ranking over regression, potentially improving the model's ability to capture alpha relative to SPY.
+2026-12-26	f518d64	discard	1.5894	0.502	60.9	336	StockAlphaNet+ExtendedWarmup	Extending the warmup phase and reducing the warmdown ratio to maintain higher learning rates during training, improving convergence and generalization.
+2026-12-26	f518d64	discard	1.3725	0.285	60.9	336	StockAlphaNet+MLPExpand	Increasing the MLP multiplier from 1 to 2 expands the hidden layer size, enhancing the model's capacity to capture complex feature interactions while maintaining parameter efficien
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	discard	-3.219	-1.338	43.5	336	StockAlphaNet+ExtendedWarmup3	Extending the warmup phase and reducing the warmdown ratio to maintain higher learning rates during training, improving convergence and generalization.
+2026-12-26	f518d64	discard	1.3562	0.704	56.5	336	StockAlphaNet+ExtendedWarmup4	Extending the warmup phase and adjusting the warmdown ratio to maintain a higher learning rate for more steps, improving training stability and final performance.
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	discard	-0.5396	-0.362	56.5	336	StockAlphaNet+SoftcapExpand	Increasing the softcap parameter from 0.50 to 0.75 allows the model to predict higher alphas without saturation, improving excess returns while maintaining stability.
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	keep	2.7049	1.618	60.9	336	StockAlphaNet+MoreLayers	Increasing the number of residual blocks (n_layers) from 3 to 4 enhances the model's capacity to capture complex feature interactions without significant parameter inflation, poten
+2026-12-26	f518d64	discard	1.5157	0.429	60.9	336	StockAlphaNet+MoreLayers2	Increasing the number of residual blocks (n_layers) from 4 to 5 enhances the model's capacity to capture complex feature interactions, potentially improving val_score.
+2026-12-26	f518d64	discard	0.9541	0.302	56.5	336	StockAlphaNet+RankFocus	Increasing the rank loss weight to prioritize ranking over Huber loss, improving the model's ability to capture relative performance differences between stocks.
+2026-12-26	f518d64	discard	1.4298	1.212	52.2	336	StockAlphaNet+MLPExpand	Expanding the MLP hidden layer size from 64 to 128 (mlp_mult=2) enhances the model's capacity to capture complex feature interactions without increasing parameter count, improving 
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	discard	0.5089	0.291	52.2	336	StockAlphaNet+MLPExpand	Expanding the MLP hidden layer size from 64 to 128 (mlp_mult=2) enhances the model's capacity to capture complex feature interactions without increasing parameter count, improving 
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	keep	3.5519	2.03	65.2	336	StockAlphaNet+HigherSoftcap	Increasing the softcap parameter from 0.50 to 0.75 allows the model to predict higher alpha values, potentially improving excess returns against SPY while maintaining stability thr
+2026-12-26	f518d64	discard	1.4563	0.804	56.5	336	StockAlphaNet+LowerDropout	Reducing the dropout rate from 0.15 to 0.1 allows more information to flow through the network, potentially improving the model's ability to capture complex patterns without overfi
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	discard	-1.2249	-0.714	47.8	336	StockAlphaNet+RankFocus	Increasing the rank_loss_weight from 0.75 to 1.0 prioritizes rank correlation loss, enhancing the model's ability to distinguish top-performing assets from others and improving exc
+2026-12-26	f518d64	discard	-0.9899	-0.418	52.2	336	StockAlphaNet+HigherSoftcap2	Increasing the softcap to 1.0 removes the upper bound on predicted alphas, allowing the model to capture higher return potential while maintaining stability via tanh squashing.
+2026-12-26	f518d64	discard	-0.4774	0.057	47.8	336	StockAlphaNet+LowerSoftcap	Reducing the softcap from 0.75 to 0.6 allows the model to predict more precise alphas without tanh saturation, potentially improving excess returns while maintaining stability.
+2026-12-26	f518d64	discard	1.747	1.095	56.5	336	StockAlphaNet+MLP2	Increasing the mlp_mult from 1 to 2 enhances the model's capacity to capture complex patterns in the Russell 1000 data, potentially improving val_score without overfitting.
+2026-12-26	f518d64	discard	-0.2459	0.249	47.8	336	StockAlphaNet+LongerWarmup	Extending the warmup period allows the model to learn more stable parameters early, improving convergence and val_score.
+2026-12-26	f518d64	discard	-0.4667	0.186	43.5	336	StockAlphaNet+AggressiveAllocation	Increasing the maximum single stock weight allows the portfolio to allocate more capital to top-performing assets, improving excess returns against SPY while maintaining diversific
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	discard	3.0868	1.81	65.2	336	StockAlphaNet+DeeperResNet	Increasing the number of ResNet layers to 6 enhances the model's capacity to capture complex cross-sectional patterns in the Russell 1000 data, potentially improving val_score with
+2026-12-26	f518d64	discard	2.5649	1.043	65.2	336	StockAlphaNet+BroaderDiversification	Expanding the top_k from 16 to 32 allows the model to consider more stocks in the portfolio, improving diversification and capturing broader market movements while maintaining SPY 
+2026-12-26	f518d64	discard	0.6773	0.919	47.8	336	StockAlphaNet+RankFocus	Reducing the rank loss weight to 0.5 allows the model to prioritize Huber loss, which may improve generalization and reduce overfitting, leading to higher val_score.
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	discard	-0.7241	-0.507	47.8	336	StockAlphaNet+RankFocusV2	Increasing the rank loss weight to 1.0 emphasizes the model's focus on ranking stocks correctly, which may improve val_score by enhancing the correlation with SPY's relative perfor
+2026-12-26	f518d64	discard	0.7039	0.052	56.5	336	StockAlphaNet+WiderMLP	Widening the MLP layers via mlp_mult=2 enhances the model's capacity to capture complex cross-sectional patterns in the Russell 1000 data, improving val_score without overfitting.
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	discard	-0.2429	0.099	47.8	336	StockAlphaNet+HuberFocus	Reducing the rank loss weight to 0.3 prioritizes Huber loss, improving generalization while maintaining predictive power for better val_score.
+2026-12-26	f518d64	discard	1.7539	0.667	60.9	336	StockAlphaNet+Softcap1	Increasing the softcap to 1.0 allows the model's output to span a wider range, potentially capturing more nuanced alpha signals and improving val_score.
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet+HuberTune	Adjusting the Huber loss's beta parameter to 0.1 increases robustness to outliers, improving generalization and val_score.
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.

@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-27",
   "summary": {
-    "total_predictions": 140,
+    "total_predictions": 220,
     "matured_count": 0,
-    "in_flight_count": 140,
+    "in_flight_count": 220,
     "matured_mae_pct": null,
     "matured_range_hit_pct": null
   },
@@ -27,7 +27,7 @@
       "abs_error_pct": 8.02,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-24",
@@ -47,7 +47,7 @@
       "abs_error_pct": 12.17,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-24",
@@ -67,7 +67,7 @@
       "abs_error_pct": 19.65,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-24",
@@ -87,7 +87,7 @@
       "abs_error_pct": 27.56,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-24",
@@ -107,7 +107,7 @@
       "abs_error_pct": 0.28,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-24",
@@ -127,7 +127,7 @@
       "abs_error_pct": 1.2,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-24",
@@ -147,7 +147,7 @@
       "abs_error_pct": 4.29,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-24",
@@ -167,7 +167,7 @@
       "abs_error_pct": 14.73,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-24",
@@ -187,7 +187,7 @@
       "abs_error_pct": 3.29,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-24",
@@ -207,7 +207,7 @@
       "abs_error_pct": 5.01,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-24",
@@ -227,7 +227,7 @@
       "abs_error_pct": 8.42,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-24",
@@ -247,7 +247,7 @@
       "abs_error_pct": 18.37,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-24",
@@ -267,7 +267,7 @@
       "abs_error_pct": 4.47,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-24",
@@ -287,7 +287,7 @@
       "abs_error_pct": 7.58,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-24",
@@ -307,7 +307,7 @@
       "abs_error_pct": 13.41,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-24",
@@ -327,7 +327,7 @@
       "abs_error_pct": 22.33,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-24",
@@ -347,7 +347,7 @@
       "abs_error_pct": 4.85,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-24",
@@ -367,7 +367,7 @@
       "abs_error_pct": 9.77,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-24",
@@ -387,7 +387,7 @@
       "abs_error_pct": 18.49,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-24",
@@ -407,7 +407,7 @@
       "abs_error_pct": 26.31,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-24",
@@ -427,7 +427,7 @@
       "abs_error_pct": 6.12,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-24",
@@ -447,7 +447,7 @@
       "abs_error_pct": 10.42,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-24",
@@ -467,7 +467,7 @@
       "abs_error_pct": 18.17,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-24",
@@ -487,7 +487,7 @@
       "abs_error_pct": 26.19,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-24",
@@ -507,7 +507,7 @@
       "abs_error_pct": 4.06,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-24",
@@ -527,7 +527,7 @@
       "abs_error_pct": 5.66,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-24",
@@ -547,7 +547,7 @@
       "abs_error_pct": 8.86,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-24",
@@ -567,7 +567,7 @@
       "abs_error_pct": 18.8,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-24",
@@ -587,7 +587,7 @@
       "abs_error_pct": 5.75,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-24",
@@ -607,7 +607,7 @@
       "abs_error_pct": 9.41,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-24",
@@ -627,7 +627,7 @@
       "abs_error_pct": 16.16,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-24",
@@ -647,7 +647,7 @@
       "abs_error_pct": 24.59,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-24",
@@ -667,7 +667,7 @@
       "abs_error_pct": 1.07,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-24",
@@ -687,7 +687,7 @@
       "abs_error_pct": 2.35,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-24",
@@ -707,7 +707,7 @@
       "abs_error_pct": 4.94,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-24",
@@ -727,7 +727,7 @@
       "abs_error_pct": 15.45,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-25",
@@ -747,7 +747,7 @@
       "abs_error_pct": 5.01,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-25",
@@ -767,7 +767,7 @@
       "abs_error_pct": 9.56,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-25",
@@ -787,7 +787,7 @@
       "abs_error_pct": 17.71,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-25",
@@ -807,7 +807,87 @@
       "abs_error_pct": 25.72,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
+    },
+    {
+      "prediction_date": "2026-12-25",
+      "target_date": "2027-03-25",
+      "ticker": "CIEN",
+      "horizon": "3m",
+      "entry_price": 267.35,
+      "predicted_price": 277.87,
+      "range_low": 261.31,
+      "range_high": 294.43,
+      "rationale": "Near-term momentum from Q3 10-Q results and 3.9% upside to current price",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 277.87,
+      "actual_price": 267.35,
+      "error_pct": -3.79,
+      "abs_error_pct": 3.79,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 88
+    },
+    {
+      "prediction_date": "2026-12-25",
+      "target_date": "2027-06-23",
+      "ticker": "CIEN",
+      "horizon": "6m",
+      "entry_price": 267.35,
+      "predicted_price": 288.45,
+      "range_low": 264.14,
+      "range_high": 312.76,
+      "rationale": "6-month target reflects 7.9% upside from current price amid sector recovery",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 288.45,
+      "actual_price": 267.35,
+      "error_pct": -7.31,
+      "abs_error_pct": 7.31,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 178
+    },
+    {
+      "prediction_date": "2026-12-25",
+      "target_date": "2027-12-25",
+      "ticker": "CIEN",
+      "horizon": "12m",
+      "entry_price": 267.35,
+      "predicted_price": 310.37,
+      "range_low": 273.13,
+      "range_high": 347.62,
+      "rationale": "12-month target captures 16.1% upside from current price via sustained FCF growth",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 310.37,
+      "actual_price": 267.35,
+      "error_pct": -13.86,
+      "abs_error_pct": 13.86,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 363
+    },
+    {
+      "prediction_date": "2026-12-25",
+      "target_date": "2029-12-24",
+      "ticker": "CIEN",
+      "horizon": "3y",
+      "entry_price": 267.35,
+      "predicted_price": 345.4,
+      "range_low": 273.61,
+      "range_high": 417.19,
+      "rationale": "3Y target assumes 29.2% total return via margin expansion and infrastructure spending",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 345.4,
+      "actual_price": 267.35,
+      "error_pct": -22.6,
+      "abs_error_pct": 22.6,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-25",
@@ -827,7 +907,7 @@
       "abs_error_pct": 6.11,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-25",
@@ -847,7 +927,7 @@
       "abs_error_pct": 11.5,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-25",
@@ -867,7 +947,7 @@
       "abs_error_pct": 20.91,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-25",
@@ -887,7 +967,7 @@
       "abs_error_pct": 28.35,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-25",
@@ -907,7 +987,7 @@
       "abs_error_pct": 1.28,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-25",
@@ -927,7 +1007,7 @@
       "abs_error_pct": 2.54,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-25",
@@ -947,7 +1027,7 @@
       "abs_error_pct": 5.11,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-25",
@@ -967,7 +1047,7 @@
       "abs_error_pct": 15.6,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-25",
@@ -987,7 +1067,7 @@
       "abs_error_pct": 1.38,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-25",
@@ -1007,7 +1087,7 @@
       "abs_error_pct": 2.81,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-25",
@@ -1027,7 +1107,7 @@
       "abs_error_pct": 5.56,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-25",
@@ -1047,7 +1127,7 @@
       "abs_error_pct": 16.0,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-25",
@@ -1067,7 +1147,7 @@
       "abs_error_pct": 1.89,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-25",
@@ -1087,7 +1167,7 @@
       "abs_error_pct": 3.73,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-25",
@@ -1107,7 +1187,7 @@
       "abs_error_pct": 7.36,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-25",
@@ -1127,7 +1207,7 @@
       "abs_error_pct": 17.39,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-25",
@@ -1147,7 +1227,7 @@
       "abs_error_pct": 3.42,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-25",
@@ -1167,7 +1247,7 @@
       "abs_error_pct": 6.65,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-25",
@@ -1187,7 +1267,7 @@
       "abs_error_pct": 12.68,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-25",
@@ -1207,7 +1287,7 @@
       "abs_error_pct": 21.64,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-25",
@@ -1227,7 +1307,7 @@
       "abs_error_pct": 5.38,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-25",
@@ -1247,7 +1327,7 @@
       "abs_error_pct": 10.23,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-25",
@@ -1267,7 +1347,7 @@
       "abs_error_pct": 18.83,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-25",
@@ -1287,7 +1367,7 @@
       "abs_error_pct": 26.62,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-25",
@@ -1307,7 +1387,7 @@
       "abs_error_pct": 4.9,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-25",
@@ -1327,7 +1407,7 @@
       "abs_error_pct": 9.36,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-25",
@@ -1347,7 +1427,7 @@
       "abs_error_pct": 17.38,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-25",
@@ -1367,7 +1447,7 @@
       "abs_error_pct": 25.45,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-25",
@@ -1387,7 +1467,7 @@
       "abs_error_pct": 1.83,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-25",
@@ -1407,7 +1487,7 @@
       "abs_error_pct": 3.62,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-25",
@@ -1427,7 +1507,7 @@
       "abs_error_pct": 7.16,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-25",
@@ -1447,7 +1527,7 @@
       "abs_error_pct": 17.23,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-25",
@@ -1467,7 +1547,7 @@
       "abs_error_pct": 4.17,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-25",
@@ -1487,7 +1567,7 @@
       "abs_error_pct": 8.03,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-25",
@@ -1507,7 +1587,7 @@
       "abs_error_pct": 15.1,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-25",
@@ -1527,7 +1607,7 @@
       "abs_error_pct": 23.6,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-26",
@@ -1547,7 +1627,7 @@
       "abs_error_pct": 3.42,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-26",
@@ -1567,7 +1647,7 @@
       "abs_error_pct": 6.65,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-26",
@@ -1587,7 +1667,7 @@
       "abs_error_pct": 12.68,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-26",
@@ -1607,7 +1687,7 @@
       "abs_error_pct": 21.64,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-26",
@@ -1627,7 +1707,7 @@
       "abs_error_pct": 0.58,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-26",
@@ -1647,7 +1727,7 @@
       "abs_error_pct": 1.18,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-26",
@@ -1667,7 +1747,7 @@
       "abs_error_pct": 2.44,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-26",
@@ -1687,167 +1767,7 @@
       "abs_error_pct": 13.5,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
-    },
-    {
-      "prediction_date": "2026-12-26",
-      "target_date": "2027-03-26",
-      "ticker": "ACN",
-      "horizon": "3m",
-      "entry_price": 225.76,
-      "predicted_price": 227.45,
-      "range_low": 213.9,
-      "range_high": 241.0,
-      "rationale": "Model projects narrow range based on current trends",
-      "model": "ollama:qwen3:8b",
-      "strategy_id": "train_py",
-      "llm_price": 227.45,
-      "actual_price": 225.76,
-      "error_pct": -0.74,
-      "abs_error_pct": 0.74,
-      "in_range": true,
-      "status": "IN_FLIGHT",
-      "days_remaining": 90
-    },
-    {
-      "prediction_date": "2026-12-26",
-      "target_date": "2027-06-24",
-      "ticker": "ACN",
-      "horizon": "6m",
-      "entry_price": 225.76,
-      "predicted_price": 229.19,
-      "range_low": 209.88,
-      "range_high": 248.5,
-      "rationale": "Accounts for potential earnings momentum",
-      "model": "ollama:qwen3:8b",
-      "strategy_id": "train_py",
-      "llm_price": 229.19,
-      "actual_price": 225.76,
-      "error_pct": -1.5,
-      "abs_error_pct": 1.5,
-      "in_range": true,
-      "status": "IN_FLIGHT",
-      "days_remaining": 180
-    },
-    {
-      "prediction_date": "2026-12-26",
-      "target_date": "2027-12-26",
-      "ticker": "ACN",
-      "horizon": "12m",
-      "entry_price": 225.76,
-      "predicted_price": 232.92,
-      "range_low": 204.97,
-      "range_high": 260.87,
-      "rationale": "Factor in multi-year growth assumptions",
-      "model": "ollama:qwen3:8b",
-      "strategy_id": "train_py",
-      "llm_price": 232.92,
-      "actual_price": 225.76,
-      "error_pct": -3.07,
-      "abs_error_pct": 3.07,
-      "in_range": true,
-      "status": "IN_FLIGHT",
-      "days_remaining": 365
-    },
-    {
-      "prediction_date": "2026-12-26",
-      "target_date": "2029-12-25",
-      "ticker": "ACN",
-      "horizon": "3y",
-      "entry_price": 225.76,
-      "predicted_price": 262.49,
-      "range_low": 207.94,
-      "range_high": 317.05,
-      "rationale": "Long-term growth trajectory aligned with 16.3% upside",
-      "model": "ollama:qwen3:8b",
-      "strategy_id": "train_py",
-      "llm_price": 262.49,
-      "actual_price": 225.76,
-      "error_pct": -13.99,
-      "abs_error_pct": 13.99,
-      "in_range": true,
-      "status": "IN_FLIGHT",
-      "days_remaining": 1095
-    },
-    {
-      "prediction_date": "2026-12-26",
-      "target_date": "2027-03-26",
-      "ticker": "FFIV",
-      "horizon": "3m",
-      "entry_price": 450.1,
-      "predicted_price": 450.91,
-      "range_low": 424.04,
-      "range_high": 477.78,
-      "rationale": "Near 52W high with limited upside unless Q4 cloud security revenue beats expectations.",
-      "model": "ollama:qwen3:8b",
-      "strategy_id": "train_py",
-      "llm_price": 450.91,
-      "actual_price": 450.1,
-      "error_pct": -0.18,
-      "abs_error_pct": 0.18,
-      "in_range": true,
-      "status": "IN_FLIGHT",
-      "days_remaining": 90
-    },
-    {
-      "prediction_date": "2026-12-26",
-      "target_date": "2027-06-24",
-      "ticker": "FFIV",
-      "horizon": "6m",
-      "entry_price": 450.1,
-      "predicted_price": 451.81,
-      "range_low": 413.74,
-      "range_high": 489.88,
-      "rationale": "Depends on 2027 Q1 earnings guidance and macro cloud spending trends.",
-      "model": "ollama:qwen3:8b",
-      "strategy_id": "train_py",
-      "llm_price": 451.81,
-      "actual_price": 450.1,
-      "error_pct": -0.38,
-      "abs_error_pct": 0.38,
-      "in_range": true,
-      "status": "IN_FLIGHT",
-      "days_remaining": 180
-    },
-    {
-      "prediction_date": "2026-12-26",
-      "target_date": "2027-12-26",
-      "ticker": "FFIV",
-      "horizon": "12m",
-      "entry_price": 450.1,
-      "predicted_price": 453.96,
-      "range_low": 399.49,
-      "range_high": 508.44,
-      "rationale": "Longer-term growth hinges on multi-cloud networking market penetration rates.",
-      "model": "ollama:qwen3:8b",
-      "strategy_id": "train_py",
-      "llm_price": 453.96,
-      "actual_price": 450.1,
-      "error_pct": -0.85,
-      "abs_error_pct": 0.85,
-      "in_range": true,
-      "status": "IN_FLIGHT",
-      "days_remaining": 365
-    },
-    {
-      "prediction_date": "2026-12-26",
-      "target_date": "2029-12-25",
-      "ticker": "FFIV",
-      "horizon": "3y",
-      "entry_price": 450.1,
-      "predicted_price": 512.93,
-      "range_low": 406.32,
-      "range_high": 619.55,
-      "rationale": "Assumes 14.0% CAGR in cloud security spend and sustained FCF margins.",
-      "model": "ollama:qwen3:8b",
-      "strategy_id": "train_py",
-      "llm_price": 512.93,
-      "actual_price": 450.1,
-      "error_pct": -12.25,
-      "abs_error_pct": 12.25,
-      "in_range": true,
-      "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-26",
@@ -1867,7 +1787,7 @@
       "abs_error_pct": 1.32,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-26",
@@ -1887,7 +1807,7 @@
       "abs_error_pct": 2.62,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-26",
@@ -1907,7 +1827,7 @@
       "abs_error_pct": 5.26,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-26",
@@ -1927,7 +1847,7 @@
       "abs_error_pct": 15.72,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-26",
@@ -1947,7 +1867,7 @@
       "abs_error_pct": 6.11,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-26",
@@ -1967,7 +1887,7 @@
       "abs_error_pct": 11.5,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-26",
@@ -1987,7 +1907,7 @@
       "abs_error_pct": 20.91,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-26",
@@ -2007,167 +1927,7 @@
       "abs_error_pct": 28.35,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
-    },
-    {
-      "prediction_date": "2026-12-26",
-      "target_date": "2027-03-26",
-      "ticker": "AMD",
-      "horizon": "3m",
-      "entry_price": 481.1,
-      "predicted_price": 483.57,
-      "range_low": 454.76,
-      "range_high": 512.39,
-      "rationale": "Near-term momentum from Q4 2026 product launches",
-      "model": "ollama:qwen3:8b",
-      "strategy_id": "train_py",
-      "llm_price": 483.57,
-      "actual_price": 481.1,
-      "error_pct": -0.51,
-      "abs_error_pct": 0.51,
-      "in_range": true,
-      "status": "IN_FLIGHT",
-      "days_remaining": 90
-    },
-    {
-      "prediction_date": "2026-12-26",
-      "target_date": "2027-06-24",
-      "ticker": "AMD",
-      "horizon": "6m",
-      "entry_price": 481.1,
-      "predicted_price": 486.15,
-      "range_low": 445.18,
-      "range_high": 527.12,
-      "rationale": "Sustained demand from cloud providers and gaming hardware",
-      "model": "ollama:qwen3:8b",
-      "strategy_id": "train_py",
-      "llm_price": 486.15,
-      "actual_price": 481.1,
-      "error_pct": -1.04,
-      "abs_error_pct": 1.04,
-      "in_range": true,
-      "status": "IN_FLIGHT",
-      "days_remaining": 180
-    },
-    {
-      "prediction_date": "2026-12-26",
-      "target_date": "2027-12-26",
-      "ticker": "AMD",
-      "horizon": "12m",
-      "entry_price": 481.1,
-      "predicted_price": 491.77,
-      "range_low": 432.75,
-      "range_high": 550.78,
-      "rationale": "AI adoption acceleration and embedded segment scaling",
-      "model": "ollama:qwen3:8b",
-      "strategy_id": "train_py",
-      "llm_price": 491.77,
-      "actual_price": 481.1,
-      "error_pct": -2.17,
-      "abs_error_pct": 2.17,
-      "in_range": true,
-      "status": "IN_FLIGHT",
-      "days_remaining": 365
-    },
-    {
-      "prediction_date": "2026-12-26",
-      "target_date": "2029-12-25",
-      "ticker": "AMD",
-      "horizon": "3y",
-      "entry_price": 481.1,
-      "predicted_price": 554.8,
-      "range_low": 439.49,
-      "range_high": 670.11,
-      "rationale": "Long-term AI/edge market dominance and pricing power",
-      "model": "ollama:qwen3:8b",
-      "strategy_id": "train_py",
-      "llm_price": 554.8,
-      "actual_price": 481.1,
-      "error_pct": -13.28,
-      "abs_error_pct": 13.28,
-      "in_range": true,
-      "status": "IN_FLIGHT",
-      "days_remaining": 1095
-    },
-    {
-      "prediction_date": "2026-12-26",
-      "target_date": "2027-03-26",
-      "ticker": "MTZ",
-      "horizon": "3m",
-      "entry_price": 190.04,
-      "predicted_price": 198.27,
-      "range_low": 186.46,
-      "range_high": 210.09,
-      "rationale": "Near-term sector stabilization and contract ramp",
-      "model": "ollama:qwen3:8b",
-      "strategy_id": "train_py",
-      "llm_price": 198.27,
-      "actual_price": 190.04,
-      "error_pct": -4.15,
-      "abs_error_pct": 4.15,
-      "in_range": true,
-      "status": "IN_FLIGHT",
-      "days_remaining": 90
-    },
-    {
-      "prediction_date": "2026-12-26",
-      "target_date": "2027-06-24",
-      "ticker": "MTZ",
-      "horizon": "6m",
-      "entry_price": 190.04,
-      "predicted_price": 206.54,
-      "range_low": 189.14,
-      "range_high": 223.95,
-      "rationale": "Mid-cycle demand acceleration in energy/communications",
-      "model": "ollama:qwen3:8b",
-      "strategy_id": "train_py",
-      "llm_price": 206.54,
-      "actual_price": 190.04,
-      "error_pct": -7.99,
-      "abs_error_pct": 7.99,
-      "in_range": true,
-      "status": "IN_FLIGHT",
-      "days_remaining": 180
-    },
-    {
-      "prediction_date": "2026-12-26",
-      "target_date": "2027-12-26",
-      "ticker": "MTZ",
-      "horizon": "12m",
-      "entry_price": 190.04,
-      "predicted_price": 223.67,
-      "range_low": 196.83,
-      "range_high": 250.51,
-      "rationale": "Multi-year infrastructure spending tailwinds",
-      "model": "ollama:qwen3:8b",
-      "strategy_id": "train_py",
-      "llm_price": 223.67,
-      "actual_price": 190.04,
-      "error_pct": -15.04,
-      "abs_error_pct": 15.04,
-      "in_range": false,
-      "status": "IN_FLIGHT",
-      "days_remaining": 365
-    },
-    {
-      "prediction_date": "2026-12-26",
-      "target_date": "2029-12-25",
-      "ticker": "MTZ",
-      "horizon": "3y",
-      "entry_price": 190.04,
-      "predicted_price": 248.57,
-      "range_low": 196.91,
-      "range_high": 300.24,
-      "rationale": "Full-cycle growth from clean energy transition",
-      "model": "ollama:qwen3:8b",
-      "strategy_id": "train_py",
-      "llm_price": 248.57,
-      "actual_price": 190.04,
-      "error_pct": -23.55,
-      "abs_error_pct": 23.55,
-      "in_range": false,
-      "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-26",
@@ -2187,7 +1947,7 @@
       "abs_error_pct": 1.28,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-26",
@@ -2207,7 +1967,7 @@
       "abs_error_pct": 2.54,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-26",
@@ -2227,7 +1987,7 @@
       "abs_error_pct": 5.11,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-26",
@@ -2247,7 +2007,7 @@
       "abs_error_pct": 15.6,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-26",
@@ -2267,7 +2027,7 @@
       "abs_error_pct": 5.01,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-26",
@@ -2287,7 +2047,7 @@
       "abs_error_pct": 9.56,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-26",
@@ -2307,7 +2067,7 @@
       "abs_error_pct": 17.71,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-26",
@@ -2327,7 +2087,7 @@
       "abs_error_pct": 25.72,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-26",
@@ -2347,7 +2107,7 @@
       "abs_error_pct": 1.38,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-26",
@@ -2367,7 +2127,7 @@
       "abs_error_pct": 2.81,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-26",
@@ -2387,7 +2147,7 @@
       "abs_error_pct": 5.56,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-26",
@@ -2407,7 +2167,7 @@
       "abs_error_pct": 16.0,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-26",
@@ -2427,7 +2187,7 @@
       "abs_error_pct": 1.89,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-26",
@@ -2447,7 +2207,7 @@
       "abs_error_pct": 3.73,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-26",
@@ -2467,7 +2227,7 @@
       "abs_error_pct": 7.36,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-26",
@@ -2487,7 +2247,7 @@
       "abs_error_pct": 17.39,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-26",
@@ -2507,7 +2267,7 @@
       "abs_error_pct": 5.38,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-26",
@@ -2527,7 +2287,7 @@
       "abs_error_pct": 10.23,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-26",
@@ -2547,7 +2307,7 @@
       "abs_error_pct": 18.83,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-26",
@@ -2567,7 +2327,7 @@
       "abs_error_pct": 26.62,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-26",
@@ -2587,7 +2347,7 @@
       "abs_error_pct": 4.9,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-26",
@@ -2607,7 +2367,7 @@
       "abs_error_pct": 9.36,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-26",
@@ -2627,7 +2387,7 @@
       "abs_error_pct": 17.38,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-26",
@@ -2647,7 +2407,7 @@
       "abs_error_pct": 25.45,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-26",
@@ -2667,7 +2427,7 @@
       "abs_error_pct": 1.83,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-26",
@@ -2687,7 +2447,7 @@
       "abs_error_pct": 3.62,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-26",
@@ -2707,7 +2467,7 @@
       "abs_error_pct": 7.16,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-26",
@@ -2727,7 +2487,7 @@
       "abs_error_pct": 17.23,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-26",
@@ -2747,7 +2507,7 @@
       "abs_error_pct": 4.17,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-26",
@@ -2767,7 +2527,7 @@
       "abs_error_pct": 8.03,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-26",
@@ -2787,7 +2547,7 @@
       "abs_error_pct": 15.1,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-26",
@@ -2799,6 +2559,1846 @@
       "range_low": 228.47,
       "range_high": 348.37,
       "rationale": "30.9% upside assumes 10% annual revenue growth in semiconductor testing.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 288.42,
+      "actual_price": 220.35,
+      "error_pct": -23.6,
+      "abs_error_pct": 23.6,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1094
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "GPK",
+      "horizon": "3m",
+      "entry_price": 10.71,
+      "predicted_price": 10.86,
+      "range_low": 10.22,
+      "range_high": 11.51,
+      "rationale": "Near 52W low; short-term rebound expected from technical support and sector momentum.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 10.86,
+      "actual_price": 10.71,
+      "error_pct": -1.38,
+      "abs_error_pct": 1.38,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "GPK",
+      "horizon": "6m",
+      "entry_price": 10.71,
+      "predicted_price": 11.02,
+      "range_low": 10.09,
+      "range_high": 11.95,
+      "rationale": "Potential earnings growth from pricing power and cost controls offsets valuation risks.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 11.02,
+      "actual_price": 10.71,
+      "error_pct": -2.81,
+      "abs_error_pct": 2.81,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "GPK",
+      "horizon": "12m",
+      "entry_price": 10.71,
+      "predicted_price": 11.34,
+      "range_low": 9.98,
+      "range_high": 12.71,
+      "rationale": "Long-term demand for sustainable packaging and margin improvements drive gradual re-rating.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 11.34,
+      "actual_price": 10.71,
+      "error_pct": -5.56,
+      "abs_error_pct": 5.56,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "GPK",
+      "horizon": "3y",
+      "entry_price": 10.71,
+      "predicted_price": 12.75,
+      "range_low": 10.1,
+      "range_high": 15.4,
+      "rationale": "Assumes 19.0% CAGR from $10.71 via operational efficiency and market share gains.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 12.75,
+      "actual_price": 10.71,
+      "error_pct": -16.0,
+      "abs_error_pct": 16.0,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "CSGP",
+      "horizon": "3m",
+      "entry_price": 32.16,
+      "predicted_price": 32.95,
+      "range_low": 30.99,
+      "range_high": 34.92,
+      "rationale": "Short-term momentum from Q3 earnings and sector recovery",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 32.95,
+      "actual_price": 32.16,
+      "error_pct": -2.4,
+      "abs_error_pct": 2.4,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "CSGP",
+      "horizon": "6m",
+      "entry_price": 32.16,
+      "predicted_price": 33.75,
+      "range_low": 30.91,
+      "range_high": 36.6,
+      "rationale": "Moderate growth from expanding international markets and pricing power",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 33.75,
+      "actual_price": 32.16,
+      "error_pct": -4.71,
+      "abs_error_pct": 4.71,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "CSGP",
+      "horizon": "12m",
+      "entry_price": 32.16,
+      "predicted_price": 35.42,
+      "range_low": 31.17,
+      "range_high": 39.66,
+      "rationale": "Long-term growth from AI-driven analytics adoption and recurring revenue",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 35.42,
+      "actual_price": 32.16,
+      "error_pct": -9.2,
+      "abs_error_pct": 9.2,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "CSGP",
+      "horizon": "3y",
+      "entry_price": 32.16,
+      "predicted_price": 39.63,
+      "range_low": 31.39,
+      "range_high": 47.87,
+      "rationale": "Sustained margin expansion from scale and data network effects",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 39.63,
+      "actual_price": 32.16,
+      "error_pct": -18.85,
+      "abs_error_pct": 18.85,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "ORCL",
+      "horizon": "3m",
+      "entry_price": 120.04,
+      "predicted_price": 123.71,
+      "range_low": 116.34,
+      "range_high": 131.08,
+      "rationale": "Near-term upside capped by 12/31 earnings season and sector volatility",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 123.71,
+      "actual_price": 120.04,
+      "error_pct": -2.97,
+      "abs_error_pct": 2.97,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "ORCL",
+      "horizon": "6m",
+      "entry_price": 120.04,
+      "predicted_price": 127.41,
+      "range_low": 116.67,
+      "range_high": 138.15,
+      "rationale": "Cloud revenue momentum and potential M&A activity drive mid-cycle optimism",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 127.41,
+      "actual_price": 120.04,
+      "error_pct": -5.78,
+      "abs_error_pct": 5.78,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "ORCL",
+      "horizon": "12m",
+      "entry_price": 120.04,
+      "predicted_price": 135.09,
+      "range_low": 118.88,
+      "range_high": 151.3,
+      "rationale": "Global IT spend recovery and AI integration could unlock long-term value",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 135.09,
+      "actual_price": 120.04,
+      "error_pct": -11.14,
+      "abs_error_pct": 11.14,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "ORCL",
+      "horizon": "3y",
+      "entry_price": 120.04,
+      "predicted_price": 150.82,
+      "range_low": 119.47,
+      "range_high": 182.17,
+      "rationale": "Assumes 25%+ annual revenue growth from cloud and SaaS transformation",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 150.82,
+      "actual_price": 120.04,
+      "error_pct": -20.41,
+      "abs_error_pct": 20.41,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "CDW",
+      "horizon": "3m",
+      "entry_price": 188.06,
+      "predicted_price": 187.68,
+      "range_low": 176.5,
+      "range_high": 198.87,
+      "rationale": "Near 52W high with short-term momentum from Q4 2026 filings",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 187.68,
+      "actual_price": 188.06,
+      "error_pct": 0.2,
+      "abs_error_pct": 0.2,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "CDW",
+      "horizon": "6m",
+      "entry_price": 188.06,
+      "predicted_price": 187.35,
+      "range_low": 171.56,
+      "range_high": 203.13,
+      "rationale": "Reversion to 12-month mean with potential for Q1 2027 earnings growth",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 187.35,
+      "actual_price": 188.06,
+      "error_pct": 0.38,
+      "abs_error_pct": 0.38,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "CDW",
+      "horizon": "12m",
+      "entry_price": 188.06,
+      "predicted_price": 186.78,
+      "range_low": 164.36,
+      "range_high": 209.19,
+      "rationale": "Longer-term valuation compression from sector-wide tech spending shifts",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 186.78,
+      "actual_price": 188.06,
+      "error_pct": 0.69,
+      "abs_error_pct": 0.69,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "CDW",
+      "horizon": "3y",
+      "entry_price": 188.06,
+      "predicted_price": 211.42,
+      "range_low": 167.47,
+      "range_high": 255.36,
+      "rationale": "Model projects 12.4% total return from scaling enterprise IT integration capabilities",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 211.42,
+      "actual_price": 188.06,
+      "error_pct": -11.05,
+      "abs_error_pct": 11.05,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "AVAV",
+      "horizon": "3m",
+      "entry_price": 135.39,
+      "predicted_price": 140.19,
+      "range_low": 131.84,
+      "range_high": 148.55,
+      "rationale": "Near-term momentum from recent SEC filings and short-term contract wins.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 140.19,
+      "actual_price": 135.39,
+      "error_pct": -3.42,
+      "abs_error_pct": 3.42,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "AVAV",
+      "horizon": "6m",
+      "entry_price": 135.39,
+      "predicted_price": 145.03,
+      "range_low": 132.81,
+      "range_high": 157.25,
+      "rationale": "Mid-cycle optimism from potential space/cyber contract awards.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 145.03,
+      "actual_price": 135.39,
+      "error_pct": -6.65,
+      "abs_error_pct": 6.65,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "AVAV",
+      "horizon": "12m",
+      "entry_price": 135.39,
+      "predicted_price": 155.05,
+      "range_low": 136.45,
+      "range_high": 173.66,
+      "rationale": "Longer-term valuation re-rating if 3Y target materializes.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 155.05,
+      "actual_price": 135.39,
+      "error_pct": -12.68,
+      "abs_error_pct": 12.68,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "AVAV",
+      "horizon": "3y",
+      "entry_price": 135.39,
+      "predicted_price": 172.79,
+      "range_low": 136.88,
+      "range_high": 208.7,
+      "rationale": "Model assumes sustained defense tech growth and margin expansion.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 172.79,
+      "actual_price": 135.39,
+      "error_pct": -21.64,
+      "abs_error_pct": 21.64,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "RRC",
+      "horizon": "3m",
+      "entry_price": 47.92,
+      "predicted_price": 48.2,
+      "range_low": 45.33,
+      "range_high": 51.07,
+      "rationale": "Near-term stability from Q4 2026 production guidance and seasonal demand",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 48.2,
+      "actual_price": 47.92,
+      "error_pct": -0.58,
+      "abs_error_pct": 0.58,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "RRC",
+      "horizon": "6m",
+      "entry_price": 47.92,
+      "predicted_price": 48.49,
+      "range_low": 44.41,
+      "range_high": 52.58,
+      "rationale": "Mid-2027 price catalysts from supply/demand balance shifts",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 48.49,
+      "actual_price": 47.92,
+      "error_pct": -1.18,
+      "abs_error_pct": 1.18,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "RRC",
+      "horizon": "12m",
+      "entry_price": 47.92,
+      "predicted_price": 49.12,
+      "range_low": 43.23,
+      "range_high": 55.02,
+      "rationale": "2027-2028 EBITDA growth from cost discipline and drilling efficiency",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 49.12,
+      "actual_price": 47.92,
+      "error_pct": -2.44,
+      "abs_error_pct": 2.44,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "RRC",
+      "horizon": "3y",
+      "entry_price": 47.92,
+      "predicted_price": 55.4,
+      "range_low": 43.89,
+      "range_high": 66.92,
+      "rationale": "Long-term shale gas price reflation and asset monetization",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 55.4,
+      "actual_price": 47.92,
+      "error_pct": -13.5,
+      "abs_error_pct": 13.5,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "IPGP",
+      "horizon": "3m",
+      "entry_price": 65.4,
+      "predicted_price": 68.15,
+      "range_low": 64.09,
+      "range_high": 72.21,
+      "rationale": "Near-term upside from Q3 2026 results and sector momentum",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 68.15,
+      "actual_price": 65.4,
+      "error_pct": -4.04,
+      "abs_error_pct": 4.04,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "IPGP",
+      "horizon": "6m",
+      "entry_price": 65.4,
+      "predicted_price": 70.91,
+      "range_low": 64.94,
+      "range_high": 76.89,
+      "rationale": "Moderate growth from 2026-12-27 cash flow stability and order visibility",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 70.91,
+      "actual_price": 65.4,
+      "error_pct": -7.77,
+      "abs_error_pct": 7.77,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "IPGP",
+      "horizon": "12m",
+      "entry_price": 65.4,
+      "predicted_price": 76.64,
+      "range_low": 67.44,
+      "range_high": 85.83,
+      "rationale": "Longer-term growth from expanding industrial and medical laser adoption",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 76.64,
+      "actual_price": 65.4,
+      "error_pct": -14.67,
+      "abs_error_pct": 14.67,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "IPGP",
+      "horizon": "3y",
+      "entry_price": 65.4,
+      "predicted_price": 85.21,
+      "range_low": 67.5,
+      "range_high": 102.92,
+      "rationale": "30.3% upside from current price based on 3-year growth projections",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 85.21,
+      "actual_price": 65.4,
+      "error_pct": -23.25,
+      "abs_error_pct": 23.25,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "CIEN",
+      "horizon": "3m",
+      "entry_price": 267.35,
+      "predicted_price": 277.87,
+      "range_low": 261.31,
+      "range_high": 294.43,
+      "rationale": "Near-term price discovery after Q3 earnings guidance",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 277.87,
+      "actual_price": 267.35,
+      "error_pct": -3.79,
+      "abs_error_pct": 3.79,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "CIEN",
+      "horizon": "6m",
+      "entry_price": 267.35,
+      "predicted_price": 288.45,
+      "range_low": 264.14,
+      "range_high": 312.76,
+      "rationale": "Sector tailwinds from 5G/edge computing adoption",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 288.45,
+      "actual_price": 267.35,
+      "error_pct": -7.31,
+      "abs_error_pct": 7.31,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "CIEN",
+      "horizon": "12m",
+      "entry_price": 267.35,
+      "predicted_price": 310.37,
+      "range_low": 273.13,
+      "range_high": 347.62,
+      "rationale": "Scalable software revenue growth and debt reduction",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 310.37,
+      "actual_price": 267.35,
+      "error_pct": -13.86,
+      "abs_error_pct": 13.86,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "CIEN",
+      "horizon": "3y",
+      "entry_price": 267.35,
+      "predicted_price": 345.4,
+      "range_low": 273.61,
+      "range_high": 417.19,
+      "rationale": "Full-cycle margin expansion and recurring revenue capture",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 345.4,
+      "actual_price": 267.35,
+      "error_pct": -22.6,
+      "abs_error_pct": 22.6,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "AEIS",
+      "horizon": "3m",
+      "entry_price": 218.76,
+      "predicted_price": 226.3,
+      "range_low": 212.81,
+      "range_high": 239.78,
+      "rationale": "Near-term momentum from Q3 2026 results and sectoral demand rebound",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 226.3,
+      "actual_price": 218.76,
+      "error_pct": -3.33,
+      "abs_error_pct": 3.33,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "AEIS",
+      "horizon": "6m",
+      "entry_price": 218.76,
+      "predicted_price": 233.88,
+      "range_low": 214.17,
+      "range_high": 253.59,
+      "rationale": "Moderate upside from improved operational leverage and 2027 capex cycles",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 233.88,
+      "actual_price": 218.76,
+      "error_pct": -6.46,
+      "abs_error_pct": 6.46,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "AEIS",
+      "horizon": "12m",
+      "entry_price": 218.76,
+      "predicted_price": 249.61,
+      "range_low": 219.66,
+      "range_high": 279.56,
+      "rationale": "Longer-term growth from semiconductor equipment demand and international expansion",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 249.61,
+      "actual_price": 218.76,
+      "error_pct": -12.36,
+      "abs_error_pct": 12.36,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "AEIS",
+      "horizon": "3y",
+      "entry_price": 218.76,
+      "predicted_price": 278.27,
+      "range_low": 220.43,
+      "range_high": 336.11,
+      "rationale": "Sectoral tailwinds in energy transition and AI-driven industrial automation",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 278.27,
+      "actual_price": 218.76,
+      "error_pct": -21.39,
+      "abs_error_pct": 21.39,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "NVDA",
+      "horizon": "3m",
+      "entry_price": 141.83,
+      "predicted_price": 147.16,
+      "range_low": 138.39,
+      "range_high": 155.93,
+      "rationale": "Near-term AI demand and holiday season tailwinds.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 147.16,
+      "actual_price": 141.83,
+      "error_pct": -3.62,
+      "abs_error_pct": 3.62,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "NVDA",
+      "horizon": "6m",
+      "entry_price": 141.83,
+      "predicted_price": 152.52,
+      "range_low": 139.67,
+      "range_high": 165.37,
+      "rationale": "Q1 results and macroeconomic stability.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 152.52,
+      "actual_price": 141.83,
+      "error_pct": -7.01,
+      "abs_error_pct": 7.01,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "NVDA",
+      "horizon": "12m",
+      "entry_price": 141.83,
+      "predicted_price": 163.63,
+      "range_low": 144.0,
+      "range_high": 183.27,
+      "rationale": "Long-term AI growth and data center capex cycles.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 163.63,
+      "actual_price": 141.83,
+      "error_pct": -13.32,
+      "abs_error_pct": 13.32,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "NVDA",
+      "horizon": "3y",
+      "entry_price": 141.83,
+      "predicted_price": 182.21,
+      "range_low": 144.34,
+      "range_high": 220.09,
+      "rationale": "Sustained leadership in AI infrastructure and HPC markets.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 182.21,
+      "actual_price": 141.83,
+      "error_pct": -22.16,
+      "abs_error_pct": 22.16,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "ADI",
+      "horizon": "3m",
+      "entry_price": 359.32,
+      "predicted_price": 364.8,
+      "range_low": 343.06,
+      "range_high": 386.53,
+      "rationale": "Short-term momentum from Q4 2026 earnings and sector rotation",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 364.8,
+      "actual_price": 359.32,
+      "error_pct": -1.5,
+      "abs_error_pct": 1.5,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "ADI",
+      "horizon": "6m",
+      "entry_price": 359.32,
+      "predicted_price": 370.35,
+      "range_low": 339.14,
+      "range_high": 401.56,
+      "rationale": "Recovery from 2026 Q3 weakness and macroeconomic stabilization",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 370.35,
+      "actual_price": 359.32,
+      "error_pct": -2.98,
+      "abs_error_pct": 2.98,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "ADI",
+      "horizon": "12m",
+      "entry_price": 359.32,
+      "predicted_price": 382.0,
+      "range_low": 336.16,
+      "range_high": 427.84,
+      "rationale": "Extended recovery from 2026 lows and AI-driven demand for analog chips",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 382.0,
+      "actual_price": 359.32,
+      "error_pct": -5.94,
+      "abs_error_pct": 5.94,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "ADI",
+      "horizon": "3y",
+      "entry_price": 359.32,
+      "predicted_price": 429.07,
+      "range_low": 339.89,
+      "range_high": 518.26,
+      "rationale": "AI/ML growth potential and 114k-param model's Russell 1000 feature projections",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 429.07,
+      "actual_price": 359.32,
+      "error_pct": -16.26,
+      "abs_error_pct": 16.26,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "JBL",
+      "horizon": "3m",
+      "entry_price": 300.94,
+      "predicted_price": 304.96,
+      "range_low": 286.79,
+      "range_high": 323.13,
+      "rationale": "Near-term stability from Q4 2026 revenue guidance and sector demand resilience.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 304.96,
+      "actual_price": 300.94,
+      "error_pct": -1.32,
+      "abs_error_pct": 1.32,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "JBL",
+      "horizon": "6m",
+      "entry_price": 300.94,
+      "predicted_price": 309.05,
+      "range_low": 283.0,
+      "range_high": 335.09,
+      "rationale": "Moderate upside from 2027 contract renewals and margin expansion in Intelligent Infrastructure.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 309.05,
+      "actual_price": 300.94,
+      "error_pct": -2.62,
+      "abs_error_pct": 2.62,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "JBL",
+      "horizon": "12m",
+      "entry_price": 300.94,
+      "predicted_price": 317.64,
+      "range_low": 279.53,
+      "range_high": 355.76,
+      "rationale": "Long-term growth from Connected Living segment scaling and EBITDA margin improvement.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 317.64,
+      "actual_price": 300.94,
+      "error_pct": -5.26,
+      "abs_error_pct": 5.26,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "JBL",
+      "horizon": "3y",
+      "entry_price": 300.94,
+      "predicted_price": 357.07,
+      "range_low": 282.86,
+      "range_high": 431.29,
+      "rationale": "Sector tailwinds in regulated industries and infrastructure, plus operational leverage from scale.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 357.07,
+      "actual_price": 300.94,
+      "error_pct": -15.72,
+      "abs_error_pct": 15.72,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "KTOS",
+      "horizon": "3m",
+      "entry_price": 33.6,
+      "predicted_price": 35.79,
+      "range_low": 33.65,
+      "range_high": 37.92,
+      "rationale": "Near-term earnings momentum from Q4 10-Q filings",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 35.79,
+      "actual_price": 33.6,
+      "error_pct": -6.11,
+      "abs_error_pct": 6.11,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "KTOS",
+      "horizon": "6m",
+      "entry_price": 33.6,
+      "predicted_price": 37.97,
+      "range_low": 34.77,
+      "range_high": 41.17,
+      "rationale": "Contract wins in 10-Q (2026-08-04) driving Q4-2027 revenue",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 37.97,
+      "actual_price": 33.6,
+      "error_pct": -11.5,
+      "abs_error_pct": 11.5,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "KTOS",
+      "horizon": "12m",
+      "entry_price": 33.6,
+      "predicted_price": 42.49,
+      "range_low": 37.39,
+      "range_high": 47.59,
+      "rationale": "Sustained defense spending tailwinds from 8-K (2026-11-05)",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 42.49,
+      "actual_price": 33.6,
+      "error_pct": -20.91,
+      "abs_error_pct": 20.91,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "KTOS",
+      "horizon": "3y",
+      "entry_price": 33.6,
+      "predicted_price": 46.9,
+      "range_low": 37.15,
+      "range_high": 56.64,
+      "rationale": "Long-term growth from secured multi-year government contracts",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 46.9,
+      "actual_price": 33.6,
+      "error_pct": -28.35,
+      "abs_error_pct": 28.35,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "FN",
+      "horizon": "3m",
+      "entry_price": 348.47,
+      "predicted_price": 362.41,
+      "range_low": 340.81,
+      "range_high": 384.0,
+      "rationale": "Near-term recovery from recent volatility and Q4 demand spikes.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 362.41,
+      "actual_price": 348.47,
+      "error_pct": -3.85,
+      "abs_error_pct": 3.85,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "FN",
+      "horizon": "6m",
+      "entry_price": 348.47,
+      "predicted_price": 376.42,
+      "range_low": 344.7,
+      "range_high": 408.14,
+      "rationale": "Moderate upside from improved operational leverage and sector tailwinds.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 376.42,
+      "actual_price": 348.47,
+      "error_pct": -7.43,
+      "abs_error_pct": 7.43,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "FN",
+      "horizon": "12m",
+      "entry_price": 348.47,
+      "predicted_price": 405.45,
+      "range_low": 356.79,
+      "range_high": 454.1,
+      "rationale": "Longer-term growth from expanded contracts and margin expansion potential.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 405.45,
+      "actual_price": 348.47,
+      "error_pct": -14.05,
+      "abs_error_pct": 14.05,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "FN",
+      "horizon": "3y",
+      "entry_price": 348.47,
+      "predicted_price": 451.1,
+      "range_low": 357.34,
+      "range_high": 544.86,
+      "rationale": "Compound growth from recurring revenue streams and tech industry tailwinds.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 451.1,
+      "actual_price": 348.47,
+      "error_pct": -22.75,
+      "abs_error_pct": 22.75,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "DLTR",
+      "horizon": "3m",
+      "entry_price": 147.31,
+      "predicted_price": 147.86,
+      "range_low": 139.05,
+      "range_high": 156.67,
+      "rationale": "Model projects short-term price momentum from Q4 2026 earnings guidance.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 147.86,
+      "actual_price": 147.31,
+      "error_pct": -0.37,
+      "abs_error_pct": 0.37,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "DLTR",
+      "horizon": "6m",
+      "entry_price": 147.31,
+      "predicted_price": 148.43,
+      "range_low": 135.93,
+      "range_high": 160.94,
+      "rationale": "6-month outlook hinges on holiday season performance and cost management.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 148.43,
+      "actual_price": 147.31,
+      "error_pct": -0.75,
+      "abs_error_pct": 0.75,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "DLTR",
+      "horizon": "12m",
+      "entry_price": 147.31,
+      "predicted_price": 149.72,
+      "range_low": 131.75,
+      "range_high": 167.68,
+      "rationale": "12-month target reflects model's Russell 1000 feature trends and margin expansion",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 149.72,
+      "actual_price": 147.31,
+      "error_pct": -1.61,
+      "abs_error_pct": 1.61,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "DLTR",
+      "horizon": "3y",
+      "entry_price": 147.31,
+      "predicted_price": 169.02,
+      "range_low": 133.89,
+      "range_high": 204.15,
+      "rationale": "3Y projection assumes 14.7% CAGR from current price via ResNet's historical feature patterns",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 169.02,
+      "actual_price": 147.31,
+      "error_pct": -12.84,
+      "abs_error_pct": 12.84,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "TTMI",
+      "horizon": "3m",
+      "entry_price": 68.74,
+      "predicted_price": 72.66,
+      "range_low": 68.33,
+      "range_high": 76.99,
+      "rationale": "Near-term momentum from recent filings and sector demand",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 72.66,
+      "actual_price": 68.74,
+      "error_pct": -5.39,
+      "abs_error_pct": 5.39,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "TTMI",
+      "horizon": "6m",
+      "entry_price": 68.74,
+      "predicted_price": 76.59,
+      "range_low": 70.14,
+      "range_high": 83.04,
+      "rationale": "Quarterly results and potential contract wins",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 76.59,
+      "actual_price": 68.74,
+      "error_pct": -10.25,
+      "abs_error_pct": 10.25,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "TTMI",
+      "horizon": "12m",
+      "entry_price": 68.74,
+      "predicted_price": 84.72,
+      "range_low": 74.55,
+      "range_high": 94.88,
+      "rationale": "Long-term growth in defense and commercial sectors",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 84.72,
+      "actual_price": 68.74,
+      "error_pct": -18.86,
+      "abs_error_pct": 18.86,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "TTMI",
+      "horizon": "3y",
+      "entry_price": 68.74,
+      "predicted_price": 93.72,
+      "range_low": 74.24,
+      "range_high": 113.21,
+      "rationale": "Sustained margin expansion and market share gains",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 93.72,
+      "actual_price": 68.74,
+      "error_pct": -26.65,
+      "abs_error_pct": 26.65,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "SPY",
+      "horizon": "3m",
+      "entry_price": 740.23,
+      "predicted_price": 749.81,
+      "range_low": 705.13,
+      "range_high": 794.49,
+      "rationale": "Model's 3m range aligns with Russell 1000 feature training, reflecting short-term volatility",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 749.81,
+      "actual_price": 740.23,
+      "error_pct": -1.28,
+      "abs_error_pct": 1.28,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "SPY",
+      "horizon": "6m",
+      "entry_price": 740.23,
+      "predicted_price": 759.55,
+      "range_low": 695.54,
+      "range_high": 823.56,
+      "rationale": "6m range reflects model's medium-term trend prediction based on historical Russell 1000 patterns",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 759.55,
+      "actual_price": 740.23,
+      "error_pct": -2.54,
+      "abs_error_pct": 2.54,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "SPY",
+      "horizon": "12m",
+      "entry_price": 740.23,
+      "predicted_price": 780.07,
+      "range_low": 686.46,
+      "range_high": 873.67,
+      "rationale": "12m target mirrors model's annualized growth projection from Russell 1000 features",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 780.07,
+      "actual_price": 740.23,
+      "error_pct": -5.11,
+      "abs_error_pct": 5.11,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "SPY",
+      "horizon": "3y",
+      "entry_price": 740.23,
+      "predicted_price": 877.05,
+      "range_low": 694.76,
+      "range_high": 1059.34,
+      "rationale": "3Y target derived from model's long-term Russell 1000 feature extrapolation",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 877.05,
+      "actual_price": 740.23,
+      "error_pct": -15.6,
+      "abs_error_pct": 15.6,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "SNDK",
+      "horizon": "3m",
+      "entry_price": 87.46,
+      "predicted_price": 92.07,
+      "range_low": 86.59,
+      "range_high": 97.56,
+      "rationale": "Near-term Q4 results and sector recovery drive 5.3% upside.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 92.07,
+      "actual_price": 87.46,
+      "error_pct": -5.01,
+      "abs_error_pct": 5.01,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "SNDK",
+      "horizon": "6m",
+      "entry_price": 87.46,
+      "predicted_price": 96.7,
+      "range_low": 88.55,
+      "range_high": 104.85,
+      "rationale": "Annual reports and product launches fuel 10.6% upside.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 96.7,
+      "actual_price": 87.46,
+      "error_pct": -9.56,
+      "abs_error_pct": 9.56,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "SNDK",
+      "horizon": "12m",
+      "entry_price": 87.46,
+      "predicted_price": 106.28,
+      "range_low": 93.53,
+      "range_high": 119.04,
+      "rationale": "Long-term NAND demand in AI/IoT boosts 21.5% upside.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 106.28,
+      "actual_price": 87.46,
+      "error_pct": -17.71,
+      "abs_error_pct": 17.71,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "SNDK",
+      "horizon": "3y",
+      "entry_price": 87.46,
+      "predicted_price": 117.74,
+      "range_low": 93.27,
+      "range_high": 142.21,
+      "rationale": "Sustained growth in storage applications drives 34.6% upside.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 117.74,
+      "actual_price": 87.46,
+      "error_pct": -25.72,
+      "abs_error_pct": 25.72,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "MRVL",
+      "horizon": "3m",
+      "entry_price": 160.61,
+      "predicted_price": 163.7,
+      "range_low": 153.95,
+      "range_high": 173.46,
+      "rationale": "Near-term demand for data infrastructure chips drives short-term gains",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 163.7,
+      "actual_price": 160.61,
+      "error_pct": -1.89,
+      "abs_error_pct": 1.89,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "MRVL",
+      "horizon": "6m",
+      "entry_price": 160.61,
+      "predicted_price": 166.83,
+      "range_low": 152.77,
+      "range_high": 180.89,
+      "rationale": "Product cycle momentum sustains mid-term growth",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 166.83,
+      "actual_price": 160.61,
+      "error_pct": -3.73,
+      "abs_error_pct": 3.73,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "MRVL",
+      "horizon": "12m",
+      "entry_price": 160.61,
+      "predicted_price": 173.37,
+      "range_low": 152.56,
+      "range_high": 194.17,
+      "rationale": "Market expansion and AI infrastructure adoption fuel long-term upside",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 173.37,
+      "actual_price": 160.61,
+      "error_pct": -7.36,
+      "abs_error_pct": 7.36,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "MRVL",
+      "horizon": "3y",
+      "entry_price": 160.61,
+      "predicted_price": 194.41,
+      "range_low": 154.0,
+      "range_high": 234.82,
+      "rationale": "Disruptive tech bets and global cloud growth justify 21.0% 3Y target",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 194.41,
+      "actual_price": 160.61,
+      "error_pct": -17.39,
+      "abs_error_pct": 17.39,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "COIN",
+      "horizon": "3m",
+      "entry_price": 101.72,
+      "predicted_price": 107.5,
+      "range_low": 101.1,
+      "range_high": 113.91,
+      "rationale": "Near-term price recovery from recent volatility amid stablecoin and institutional activity.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 107.5,
+      "actual_price": 101.72,
+      "error_pct": -5.38,
+      "abs_error_pct": 5.38,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "COIN",
+      "horizon": "6m",
+      "entry_price": 101.72,
+      "predicted_price": 113.31,
+      "range_low": 103.76,
+      "range_high": 122.86,
+      "rationale": "Institutional adoption gains and product launches could drive mid-term growth.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 113.31,
+      "actual_price": 101.72,
+      "error_pct": -10.23,
+      "abs_error_pct": 10.23,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "COIN",
+      "horizon": "12m",
+      "entry_price": 101.72,
+      "predicted_price": 125.31,
+      "range_low": 110.27,
+      "range_high": 140.34,
+      "rationale": "Broader crypto adoption and regulatory clarity may unlock long-term value.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 125.31,
+      "actual_price": 101.72,
+      "error_pct": -18.83,
+      "abs_error_pct": 18.83,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "COIN",
+      "horizon": "3y",
+      "entry_price": 101.72,
+      "predicted_price": 138.63,
+      "range_low": 109.82,
+      "range_high": 167.45,
+      "rationale": "Sustained crypto growth and expansion into DeFi/enterprise could justify 36.3% upside.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 138.63,
+      "actual_price": 101.72,
+      "error_pct": -26.62,
+      "abs_error_pct": 26.62,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "VICR",
+      "horizon": "3m",
+      "entry_price": 130.57,
+      "predicted_price": 137.3,
+      "range_low": 129.12,
+      "range_high": 145.48,
+      "rationale": "Near-term catalysts from Q3 10-Q results and sector momentum",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 137.3,
+      "actual_price": 130.57,
+      "error_pct": -4.9,
+      "abs_error_pct": 4.9,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "VICR",
+      "horizon": "6m",
+      "entry_price": 130.57,
+      "predicted_price": 144.06,
+      "range_low": 131.92,
+      "range_high": 156.2,
+      "rationale": "Improved margin visibility from scale in DC-DC converter demand",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 144.06,
+      "actual_price": 130.57,
+      "error_pct": -9.36,
+      "abs_error_pct": 9.36,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "VICR",
+      "horizon": "12m",
+      "entry_price": 130.57,
+      "predicted_price": 158.04,
+      "range_low": 139.08,
+      "range_high": 177.01,
+      "rationale": "Longer-term EV adoption tailwinds and pricing power in key markets",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 158.04,
+      "actual_price": 130.57,
+      "error_pct": -17.38,
+      "abs_error_pct": 17.38,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "VICR",
+      "horizon": "3y",
+      "entry_price": 130.57,
+      "predicted_price": 175.15,
+      "range_low": 138.74,
+      "range_high": 211.55,
+      "rationale": "Compound growth from 5G/automotive demand and R&D-driven efficiency gains",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 175.15,
+      "actual_price": 130.57,
+      "error_pct": -25.45,
+      "abs_error_pct": 25.45,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "SMTC",
+      "horizon": "3m",
+      "entry_price": 112.11,
+      "predicted_price": 114.2,
+      "range_low": 107.4,
+      "range_high": 121.01,
+      "rationale": "Near-term momentum from Q3 10-Q results and 11/24 SEC filings",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 114.2,
+      "actual_price": 112.11,
+      "error_pct": -1.83,
+      "abs_error_pct": 1.83,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "SMTC",
+      "horizon": "6m",
+      "entry_price": 112.11,
+      "predicted_price": 116.32,
+      "range_low": 106.52,
+      "range_high": 126.13,
+      "rationale": "Sector-wide AI/edge computing tailwinds from 10/15 8-K disclosures",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 116.32,
+      "actual_price": 112.11,
+      "error_pct": -3.62,
+      "abs_error_pct": 3.62,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "SMTC",
+      "horizon": "12m",
+      "entry_price": 112.11,
+      "predicted_price": 120.75,
+      "range_low": 106.26,
+      "range_high": 135.24,
+      "rationale": "Scalable IoT demand from 8/26 10-Q guidance and 11/23 8-K updates",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 120.75,
+      "actual_price": 112.11,
+      "error_pct": -7.16,
+      "abs_error_pct": 7.16,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "SMTC",
+      "horizon": "3y",
+      "entry_price": 112.11,
+      "predicted_price": 135.44,
+      "range_low": 107.29,
+      "range_high": 163.59,
+      "rationale": "Residual network forecasts from Russell 1000 feature training data",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 135.44,
+      "actual_price": 112.11,
+      "error_pct": -17.23,
+      "abs_error_pct": 17.23,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-03-27",
+      "ticker": "TER",
+      "horizon": "3m",
+      "entry_price": 220.35,
+      "predicted_price": 229.94,
+      "range_low": 216.24,
+      "range_high": 243.65,
+      "rationale": "Short-term momentum from Q3 earnings and sector recovery",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 229.94,
+      "actual_price": 220.35,
+      "error_pct": -4.17,
+      "abs_error_pct": 4.17,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-06-25",
+      "ticker": "TER",
+      "horizon": "6m",
+      "entry_price": 220.35,
+      "predicted_price": 239.58,
+      "range_low": 219.4,
+      "range_high": 259.77,
+      "rationale": "Moderate growth from incremental contract wins and pricing power",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 239.58,
+      "actual_price": 220.35,
+      "error_pct": -8.03,
+      "abs_error_pct": 8.03,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2027-12-27",
+      "ticker": "TER",
+      "horizon": "12m",
+      "entry_price": 220.35,
+      "predicted_price": 259.55,
+      "range_low": 228.4,
+      "range_high": 290.7,
+      "rationale": "Longer-term growth from robotics expansion and AI test demand",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 259.55,
+      "actual_price": 220.35,
+      "error_pct": -15.1,
+      "abs_error_pct": 15.1,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-27",
+      "target_date": "2029-12-26",
+      "ticker": "TER",
+      "horizon": "3y",
+      "entry_price": 220.35,
+      "predicted_price": 288.42,
+      "range_low": 228.47,
+      "range_high": 348.37,
+      "rationale": "Compound growth from tech leadership and recurring revenue streams",
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 288.42,

@@ -42,10 +42,10 @@ STRATEGY_HYPOTHESIS = (
 class ModelConfig:
     n_features: int = NUM_FEATURES
     d_model: int = 64
-    n_layers: int = 3
+    n_layers: int = 4
     mlp_mult: int = 1
     dropout: float = 0.15
-    softcap: float = 0.50
+    softcap: float = 0.75
 
     # Optimizer & schedule
     lr: float = 1.5e-3
@@ -55,13 +55,13 @@ class ModelConfig:
     beta2: float = 0.99
     grad_clip: float = 1.0
     batch_size: int = 512
-    warmup_ratio: float = 0.15
-    warmdown_ratio: float = 0.25
+    warmup_ratio: float = 0.2
+    warmdown_ratio: float = 0.3
     final_lr_frac: float = 0.05
 
     # Loss & portfolio mapping
-    rank_loss_weight: float = 0.5
-    top_k: int = 8
+    rank_loss_weight: float = 0.75
+    top_k: int = 16
     max_single_weight: float = 0.25
     spy_core_floor: float = 0.15
 

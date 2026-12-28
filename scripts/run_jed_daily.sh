@@ -7,6 +7,20 @@ export PATH="/opt/homebrew/bin:$HOME/.local/bin:$HOME/.pyenv/shims:/usr/local/bi
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_DIR"
 
+# Load local secrets/overrides (e.g. GH_TOKEN PAT for launchd where macOS Keychain is unavailable)
+for env_file in "$HOME/.config/jed-vs-the-market/.env" "$REPO_DIR/.env"; do
+  if [[ -f "$env_file" ]]; then
+    set -a
+    # shellcheck disable=SC1090
+    source "$env_file"
+    set +a
+  fi
+done
+
+if [[ -z "${GH_TOKEN:-}" && -z "${GITHUB_TOKEN:-}" ]]; then
+  echo "[auth] Warning: GH_TOKEN/GITHUB_TOKEN is not set; gh release create will rely on gh Keychain auth (which may fail in launchd)." >&2
+fi
+
 # Pre-run git sync: pull latest main if clean, on main, and online (never abort local/offline runs)
 sync_git_main() {
   if [[ "${SKIP_GIT_SYNC:-0}" == "1" ]]; then

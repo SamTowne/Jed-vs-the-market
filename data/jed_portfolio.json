@@ -1,6 +1,6 @@
 {
   "start_date": "2026-12-24",
-  "last_updated": "2026-12-27",
+  "last_updated": "2026-12-28",
   "last_trade_date": "2026-12-27",
   "total_contributed": 100000.0,
   "cash": 0.0,
@@ -243,6 +243,57 @@
       "today_summary": "Today: bought AMKR.",
       "jed_line": "Gonna need a bigger wrench to catch up to SPY\u2014AMKR\u2019s my last hope.",
       "research_note": "Rebalanced toward AMKR (37.3% 3Y upside) and COIN (36.3% 3Y upside) despite model weights, as autoresearch adjustments suggest model instability. Prioritized highest-margin opportunities with $2240."
+    },
+    {
+      "date": "2026-12-28",
+      "monthly_contribution": 2000.0,
+      "period_deposit": 0.0,
+      "total_contributed": 100000.0,
+      "cash": 0.0,
+      "cash_pct": 0.0,
+      "jed_value": 97800.59,
+      "jed_return_pct": -2.2,
+      "benchmarks": {
+        "SPY": {
+          "value": 100005.41,
+          "return_pct": 0.01,
+          "alpha_vs_jed_pct": -2.21,
+          "diff_dollars": -2204.82
+        },
+        "QQQ": {
+          "value": 99426.06,
+          "return_pct": -0.57,
+          "alpha_vs_jed_pct": -1.63,
+          "diff_dollars": -1625.47
+        },
+        "DIA": {
+          "value": 100342.09,
+          "return_pct": 0.34,
+          "alpha_vs_jed_pct": -2.54,
+          "diff_dollars": -2541.5
+        }
+      },
+      "model_checkpoint_sha": "503e1a676f03",
+      "model_val_score": 2.8591,
+      "model_target_weights": {
+        "SPY": 0.25
+      },
+      "actual_weights": {
+        "SNDK": 0.2162,
+        "SPY": 0.1533,
+        "GPK": 0.1034,
+        "MRVL": 0.0968,
+        "AVAV": 0.0907,
+        "COIN": 0.0834,
+        "VICR": 0.0808,
+        "SMTC": 0.0763,
+        "TER": 0.0761,
+        "AMKR": 0.023
+      },
+      "decision_source": "llm",
+      "today_summary": "Today: Jed did nothing.",
+      "jed_line": "No cash, no moves\u2014wrench in the bag today.",
+      "research_note": "Reviewed model's SPY 25% target weight and watchlist 3Y targets. No trades executed due to zero available cash; portfolio rebalancing requires selling existing positions, which is not justified without new capital."
     }
   ]
 }

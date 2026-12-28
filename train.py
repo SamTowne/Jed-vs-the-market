@@ -45,7 +45,7 @@ class ModelConfig:
     n_layers: int = 4
     mlp_mult: int = 1
     dropout: float = 0.15
-    softcap: float = 0.75
+    softcap: float = 1.0
 
     # Optimizer & schedule
     lr: float = 1.5e-3
@@ -60,8 +60,8 @@ class ModelConfig:
     final_lr_frac: float = 0.05
 
     # Loss & portfolio mapping
-    rank_loss_weight: float = 0.9
-    top_k: int = 16
+    rank_loss_weight: float = 1.0
+    top_k: int = 128
     max_single_weight: float = 0.25
     spy_core_floor: float = 0.15
 

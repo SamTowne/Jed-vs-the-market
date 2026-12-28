@@ -146,3 +146,51 @@ date	commit	status	score	excess_pct	beat_spy_pct	loc	strategy_name	hypothesis
 2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
 2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
 2026-12-26	f518d64	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-27	892c69b	keep	2.2288	1.142	60.9	336	StockAlphaNet+RankFocus	Increasing the rank loss weight to 0.9 emphasizes ranking precision, improving the model's ability to capture relative performance signals that drive excess returns.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-27	892c69b	discard	0.8267	1.045	47.8	336	StockAlphaNet+LRFocus	Adjusting the learning rate warmup and warmdown ratios to 0.3 and 0.2 respectively improves training dynamics by allowing more initial learning and faster convergence, enhancing ge
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-27	892c69b	discard	-2.0921	-0.784	47.8	336	StockAlphaNet+RegFocus	Reducing weight decay to 5e-3 enhances regularization, preventing overfitting while maintaining model capacity for better generalization on the validation split.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-27	892c69b	discard	1.2241	1.007	52.2	336	StockAlphaNet+ConcentrationFocus	Increasing the maximum single stock weight to 0.3 allows the model to allocate more capital to top-performing stocks, potentially improving excess returns while maintaining diversi
+2026-12-27	892c69b	discard	1.5279	0.441	60.9	336	StockAlphaNet+LRFocus	Adjusting the learning rate warmup and warmdown ratios to 0.3 and 0.1 respectively improves training dynamics by allowing more initial learning and faster convergence, enhancing ge
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-27	892c69b	discard	-1.8335	-0.562	39.1	336	StockAlphaNet+LRCooldown	Increasing the final learning rate fraction to 0.1 maintains higher LR during cooldown, improving convergence without overfitting.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-27	892c69b	discard	0.4513	0.326	52.2	336	StockAlphaNet+RankBalance	Reducing rank_loss_weight from 0.9 to 0.5 balances the loss terms, improving generalization while maintaining predictive signal.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-27	892c69b	discard	-2.0321	-0.51	34.8	336	StockAlphaNet-Lite	Reducing the number of residual layers from 4 to 3 simplifies the architecture while maintaining capacity, improving training efficiency and reducing overfitting risk.
+2026-12-27	892c69b	discard	0.4866	0.704	47.8	336	StockAlphaNet+MLPBoost	Increasing the mlp_mult from 1 to 2 boosts hidden layer capacity without significantly increasing parameters, improving pattern recognition while maintaining efficiency.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet+HuberTune	Increasing Huber loss beta from 0.05 to 0.1 reduces sensitivity to outliers while maintaining predictive signal, improving generalization without overfitting.
+2026-12-27	892c69b	discard	-0.8221	-0.17	43.5	336	StockAlphaNet+LRSmooth	Adjusting warmup_ratio and warmdown_ratio to 0.3 and 0.2 respectively creates a more gradual learning rate schedule, improving convergence and generalization without increasing mod
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet+HuberTune	Adjusting the Huber loss beta from 0.05 to 0.1 increases robustness to outliers while preserving predictive signal, improving generalization without overfitting.
+2026-12-27	892c69b	discard	0.8913	0.674	52.2	336	StockAlphaNet+BalancedLoss	Reducing the rank_loss_weight from 0.9 to 0.5 balances the Huber loss and rank correlation loss, improving generalization while maintaining predictive signal.
+2026-12-27	892c69b	discard	-0.986	0.101	39.1	336	StockAlphaNet-Lite+Wide	Reducing residual layers to 3 and doubling MLP width to 128 balances complexity and capacity, improving generalization without overfitting.
+2026-12-27	892c69b	discard	2.1852	0.663	65.2	336	StockAlphaNet+SoftcapBoost	Increasing the softcap from 0.75 to 1.0 allows the model to predict higher returns, potentially improving excess return over SPY through more aggressive portfolio weighting.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet+HuberTune	Adjusting the Huber loss beta from 0.05 to 0.1 increases robustness to outliers while preserving predictive signal, improving generalization without overfitting.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet+HuberTune	Adjusting the Huber loss beta from 0.05 to 0.1 increases robustness to outliers while preserving predictive signal, improving generalization without overfitting.
+2026-12-27	892c69b	discard	0.8005	0.583	52.2	336	StockAlphaNet+SoftcapBalance	Increasing the softcap to 1.0 allows the model to predict higher returns, while reducing the rank_loss_weight to 0.7 balances the Huber and rank correlation losses, improving gener
+2026-12-27	892c69b	discard	1.7781	0.793	65.2	336	StockAlphaNet+BalancedLoss	Reducing the rank_loss_weight from 0.9 to 0.7 balances the Huber loss and rank correlation loss, improving generalization while maintaining predictive signal.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet+HuberTune	Adjusting the Huber loss beta from 0.05 to 0.1 increases robustness to outliers while preserving predictive signal, improving generalization without overfitting.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-27	892c69b	discard	1.3564	0.269	60.9	336	StockAlphaNet+ExpandedTopK	Increasing the top_k from 16 to 32 allows the model to select more stocks, improving diversification and excess returns over SPY through broader market exposure.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet+HuberTune	Reducing the Huber loss beta from 0.05 to 0.02 enhances robustness to extreme outliers while preserving predictive signal, improving generalization without overfitting.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet+HuberTune	Adjusting the Huber loss beta from 0.05 to 0.1 increases robustness to outliers while preserving predictive signal, improving generalization without overfitting.
+2026-12-27	892c69b	discard	0.7389	-0.219	60.9	336	StockAlphaNet+LRRebalance	Extending the warmup phase and shortening the warmdown phase (warmup_ratio=0.3, warmdown_ratio=0.2) improves early learning stability and late-stage convergence, enhancing generali
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet+HuberTune	Adjusting the Huber loss beta from 0.05 to 0.1 increases robustness to outliers while preserving predictive signal, improving generalization without overfitting.
+2026-12-27	892c69b	discard	0.1607	0.378	47.8	336	StockAlphaNet+RankTune	Reducing the rank_loss_weight from 0.9 to 0.5 balances Huber loss and rank correlation, improving generalization without overfitting.
+2026-12-27	892c69b	discard	0.5898	0.807	47.8	336	StockAlphaNet+SoftcapTune	Increasing the softcap from 0.75 to 1.0 allows the model to predict higher return values, enhancing portfolio excess returns over SPY through unconstrained output range.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet+HuberTune	Reducing the Huber loss beta from 0.05 to 0.01 enhances robustness to extreme outliers while preserving predictive signal, improving generalization without overfitting.
+2026-12-27	892c69b	discard	1.8873	1.014	60.9	336	StockAlphaNet+RankFocus	Increasing the rank_loss_weight to 1.0 emphasizes rank correlation over Huber loss, improving the model's focus on relative stock performance which directly impacts excess returns 
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet+HuberTune	Adjusting the Huber loss beta from 0.05 to 0.1 increases robustness to outliers while preserving predictive signal, improving generalization without overfitting.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet+HuberTune	Reducing the Huber loss beta from 0.05 to 0.1 increases robustness to outliers while preserving predictive signal, improving generalization without overfitting.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2026-12-27	892c69b	discard	1.2735	0.653	56.5	336	StockAlphaNet+RankTune	Reducing the rank_loss_weight from 0.9 to 0.7 balances the Huber loss and rank correlation, improving generalization without overfitting.
+2026-12-27	892c69b	discard	-999.0	0.0	0.0	336	StockAlphaNet+HuberTune	Adjusting the Huber loss beta from 0.05 to 0.1 increases robustness to outliers while preserving predictive signal, improving generalization without overfitting.

@@ -236,9 +236,30 @@
   "triggerable": true,
   "customPriceAlertConfidence": "HIGH",
   "exchange": "NMS",
+  "shortName": "Marvell Technology, Inc.",
+  "longName": "Marvell Technology, Inc.",
+  "messageBoardId": "finmb_31158",
+  "exchangeTimezoneName": "America/New_York",
+  "exchangeTimezoneShortName": "EST",
+  "gmtOffSetMilliseconds": -18000000,
+  "market": "us_market",
+  "esgPopulated": false,
+  "marketState": "PREPRE",
   "hasPrePostMarketData": true,
   "firstTradeDateMilliseconds": 962371800000,
-  "postMarketChangePercent": -0.44829166,
+  "corporateActions": [
+    {
+      "header": "Dividend",
+      "message": "MRVL announced a cash dividend of $0.06 with an ex-date of Jan. 8, 2027",
+      "meta": {
+        "eventType": "DIVIDEND",
+        "dateEpochMs": 1799384400000,
+        "amount": "0.06"
+      }
+    }
+  ],
+  "postMarketTime": 1798149545,
+  "regularMarketTime": 1798135201,
   "postMarketPrice": 159.89,
   "postMarketChange": -0.7200012,
   "regularMarketChange": -3.9700012,
@@ -254,6 +275,13 @@
   "fiftyTwoWeekHighChangePercent": -0.513126,
   "fiftyTwoWeekChangePercent": 87.27845,
   "dividendDate": 1801094400,
+  "cryptoTradeable": false,
+  "postMarketChangePercent": -0.44829166,
+  "sourceInterval": 15,
+  "exchangeDataDelayedBy": 15,
+  "prevName": "Marvell Technology Group Ltd.",
+  "nameChangeDate": "2026-12-27",
+  "averageAnalystRating": "1.4 - Strong Buy",
   "earningsTimestamp": 1796158800,
   "earningsTimestampStart": 1804194000,
   "earningsTimestampEnd": 1804194000,
@@ -268,34 +296,6 @@
   "fiftyDayAverageChangePercent": -0.0650011,
   "twoHundredDayAverageChange": -36.22635,
   "twoHundredDayAverageChangePercent": -0.18404299,
-  "sourceInterval": 15,
-  "exchangeDataDelayedBy": 15,
-  "prevName": "Marvell Technology Group Ltd.",
-  "nameChangeDate": "2026-12-26",
-  "averageAnalystRating": "1.4 - Strong Buy",
-  "cryptoTradeable": false,
-  "marketState": "CLOSED",
-  "shortName": "Marvell Technology, Inc.",
-  "longName": "Marvell Technology, Inc.",
-  "corporateActions": [
-    {
-      "header": "Dividend",
-      "message": "MRVL announced a cash dividend of $0.06 with an ex-date of Jan. 8, 2027",
-      "meta": {
-        "eventType": "DIVIDEND",
-        "dateEpochMs": 1799384400000,
-        "amount": "0.06"
-      }
-    }
-  ],
-  "postMarketTime": 1798149545,
-  "regularMarketTime": 1798135201,
-  "messageBoardId": "finmb_31158",
-  "exchangeTimezoneName": "America/New_York",
-  "exchangeTimezoneShortName": "EST",
-  "gmtOffSetMilliseconds": -18000000,
-  "market": "us_market",
-  "esgPopulated": false,
   "displayName": "Marvell",
   "isCMEFuture": false,
   "trailingPegRatio": null

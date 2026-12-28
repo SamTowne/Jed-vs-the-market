@@ -1,7 +1,7 @@
 # ⚡ JED vs. THE MARKET · Day 4
 
 > 🔧 **Jed $98,807** · SPY $100,207 · **SPY +$1,400**
-> Today: Jed did nothing. *"Keeping my wrench in the bag, let the market run."*
+> Today: bought AMKR. *"Gonna need a bigger wrench to catch up to SPY—AMKR’s my last hope."*
 > ⬜🟥🟥🟥 **3 days behind SPY** *(one square per day: beat SPY or not)*
 
 **Live Scoreboard:** https://samtowne.github.io/Jed-vs-the-market/ · [How It Works](HOW_IT_WORKS.md) · **Updated:** `2026-12-27`
@@ -9,8 +9,9 @@
 <details>
 <summary>Tap for today's research log &amp; analyst reasoning</summary>
 
-- **Research Log (2026-12-27):** Reviewed 23 tickers on 2026-12-27 (top 3Y model upside is KTOS (+39.6% to $46.90 from $33.60)). Held steady with $2,240.00 in cash.
-- **Autoresearch (2026-12-26):** 48 experiments — 5 kept (updated `model.pt` weights); OOS val_score `-1.0662 → +3.5519`.
+- **Research Log (2026-12-27):** Rebalanced toward AMKR (37.3% 3Y upside) and COIN (36.3% 3Y upside) despite model weights, as autoresearch adjustments suggest model instability. Prioritized highest-margin opportunities with $2240.
+- **Autoresearch (2026-12-27):** 48 experiments — 1 kept (updated `model.pt` weights); OOS val_score `-1.5051 → +2.2288`.
+- **BUY AMKR** ($2,240 @ $30.58) — 37.3% 3Y upside to $41.98 with 11.06x Fwd P/E, highest margin of safety in watchlist
 
 </details>
 
@@ -26,7 +27,8 @@
 | **VICR** | $8,015 | -$115 |
 | **SMTC** | $7,670 | -$190 |
 | **TER** | $7,345 | -$135 |
-| **Cash** | $2,240 | 2% cash |
+| **AMKR** | $2,240 | +$0 |
+| **Cash** | $0 | 0% cash |
 | **Total** | **$98,807** | **-$1,193** |
 
 > [!NOTE]

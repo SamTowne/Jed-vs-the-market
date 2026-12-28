@@ -1,9 +1,9 @@
 {
   "start_date": "2026-12-24",
   "last_updated": "2026-12-27",
-  "last_trade_date": "2026-12-24",
+  "last_trade_date": "2026-12-27",
   "total_contributed": 100000.0,
-  "cash": 2240.0,
+  "cash": 0.0,
   "holdings": {
     "SNDK": {
       "shares": 242.747638,
@@ -40,6 +40,10 @@
     "TER": {
       "shares": 33.334819,
       "avg_cost": 224.39
+    },
+    "AMKR": {
+      "shares": 73.250491,
+      "avg_cost": 30.58
     }
   },
   "shadow_indexes": {
@@ -178,8 +182,8 @@
       "monthly_contribution": 2000.0,
       "period_deposit": 0.0,
       "total_contributed": 100000.0,
-      "cash": 2240.0,
-      "cash_pct": 2.3,
+      "cash": 0.0,
+      "cash_pct": 0.0,
       "jed_value": 98807.13,
       "jed_return_pct": -1.19,
       "benchmarks": {
@@ -202,25 +206,25 @@
           "diff_dollars": -1544.93
         }
       },
-      "model_checkpoint_sha": "f8557efebc9e",
-      "model_val_score": 3.5519,
+      "model_checkpoint_sha": "ce5db606abf1",
+      "model_val_score": 2.2288,
       "model_target_weights": {
-        "GPK": 0.0951,
-        "CSGP": 0.0685,
-        "ORCL": 0.0669,
-        "CDW": 0.0614,
-        "AVAV": 0.0597,
-        "RRC": 0.0509,
-        "IPGP": 0.0484,
-        "CIEN": 0.0482,
-        "AEIS": 0.0482,
-        "NVDA": 0.0478,
-        "ADI": 0.0447,
-        "JBL": 0.044,
-        "KTOS": 0.0437,
-        "FN": 0.0433,
-        "DLTR": 0.0405,
-        "TTMI": 0.0388,
+        "TREX": 0.0904,
+        "GPK": 0.0649,
+        "BWXT": 0.0611,
+        "NVDA": 0.06,
+        "SNDK": 0.0598,
+        "IT": 0.0595,
+        "RRC": 0.0563,
+        "DLTR": 0.0562,
+        "VICR": 0.0487,
+        "JLL": 0.0469,
+        "FORM": 0.0437,
+        "LRCX": 0.0431,
+        "ONTO": 0.0406,
+        "AMKR": 0.0405,
+        "CLF": 0.0396,
+        "NTAP": 0.0388,
         "SPY": 0.15
       },
       "actual_weights": {
@@ -233,13 +237,12 @@
         "VICR": 0.0811,
         "SMTC": 0.0776,
         "TER": 0.0743,
-        "CASH": 0.0227
+        "AMKR": 0.0227
       },
-      "decision_source": "fallback_hold",
-      "llm_error": "TimeoutError: timed out",
-      "today_summary": "Today: Jed did nothing.",
-      "jed_line": "Keeping my wrench in the bag, let the market run.",
-      "research_note": "Reviewed 23 tickers on 2026-12-27 (top 3Y model upside is KTOS (+39.6% to $46.90 from $33.60)). Held steady with $2,240.00 in cash."
+      "decision_source": "llm",
+      "today_summary": "Today: bought AMKR.",
+      "jed_line": "Gonna need a bigger wrench to catch up to SPY\u2014AMKR\u2019s my last hope.",
+      "research_note": "Rebalanced toward AMKR (37.3% 3Y upside) and COIN (36.3% 3Y upside) despite model weights, as autoresearch adjustments suggest model instability. Prioritized highest-margin opportunities with $2240."
     }
   ]
 }

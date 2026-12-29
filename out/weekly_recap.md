@@ -1,9 +1,9 @@
-# ⚡ Jed Weekly Recap · Day 5 (2026-12-28)
+# ⚡ Jed Weekly Recap · Day 6 (2026-12-29)
 
-> 🔧 **Jed $97,801** · SPY $100,005 · **SPY +$2,205**
-> ⬜🟥🟥🟥🟥 **4 days behind SPY** (0W–4L this week)
+> 🔧 **Jed $98,205** · SPY $99,984 · **SPY +$1,779**
+> ⬜🟥🟥🟥🟥🟥 **5 days behind SPY** (0W–5L this week)
 
-- **7-Day Swing vs. SPY:** -$2,205
+- **7-Day Swing vs. SPY:** -$1,779
 - **Cash:** $0 (0.0% of portfolio)
 
 ## Trades This Week

@@ -43,7 +43,7 @@ class ModelConfig:
     n_features: int = NUM_FEATURES
     d_model: int = 64
     n_layers: int = 4
-    mlp_mult: int = 1
+    mlp_mult: int = 2
     dropout: float = 0.15
     softcap: float = 1.0
 
@@ -60,7 +60,7 @@ class ModelConfig:
     final_lr_frac: float = 0.05
 
     # Loss & portfolio mapping
-    rank_loss_weight: float = 1.0
+    rank_loss_weight: float = 4.0
     top_k: int = 128
     max_single_weight: float = 0.25
     spy_core_floor: float = 0.15

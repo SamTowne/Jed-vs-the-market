@@ -302,51 +302,49 @@
       "total_contributed": 100000.0,
       "cash": 0.0,
       "cash_pct": 0.0,
-      "jed_value": 98205.02,
-      "jed_return_pct": -1.79,
+      "jed_value": 96698.01,
+      "jed_return_pct": -3.3,
       "benchmarks": {
         "SPY": {
-          "value": 99983.75,
-          "return_pct": -0.02,
-          "alpha_vs_jed_pct": -1.77,
-          "diff_dollars": -1778.73
+          "value": 99671.04,
+          "return_pct": -0.33,
+          "alpha_vs_jed_pct": -2.97,
+          "diff_dollars": -2973.03
         },
         "QQQ": {
-          "value": 99492.77,
-          "return_pct": -0.51,
-          "alpha_vs_jed_pct": -1.28,
-          "diff_dollars": -1287.75
+          "value": 98913.7,
+          "return_pct": -1.09,
+          "alpha_vs_jed_pct": -2.21,
+          "diff_dollars": -2215.69
         },
         "DIA": {
-          "value": 100262.55,
-          "return_pct": 0.26,
-          "alpha_vs_jed_pct": -2.05,
-          "diff_dollars": -2057.53
+          "value": 100206.86,
+          "return_pct": 0.21,
+          "alpha_vs_jed_pct": -3.51,
+          "diff_dollars": -3508.85
         }
       },
-      "model_checkpoint_sha": "aed446e12d4e",
-      "model_val_score": 2.2059,
+      "model_checkpoint_sha": "0ebda83c7bb3",
+      "model_val_score": 1.9357,
       "model_target_weights": {
-        "HIMS": 0.0259,
-        "AMKR": 0.0206,
         "SPY": 0.25
       },
       "actual_weights": {
-        "SNDK": 0.2168,
-        "SPY": 0.1527,
-        "GPK": 0.1021,
-        "MRVL": 0.0978,
-        "AVAV": 0.0894,
-        "COIN": 0.0833,
-        "VICR": 0.081,
-        "SMTC": 0.0763,
-        "TER": 0.0774,
-        "AMKR": 0.0232
+        "SNDK": 0.2172,
+        "SPY": 0.1546,
+        "GPK": 0.1036,
+        "MRVL": 0.0979,
+        "AVAV": 0.0891,
+        "COIN": 0.0831,
+        "VICR": 0.0799,
+        "SMTC": 0.0757,
+        "TER": 0.0759,
+        "AMKR": 0.0229
       },
       "decision_source": "llm",
       "today_summary": "Today: Jed did nothing.",
-      "jed_line": "Leaving the wrench in the bag today\u2014no need to chase the market.",
-      "research_note": "Reviewed model target weights for HIMS, AMKR, and SPY alongside watchlist valuations. No available cash to execute new positions, so no trades today."
+      "jed_line": "Left the wrench in the bag, let the market take the lead.",
+      "research_note": "Autoresearch errors invalidated the model's target weights; SPY's 25% allocation is not adopted. Focus remains on watchlist opportunities with >20% 3Y upside, but zero available cash limits action."
     }
   ]
 }

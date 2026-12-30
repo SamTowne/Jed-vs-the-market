@@ -60,7 +60,7 @@ class ModelConfig:
     final_lr_frac: float = 0.05
 
     # Loss & portfolio mapping
-    rank_loss_weight: float = 4.0
+    rank_loss_weight: float = 4.5
     top_k: int = 128
     max_single_weight: float = 0.25
     spy_core_floor: float = 0.15

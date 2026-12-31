@@ -43,7 +43,7 @@ class ModelConfig:
     n_features: int = NUM_FEATURES
     d_model: int = 64
     n_layers: int = 4
-    mlp_mult: int = 2
+    mlp_mult: int = 4
     dropout: float = 0.15
     softcap: float = 1.0
 
@@ -60,7 +60,7 @@ class ModelConfig:
     final_lr_frac: float = 0.05
 
     # Loss & portfolio mapping
-    rank_loss_weight: float = 4.5
+    rank_loss_weight: float = 2.0
     top_k: int = 128
     max_single_weight: float = 0.25
     spy_core_floor: float = 0.15
@@ -126,7 +126,7 @@ class StockAlphaNet(nn.Module):
 # ---------------------------------------------------------------------------
 
 def compute_loss(preds: torch.Tensor, targets: torch.Tensor, rank_weight: float = 0.25) -> torch.Tensor:
-    huber = F.smooth_l1_loss(preds, targets, beta=0.05)
+    huber = F.smooth_l1_loss(preds, targets, beta=0.15)
     if preds.numel() < 4 or rank_weight <= 0.0:
         return huber
     # Cross-sectional cosine correlation loss (rewards ranking winners above losers)

@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-30",
   "summary": {
-    "total_predictions": 232,
+    "total_predictions": 272,
     "matured_count": 0,
-    "in_flight_count": 232,
+    "in_flight_count": 272,
     "matured_mae_pct": null,
     "matured_range_hit_pct": null
   },
@@ -22,12 +22,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 95.09,
-      "actual_price": 86.52,
-      "error_pct": -9.01,
-      "abs_error_pct": 9.01,
+      "actual_price": 85.55,
+      "error_pct": -10.03,
+      "abs_error_pct": 10.03,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 85
+      "days_remaining": 84
     },
     {
       "prediction_date": "2026-12-24",
@@ -42,12 +42,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 99.58,
-      "actual_price": 86.52,
-      "error_pct": -13.12,
-      "abs_error_pct": 13.12,
+      "actual_price": 85.55,
+      "error_pct": -14.09,
+      "abs_error_pct": 14.09,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 175
+      "days_remaining": 174
     },
     {
       "prediction_date": "2026-12-24",
@@ -62,12 +62,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 108.85,
-      "actual_price": 86.52,
-      "error_pct": -20.51,
-      "abs_error_pct": 20.51,
+      "actual_price": 85.55,
+      "error_pct": -21.41,
+      "abs_error_pct": 21.41,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 360
+      "days_remaining": 359
     },
     {
       "prediction_date": "2026-12-24",
@@ -82,12 +82,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 120.73,
-      "actual_price": 86.52,
-      "error_pct": -28.34,
-      "abs_error_pct": 28.34,
+      "actual_price": 85.55,
+      "error_pct": -29.14,
+      "abs_error_pct": 29.14,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1090
+      "days_remaining": 1089
     },
     {
       "prediction_date": "2026-12-24",
@@ -102,12 +102,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 10.68,
-      "actual_price": 10.55,
-      "error_pct": -1.22,
-      "abs_error_pct": 1.22,
+      "actual_price": 10.56,
+      "error_pct": -1.12,
+      "abs_error_pct": 1.12,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 85
+      "days_remaining": 84
     },
     {
       "prediction_date": "2026-12-24",
@@ -122,12 +122,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 10.84,
-      "actual_price": 10.55,
-      "error_pct": -2.68,
-      "abs_error_pct": 2.68,
+      "actual_price": 10.56,
+      "error_pct": -2.58,
+      "abs_error_pct": 2.58,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 175
+      "days_remaining": 174
     },
     {
       "prediction_date": "2026-12-24",
@@ -142,12 +142,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 11.19,
-      "actual_price": 10.55,
-      "error_pct": -5.72,
-      "abs_error_pct": 5.72,
+      "actual_price": 10.56,
+      "error_pct": -5.63,
+      "abs_error_pct": 5.63,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 360
+      "days_remaining": 359
     },
     {
       "prediction_date": "2026-12-24",
@@ -162,12 +162,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 12.56,
-      "actual_price": 10.55,
-      "error_pct": -16.0,
-      "abs_error_pct": 16.0,
+      "actual_price": 10.56,
+      "error_pct": -15.92,
+      "abs_error_pct": 15.92,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1090
+      "days_remaining": 1089
     },
     {
       "prediction_date": "2026-12-24",
@@ -182,12 +182,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 166.07,
-      "actual_price": 159.62,
-      "error_pct": -3.88,
-      "abs_error_pct": 3.88,
+      "actual_price": 157.96,
+      "error_pct": -4.88,
+      "abs_error_pct": 4.88,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 85
+      "days_remaining": 84
     },
     {
       "prediction_date": "2026-12-24",
@@ -202,12 +202,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 169.08,
-      "actual_price": 159.62,
-      "error_pct": -5.59,
-      "abs_error_pct": 5.59,
+      "actual_price": 157.96,
+      "error_pct": -6.58,
+      "abs_error_pct": 6.58,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 175
+      "days_remaining": 174
     },
     {
       "prediction_date": "2026-12-24",
@@ -222,12 +222,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 175.38,
-      "actual_price": 159.62,
-      "error_pct": -8.99,
-      "abs_error_pct": 8.99,
+      "actual_price": 157.96,
+      "error_pct": -9.93,
+      "abs_error_pct": 9.93,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 360
+      "days_remaining": 359
     },
     {
       "prediction_date": "2026-12-24",
@@ -242,12 +242,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 196.75,
-      "actual_price": 159.62,
-      "error_pct": -18.87,
-      "abs_error_pct": 18.87,
+      "actual_price": 157.96,
+      "error_pct": -19.72,
+      "abs_error_pct": 19.72,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1090
+      "days_remaining": 1089
     },
     {
       "prediction_date": "2026-12-24",
@@ -262,12 +262,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 141.73,
-      "actual_price": 128.23,
-      "error_pct": -9.53,
-      "abs_error_pct": 9.53,
+      "actual_price": 128.67,
+      "error_pct": -9.21,
+      "abs_error_pct": 9.21,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 85
+      "days_remaining": 84
     },
     {
       "prediction_date": "2026-12-24",
@@ -282,12 +282,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 146.49,
-      "actual_price": 128.23,
-      "error_pct": -12.47,
-      "abs_error_pct": 12.47,
+      "actual_price": 128.67,
+      "error_pct": -12.16,
+      "abs_error_pct": 12.16,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 175
+      "days_remaining": 174
     },
     {
       "prediction_date": "2026-12-24",
@@ -302,12 +302,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 156.36,
-      "actual_price": 128.23,
-      "error_pct": -17.99,
-      "abs_error_pct": 17.99,
+      "actual_price": 128.67,
+      "error_pct": -17.71,
+      "abs_error_pct": 17.71,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 360
+      "days_remaining": 359
     },
     {
       "prediction_date": "2026-12-24",
@@ -322,12 +322,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 174.31,
-      "actual_price": 128.23,
-      "error_pct": -26.44,
-      "abs_error_pct": 26.44,
+      "actual_price": 128.67,
+      "error_pct": -26.18,
+      "abs_error_pct": 26.18,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1090
+      "days_remaining": 1089
     },
     {
       "prediction_date": "2026-12-24",
@@ -342,12 +342,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 106.9,
-      "actual_price": 96.4,
-      "error_pct": -9.82,
-      "abs_error_pct": 9.82,
+      "actual_price": 93.3,
+      "error_pct": -12.72,
+      "abs_error_pct": 12.72,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 85
+      "days_remaining": 84
     },
     {
       "prediction_date": "2026-12-24",
@@ -362,12 +362,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 112.74,
-      "actual_price": 96.4,
-      "error_pct": -14.49,
-      "abs_error_pct": 14.49,
+      "actual_price": 93.3,
+      "error_pct": -17.24,
+      "abs_error_pct": 17.24,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 175
+      "days_remaining": 174
     },
     {
       "prediction_date": "2026-12-24",
@@ -382,12 +382,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 124.79,
-      "actual_price": 96.4,
-      "error_pct": -22.75,
-      "abs_error_pct": 22.75,
+      "actual_price": 93.3,
+      "error_pct": -25.23,
+      "abs_error_pct": 25.23,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 360
+      "days_remaining": 359
     },
     {
       "prediction_date": "2026-12-24",
@@ -402,12 +402,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 138.04,
-      "actual_price": 96.4,
-      "error_pct": -30.17,
-      "abs_error_pct": 30.17,
+      "actual_price": 93.3,
+      "error_pct": -32.41,
+      "abs_error_pct": 32.41,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1090
+      "days_remaining": 1089
     },
     {
       "prediction_date": "2026-12-24",
@@ -422,12 +422,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 139.08,
-      "actual_price": 125.81,
-      "error_pct": -9.54,
-      "abs_error_pct": 9.54,
+      "actual_price": 123.23,
+      "error_pct": -11.4,
+      "abs_error_pct": 11.4,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 85
+      "days_remaining": 84
     },
     {
       "prediction_date": "2026-12-24",
@@ -442,12 +442,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 145.76,
-      "actual_price": 125.81,
-      "error_pct": -13.69,
-      "abs_error_pct": 13.69,
+      "actual_price": 123.23,
+      "error_pct": -15.46,
+      "abs_error_pct": 15.46,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 175
+      "days_remaining": 174
     },
     {
       "prediction_date": "2026-12-24",
@@ -462,12 +462,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 159.56,
-      "actual_price": 125.81,
-      "error_pct": -21.15,
-      "abs_error_pct": 21.15,
+      "actual_price": 123.23,
+      "error_pct": -22.77,
+      "abs_error_pct": 22.77,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 360
+      "days_remaining": 359
     },
     {
       "prediction_date": "2026-12-24",
@@ -482,12 +482,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 176.91,
-      "actual_price": 125.81,
-      "error_pct": -28.88,
-      "abs_error_pct": 28.88,
+      "actual_price": 123.23,
+      "error_pct": -30.34,
+      "abs_error_pct": 30.34,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1090
+      "days_remaining": 1089
     },
     {
       "prediction_date": "2026-12-24",
@@ -502,12 +502,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 116.85,
-      "actual_price": 107.05,
-      "error_pct": -8.39,
-      "abs_error_pct": 8.39,
+      "actual_price": 106.79,
+      "error_pct": -8.61,
+      "abs_error_pct": 8.61,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 85
+      "days_remaining": 84
     },
     {
       "prediction_date": "2026-12-24",
@@ -522,12 +522,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 118.84,
-      "actual_price": 107.05,
-      "error_pct": -9.92,
-      "abs_error_pct": 9.92,
+      "actual_price": 106.79,
+      "error_pct": -10.14,
+      "abs_error_pct": 10.14,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 175
+      "days_remaining": 174
     },
     {
       "prediction_date": "2026-12-24",
@@ -542,12 +542,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 123.01,
-      "actual_price": 107.05,
-      "error_pct": -12.97,
-      "abs_error_pct": 12.97,
+      "actual_price": 106.79,
+      "error_pct": -13.19,
+      "abs_error_pct": 13.19,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 360
+      "days_remaining": 359
     },
     {
       "prediction_date": "2026-12-24",
@@ -562,12 +562,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 138.06,
-      "actual_price": 107.05,
-      "error_pct": -22.46,
-      "abs_error_pct": 22.46,
+      "actual_price": 106.79,
+      "error_pct": -22.65,
+      "abs_error_pct": 22.65,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1090
+      "days_remaining": 1089
     },
     {
       "prediction_date": "2026-12-24",
@@ -582,12 +582,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 233.79,
-      "actual_price": 220.31,
-      "error_pct": -5.77,
-      "abs_error_pct": 5.77,
-      "in_range": true,
+      "actual_price": 217.18,
+      "error_pct": -7.1,
+      "abs_error_pct": 7.1,
+      "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 85
+      "days_remaining": 84
     },
     {
       "prediction_date": "2026-12-24",
@@ -602,12 +602,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 243.25,
-      "actual_price": 220.31,
-      "error_pct": -9.43,
-      "abs_error_pct": 9.43,
+      "actual_price": 217.18,
+      "error_pct": -10.72,
+      "abs_error_pct": 10.72,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 175
+      "days_remaining": 174
     },
     {
       "prediction_date": "2026-12-24",
@@ -622,12 +622,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 262.83,
-      "actual_price": 220.31,
-      "error_pct": -16.18,
-      "abs_error_pct": 16.18,
+      "actual_price": 217.18,
+      "error_pct": -17.37,
+      "abs_error_pct": 17.37,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 360
+      "days_remaining": 359
     },
     {
       "prediction_date": "2026-12-24",
@@ -642,12 +642,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 292.22,
-      "actual_price": 220.31,
-      "error_pct": -24.61,
-      "abs_error_pct": 24.61,
+      "actual_price": 217.18,
+      "error_pct": -25.68,
+      "abs_error_pct": 25.68,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1090
+      "days_remaining": 1089
     },
     {
       "prediction_date": "2026-12-24",
@@ -662,12 +662,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 748.24,
-      "actual_price": 736.27,
-      "error_pct": -1.6,
-      "abs_error_pct": 1.6,
+      "actual_price": 729.61,
+      "error_pct": -2.49,
+      "abs_error_pct": 2.49,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 85
+      "days_remaining": 84
     },
     {
       "prediction_date": "2026-12-24",
@@ -682,12 +682,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 758.05,
-      "actual_price": 736.27,
-      "error_pct": -2.87,
-      "abs_error_pct": 2.87,
+      "actual_price": 729.61,
+      "error_pct": -3.75,
+      "abs_error_pct": 3.75,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 175
+      "days_remaining": 174
     },
     {
       "prediction_date": "2026-12-24",
@@ -702,12 +702,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 778.72,
-      "actual_price": 736.27,
-      "error_pct": -5.45,
-      "abs_error_pct": 5.45,
+      "actual_price": 729.61,
+      "error_pct": -6.31,
+      "abs_error_pct": 6.31,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 360
+      "days_remaining": 359
     },
     {
       "prediction_date": "2026-12-24",
@@ -722,12 +722,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 875.49,
-      "actual_price": 736.27,
-      "error_pct": -15.9,
-      "abs_error_pct": 15.9,
+      "actual_price": 729.61,
+      "error_pct": -16.66,
+      "abs_error_pct": 16.66,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1090
+      "days_remaining": 1089
     },
     {
       "prediction_date": "2026-12-25",
@@ -742,12 +742,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 32.39,
-      "actual_price": 30.23,
-      "error_pct": -6.65,
-      "abs_error_pct": 6.65,
+      "actual_price": 29.83,
+      "error_pct": -7.9,
+      "abs_error_pct": 7.9,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 86
+      "days_remaining": 85
     },
     {
       "prediction_date": "2026-12-25",
@@ -762,12 +762,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 34.21,
-      "actual_price": 30.23,
-      "error_pct": -11.62,
-      "abs_error_pct": 11.62,
+      "actual_price": 29.83,
+      "error_pct": -12.8,
+      "abs_error_pct": 12.8,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 176
+      "days_remaining": 175
     },
     {
       "prediction_date": "2026-12-25",
@@ -782,12 +782,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 37.97,
-      "actual_price": 30.23,
-      "error_pct": -20.37,
-      "abs_error_pct": 20.37,
+      "actual_price": 29.83,
+      "error_pct": -21.44,
+      "abs_error_pct": 21.44,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 361
+      "days_remaining": 360
     },
     {
       "prediction_date": "2026-12-25",
@@ -802,12 +802,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 41.98,
-      "actual_price": 30.23,
-      "error_pct": -27.98,
-      "abs_error_pct": 27.98,
+      "actual_price": 29.83,
+      "error_pct": -28.94,
+      "abs_error_pct": 28.94,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1091
+      "days_remaining": 1090
     },
     {
       "prediction_date": "2026-12-25",
@@ -822,12 +822,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 92.07,
-      "actual_price": 86.52,
-      "error_pct": -6.03,
-      "abs_error_pct": 6.03,
+      "actual_price": 85.55,
+      "error_pct": -7.08,
+      "abs_error_pct": 7.08,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 86
+      "days_remaining": 85
     },
     {
       "prediction_date": "2026-12-25",
@@ -842,12 +842,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 96.7,
-      "actual_price": 86.52,
-      "error_pct": -10.53,
-      "abs_error_pct": 10.53,
+      "actual_price": 85.55,
+      "error_pct": -11.53,
+      "abs_error_pct": 11.53,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 176
+      "days_remaining": 175
     },
     {
       "prediction_date": "2026-12-25",
@@ -862,12 +862,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 106.28,
-      "actual_price": 86.52,
-      "error_pct": -18.59,
-      "abs_error_pct": 18.59,
+      "actual_price": 85.55,
+      "error_pct": -19.51,
+      "abs_error_pct": 19.51,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 361
+      "days_remaining": 360
     },
     {
       "prediction_date": "2026-12-25",
@@ -882,12 +882,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 117.74,
-      "actual_price": 86.52,
-      "error_pct": -26.52,
-      "abs_error_pct": 26.52,
+      "actual_price": 85.55,
+      "error_pct": -27.34,
+      "abs_error_pct": 27.34,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1091
+      "days_remaining": 1090
     },
     {
       "prediction_date": "2026-12-25",
@@ -902,12 +902,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 749.81,
-      "actual_price": 736.27,
-      "error_pct": -1.81,
-      "abs_error_pct": 1.81,
+      "actual_price": 729.61,
+      "error_pct": -2.69,
+      "abs_error_pct": 2.69,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 86
+      "days_remaining": 85
     },
     {
       "prediction_date": "2026-12-25",
@@ -922,12 +922,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 759.55,
-      "actual_price": 736.27,
-      "error_pct": -3.06,
-      "abs_error_pct": 3.06,
+      "actual_price": 729.61,
+      "error_pct": -3.94,
+      "abs_error_pct": 3.94,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 176
+      "days_remaining": 175
     },
     {
       "prediction_date": "2026-12-25",
@@ -942,12 +942,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 780.07,
-      "actual_price": 736.27,
-      "error_pct": -5.61,
-      "abs_error_pct": 5.61,
+      "actual_price": 729.61,
+      "error_pct": -6.47,
+      "abs_error_pct": 6.47,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 361
+      "days_remaining": 360
     },
     {
       "prediction_date": "2026-12-25",
@@ -962,12 +962,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 877.05,
-      "actual_price": 736.27,
-      "error_pct": -16.05,
-      "abs_error_pct": 16.05,
+      "actual_price": 729.61,
+      "error_pct": -16.81,
+      "abs_error_pct": 16.81,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1091
+      "days_remaining": 1090
     },
     {
       "prediction_date": "2026-12-25",
@@ -982,12 +982,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 10.86,
-      "actual_price": 10.55,
-      "error_pct": -2.85,
-      "abs_error_pct": 2.85,
+      "actual_price": 10.56,
+      "error_pct": -2.76,
+      "abs_error_pct": 2.76,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 86
+      "days_remaining": 85
     },
     {
       "prediction_date": "2026-12-25",
@@ -1002,12 +1002,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 11.02,
-      "actual_price": 10.55,
-      "error_pct": -4.26,
-      "abs_error_pct": 4.26,
+      "actual_price": 10.56,
+      "error_pct": -4.17,
+      "abs_error_pct": 4.17,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 176
+      "days_remaining": 175
     },
     {
       "prediction_date": "2026-12-25",
@@ -1022,12 +1022,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 11.34,
-      "actual_price": 10.55,
-      "error_pct": -6.97,
-      "abs_error_pct": 6.97,
+      "actual_price": 10.56,
+      "error_pct": -6.88,
+      "abs_error_pct": 6.88,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 361
+      "days_remaining": 360
     },
     {
       "prediction_date": "2026-12-25",
@@ -1042,12 +1042,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 12.75,
-      "actual_price": 10.55,
-      "error_pct": -17.25,
-      "abs_error_pct": 17.25,
+      "actual_price": 10.56,
+      "error_pct": -17.18,
+      "abs_error_pct": 17.18,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1091
+      "days_remaining": 1090
     },
     {
       "prediction_date": "2026-12-25",
@@ -1062,12 +1062,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 163.7,
-      "actual_price": 159.62,
-      "error_pct": -2.49,
-      "abs_error_pct": 2.49,
+      "actual_price": 157.96,
+      "error_pct": -3.51,
+      "abs_error_pct": 3.51,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 86
+      "days_remaining": 85
     },
     {
       "prediction_date": "2026-12-25",
@@ -1082,12 +1082,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 166.83,
-      "actual_price": 159.62,
-      "error_pct": -4.32,
-      "abs_error_pct": 4.32,
+      "actual_price": 157.96,
+      "error_pct": -5.32,
+      "abs_error_pct": 5.32,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 176
+      "days_remaining": 175
     },
     {
       "prediction_date": "2026-12-25",
@@ -1102,12 +1102,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 173.37,
-      "actual_price": 159.62,
-      "error_pct": -7.93,
-      "abs_error_pct": 7.93,
+      "actual_price": 157.96,
+      "error_pct": -8.89,
+      "abs_error_pct": 8.89,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 361
+      "days_remaining": 360
     },
     {
       "prediction_date": "2026-12-25",
@@ -1122,12 +1122,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 194.41,
-      "actual_price": 159.62,
-      "error_pct": -17.9,
-      "abs_error_pct": 17.9,
+      "actual_price": 157.96,
+      "error_pct": -18.75,
+      "abs_error_pct": 18.75,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1091
+      "days_remaining": 1090
     },
     {
       "prediction_date": "2026-12-25",
@@ -1142,12 +1142,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 140.19,
-      "actual_price": 128.23,
-      "error_pct": -8.53,
-      "abs_error_pct": 8.53,
+      "actual_price": 128.67,
+      "error_pct": -8.22,
+      "abs_error_pct": 8.22,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 86
+      "days_remaining": 85
     },
     {
       "prediction_date": "2026-12-25",
@@ -1162,12 +1162,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 145.03,
-      "actual_price": 128.23,
-      "error_pct": -11.58,
-      "abs_error_pct": 11.58,
+      "actual_price": 128.67,
+      "error_pct": -11.28,
+      "abs_error_pct": 11.28,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 176
+      "days_remaining": 175
     },
     {
       "prediction_date": "2026-12-25",
@@ -1182,12 +1182,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 155.05,
-      "actual_price": 128.23,
-      "error_pct": -17.3,
-      "abs_error_pct": 17.3,
+      "actual_price": 128.67,
+      "error_pct": -17.01,
+      "abs_error_pct": 17.01,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 361
+      "days_remaining": 360
     },
     {
       "prediction_date": "2026-12-25",
@@ -1202,12 +1202,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 172.79,
-      "actual_price": 128.23,
-      "error_pct": -25.79,
-      "abs_error_pct": 25.79,
+      "actual_price": 128.67,
+      "error_pct": -25.53,
+      "abs_error_pct": 25.53,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1091
+      "days_remaining": 1090
     },
     {
       "prediction_date": "2026-12-25",
@@ -1222,12 +1222,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 107.5,
-      "actual_price": 96.4,
-      "error_pct": -10.33,
-      "abs_error_pct": 10.33,
+      "actual_price": 93.3,
+      "error_pct": -13.21,
+      "abs_error_pct": 13.21,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 86
+      "days_remaining": 85
     },
     {
       "prediction_date": "2026-12-25",
@@ -1242,12 +1242,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 113.31,
-      "actual_price": 96.4,
-      "error_pct": -14.92,
-      "abs_error_pct": 14.92,
+      "actual_price": 93.3,
+      "error_pct": -17.66,
+      "abs_error_pct": 17.66,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 176
+      "days_remaining": 175
     },
     {
       "prediction_date": "2026-12-25",
@@ -1262,12 +1262,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 125.31,
-      "actual_price": 96.4,
-      "error_pct": -23.07,
-      "abs_error_pct": 23.07,
+      "actual_price": 93.3,
+      "error_pct": -25.54,
+      "abs_error_pct": 25.54,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 361
+      "days_remaining": 360
     },
     {
       "prediction_date": "2026-12-25",
@@ -1282,12 +1282,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 138.63,
-      "actual_price": 96.4,
-      "error_pct": -30.46,
-      "abs_error_pct": 30.46,
+      "actual_price": 93.3,
+      "error_pct": -32.7,
+      "abs_error_pct": 32.7,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1091
+      "days_remaining": 1090
     },
     {
       "prediction_date": "2026-12-25",
@@ -1302,12 +1302,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 137.3,
-      "actual_price": 125.81,
-      "error_pct": -8.37,
-      "abs_error_pct": 8.37,
+      "actual_price": 123.23,
+      "error_pct": -10.25,
+      "abs_error_pct": 10.25,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 86
+      "days_remaining": 85
     },
     {
       "prediction_date": "2026-12-25",
@@ -1322,12 +1322,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 144.06,
-      "actual_price": 125.81,
-      "error_pct": -12.67,
-      "abs_error_pct": 12.67,
+      "actual_price": 123.23,
+      "error_pct": -14.46,
+      "abs_error_pct": 14.46,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 176
+      "days_remaining": 175
     },
     {
       "prediction_date": "2026-12-25",
@@ -1342,12 +1342,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 158.04,
-      "actual_price": 125.81,
-      "error_pct": -20.39,
-      "abs_error_pct": 20.39,
+      "actual_price": 123.23,
+      "error_pct": -22.03,
+      "abs_error_pct": 22.03,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 361
+      "days_remaining": 360
     },
     {
       "prediction_date": "2026-12-25",
@@ -1362,12 +1362,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 175.15,
-      "actual_price": 125.81,
-      "error_pct": -28.17,
-      "abs_error_pct": 28.17,
+      "actual_price": 123.23,
+      "error_pct": -29.64,
+      "abs_error_pct": 29.64,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1091
+      "days_remaining": 1090
     },
     {
       "prediction_date": "2026-12-25",
@@ -1382,12 +1382,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 114.2,
-      "actual_price": 107.05,
-      "error_pct": -6.26,
-      "abs_error_pct": 6.26,
+      "actual_price": 106.79,
+      "error_pct": -6.49,
+      "abs_error_pct": 6.49,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 86
+      "days_remaining": 85
     },
     {
       "prediction_date": "2026-12-25",
@@ -1402,12 +1402,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 116.32,
-      "actual_price": 107.05,
-      "error_pct": -7.97,
-      "abs_error_pct": 7.97,
+      "actual_price": 106.79,
+      "error_pct": -8.19,
+      "abs_error_pct": 8.19,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 176
+      "days_remaining": 175
     },
     {
       "prediction_date": "2026-12-25",
@@ -1422,12 +1422,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 120.75,
-      "actual_price": 107.05,
-      "error_pct": -11.35,
-      "abs_error_pct": 11.35,
+      "actual_price": 106.79,
+      "error_pct": -11.56,
+      "abs_error_pct": 11.56,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 361
+      "days_remaining": 360
     },
     {
       "prediction_date": "2026-12-25",
@@ -1442,12 +1442,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 135.44,
-      "actual_price": 107.05,
-      "error_pct": -20.96,
-      "abs_error_pct": 20.96,
+      "actual_price": 106.79,
+      "error_pct": -21.15,
+      "abs_error_pct": 21.15,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1091
+      "days_remaining": 1090
     },
     {
       "prediction_date": "2026-12-25",
@@ -1462,12 +1462,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 229.94,
-      "actual_price": 220.31,
-      "error_pct": -4.19,
-      "abs_error_pct": 4.19,
+      "actual_price": 217.18,
+      "error_pct": -5.55,
+      "abs_error_pct": 5.55,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 86
+      "days_remaining": 85
     },
     {
       "prediction_date": "2026-12-25",
@@ -1482,12 +1482,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 239.58,
-      "actual_price": 220.31,
-      "error_pct": -8.04,
-      "abs_error_pct": 8.04,
-      "in_range": true,
+      "actual_price": 217.18,
+      "error_pct": -9.35,
+      "abs_error_pct": 9.35,
+      "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 176
+      "days_remaining": 175
     },
     {
       "prediction_date": "2026-12-25",
@@ -1502,12 +1502,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 259.55,
-      "actual_price": 220.31,
-      "error_pct": -15.12,
-      "abs_error_pct": 15.12,
+      "actual_price": 217.18,
+      "error_pct": -16.32,
+      "abs_error_pct": 16.32,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 361
+      "days_remaining": 360
     },
     {
       "prediction_date": "2026-12-25",
@@ -1522,12 +1522,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 288.42,
-      "actual_price": 220.31,
-      "error_pct": -23.61,
-      "abs_error_pct": 23.61,
+      "actual_price": 217.18,
+      "error_pct": -24.7,
+      "abs_error_pct": 24.7,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1091
+      "days_remaining": 1090
     },
     {
       "prediction_date": "2026-12-26",
@@ -1542,12 +1542,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 140.19,
-      "actual_price": 128.23,
-      "error_pct": -8.53,
-      "abs_error_pct": 8.53,
+      "actual_price": 128.67,
+      "error_pct": -8.22,
+      "abs_error_pct": 8.22,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 87
+      "days_remaining": 86
     },
     {
       "prediction_date": "2026-12-26",
@@ -1562,12 +1562,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 145.03,
-      "actual_price": 128.23,
-      "error_pct": -11.58,
-      "abs_error_pct": 11.58,
+      "actual_price": 128.67,
+      "error_pct": -11.28,
+      "abs_error_pct": 11.28,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 177
+      "days_remaining": 176
     },
     {
       "prediction_date": "2026-12-26",
@@ -1582,12 +1582,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 155.05,
-      "actual_price": 128.23,
-      "error_pct": -17.3,
-      "abs_error_pct": 17.3,
+      "actual_price": 128.67,
+      "error_pct": -17.01,
+      "abs_error_pct": 17.01,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 362
+      "days_remaining": 361
     },
     {
       "prediction_date": "2026-12-26",
@@ -1602,12 +1602,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 172.79,
-      "actual_price": 128.23,
-      "error_pct": -25.79,
-      "abs_error_pct": 25.79,
+      "actual_price": 128.67,
+      "error_pct": -25.53,
+      "abs_error_pct": 25.53,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1092
+      "days_remaining": 1091
     },
     {
       "prediction_date": "2026-12-26",
@@ -1622,12 +1622,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 749.81,
-      "actual_price": 736.27,
-      "error_pct": -1.81,
-      "abs_error_pct": 1.81,
+      "actual_price": 729.61,
+      "error_pct": -2.69,
+      "abs_error_pct": 2.69,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 87
+      "days_remaining": 86
     },
     {
       "prediction_date": "2026-12-26",
@@ -1642,12 +1642,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 759.55,
-      "actual_price": 736.27,
-      "error_pct": -3.06,
-      "abs_error_pct": 3.06,
+      "actual_price": 729.61,
+      "error_pct": -3.94,
+      "abs_error_pct": 3.94,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 177
+      "days_remaining": 176
     },
     {
       "prediction_date": "2026-12-26",
@@ -1662,12 +1662,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 780.07,
-      "actual_price": 736.27,
-      "error_pct": -5.61,
-      "abs_error_pct": 5.61,
+      "actual_price": 729.61,
+      "error_pct": -6.47,
+      "abs_error_pct": 6.47,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 362
+      "days_remaining": 361
     },
     {
       "prediction_date": "2026-12-26",
@@ -1682,12 +1682,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 877.05,
-      "actual_price": 736.27,
-      "error_pct": -16.05,
-      "abs_error_pct": 16.05,
+      "actual_price": 729.61,
+      "error_pct": -16.81,
+      "abs_error_pct": 16.81,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1092
+      "days_remaining": 1091
     },
     {
       "prediction_date": "2026-12-26",
@@ -1702,12 +1702,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 92.07,
-      "actual_price": 86.52,
-      "error_pct": -6.03,
-      "abs_error_pct": 6.03,
+      "actual_price": 85.55,
+      "error_pct": -7.08,
+      "abs_error_pct": 7.08,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 87
+      "days_remaining": 86
     },
     {
       "prediction_date": "2026-12-26",
@@ -1722,12 +1722,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 96.7,
-      "actual_price": 86.52,
-      "error_pct": -10.53,
-      "abs_error_pct": 10.53,
+      "actual_price": 85.55,
+      "error_pct": -11.53,
+      "abs_error_pct": 11.53,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 177
+      "days_remaining": 176
     },
     {
       "prediction_date": "2026-12-26",
@@ -1742,12 +1742,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 106.28,
-      "actual_price": 86.52,
-      "error_pct": -18.59,
-      "abs_error_pct": 18.59,
+      "actual_price": 85.55,
+      "error_pct": -19.51,
+      "abs_error_pct": 19.51,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 362
+      "days_remaining": 361
     },
     {
       "prediction_date": "2026-12-26",
@@ -1762,12 +1762,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 117.74,
-      "actual_price": 86.52,
-      "error_pct": -26.52,
-      "abs_error_pct": 26.52,
+      "actual_price": 85.55,
+      "error_pct": -27.34,
+      "abs_error_pct": 27.34,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1092
+      "days_remaining": 1091
     },
     {
       "prediction_date": "2026-12-26",
@@ -1782,12 +1782,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 10.86,
-      "actual_price": 10.55,
-      "error_pct": -2.85,
-      "abs_error_pct": 2.85,
+      "actual_price": 10.56,
+      "error_pct": -2.76,
+      "abs_error_pct": 2.76,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 87
+      "days_remaining": 86
     },
     {
       "prediction_date": "2026-12-26",
@@ -1802,12 +1802,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 11.02,
-      "actual_price": 10.55,
-      "error_pct": -4.26,
-      "abs_error_pct": 4.26,
+      "actual_price": 10.56,
+      "error_pct": -4.17,
+      "abs_error_pct": 4.17,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 177
+      "days_remaining": 176
     },
     {
       "prediction_date": "2026-12-26",
@@ -1822,12 +1822,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 11.34,
-      "actual_price": 10.55,
-      "error_pct": -6.97,
-      "abs_error_pct": 6.97,
+      "actual_price": 10.56,
+      "error_pct": -6.88,
+      "abs_error_pct": 6.88,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 362
+      "days_remaining": 361
     },
     {
       "prediction_date": "2026-12-26",
@@ -1842,12 +1842,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 12.75,
-      "actual_price": 10.55,
-      "error_pct": -17.25,
-      "abs_error_pct": 17.25,
+      "actual_price": 10.56,
+      "error_pct": -17.18,
+      "abs_error_pct": 17.18,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1092
+      "days_remaining": 1091
     },
     {
       "prediction_date": "2026-12-26",
@@ -1862,12 +1862,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 163.7,
-      "actual_price": 159.62,
-      "error_pct": -2.49,
-      "abs_error_pct": 2.49,
+      "actual_price": 157.96,
+      "error_pct": -3.51,
+      "abs_error_pct": 3.51,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 87
+      "days_remaining": 86
     },
     {
       "prediction_date": "2026-12-26",
@@ -1882,12 +1882,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 166.83,
-      "actual_price": 159.62,
-      "error_pct": -4.32,
-      "abs_error_pct": 4.32,
+      "actual_price": 157.96,
+      "error_pct": -5.32,
+      "abs_error_pct": 5.32,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 177
+      "days_remaining": 176
     },
     {
       "prediction_date": "2026-12-26",
@@ -1902,12 +1902,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 173.37,
-      "actual_price": 159.62,
-      "error_pct": -7.93,
-      "abs_error_pct": 7.93,
+      "actual_price": 157.96,
+      "error_pct": -8.89,
+      "abs_error_pct": 8.89,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 362
+      "days_remaining": 361
     },
     {
       "prediction_date": "2026-12-26",
@@ -1922,12 +1922,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 194.41,
-      "actual_price": 159.62,
-      "error_pct": -17.9,
-      "abs_error_pct": 17.9,
+      "actual_price": 157.96,
+      "error_pct": -18.75,
+      "abs_error_pct": 18.75,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1092
+      "days_remaining": 1091
     },
     {
       "prediction_date": "2026-12-26",
@@ -1942,12 +1942,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 107.5,
-      "actual_price": 96.4,
-      "error_pct": -10.33,
-      "abs_error_pct": 10.33,
+      "actual_price": 93.3,
+      "error_pct": -13.21,
+      "abs_error_pct": 13.21,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 87
+      "days_remaining": 86
     },
     {
       "prediction_date": "2026-12-26",
@@ -1962,12 +1962,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 113.31,
-      "actual_price": 96.4,
-      "error_pct": -14.92,
-      "abs_error_pct": 14.92,
+      "actual_price": 93.3,
+      "error_pct": -17.66,
+      "abs_error_pct": 17.66,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 177
+      "days_remaining": 176
     },
     {
       "prediction_date": "2026-12-26",
@@ -1982,12 +1982,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 125.31,
-      "actual_price": 96.4,
-      "error_pct": -23.07,
-      "abs_error_pct": 23.07,
+      "actual_price": 93.3,
+      "error_pct": -25.54,
+      "abs_error_pct": 25.54,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 362
+      "days_remaining": 361
     },
     {
       "prediction_date": "2026-12-26",
@@ -2002,12 +2002,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 138.63,
-      "actual_price": 96.4,
-      "error_pct": -30.46,
-      "abs_error_pct": 30.46,
+      "actual_price": 93.3,
+      "error_pct": -32.7,
+      "abs_error_pct": 32.7,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1092
+      "days_remaining": 1091
     },
     {
       "prediction_date": "2026-12-26",
@@ -2022,12 +2022,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 137.3,
-      "actual_price": 125.81,
-      "error_pct": -8.37,
-      "abs_error_pct": 8.37,
+      "actual_price": 123.23,
+      "error_pct": -10.25,
+      "abs_error_pct": 10.25,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 87
+      "days_remaining": 86
     },
     {
       "prediction_date": "2026-12-26",
@@ -2042,12 +2042,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 144.06,
-      "actual_price": 125.81,
-      "error_pct": -12.67,
-      "abs_error_pct": 12.67,
+      "actual_price": 123.23,
+      "error_pct": -14.46,
+      "abs_error_pct": 14.46,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 177
+      "days_remaining": 176
     },
     {
       "prediction_date": "2026-12-26",
@@ -2062,12 +2062,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 158.04,
-      "actual_price": 125.81,
-      "error_pct": -20.39,
-      "abs_error_pct": 20.39,
+      "actual_price": 123.23,
+      "error_pct": -22.03,
+      "abs_error_pct": 22.03,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 362
+      "days_remaining": 361
     },
     {
       "prediction_date": "2026-12-26",
@@ -2082,12 +2082,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 175.15,
-      "actual_price": 125.81,
-      "error_pct": -28.17,
-      "abs_error_pct": 28.17,
+      "actual_price": 123.23,
+      "error_pct": -29.64,
+      "abs_error_pct": 29.64,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1092
+      "days_remaining": 1091
     },
     {
       "prediction_date": "2026-12-26",
@@ -2102,12 +2102,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 114.2,
-      "actual_price": 107.05,
-      "error_pct": -6.26,
-      "abs_error_pct": 6.26,
+      "actual_price": 106.79,
+      "error_pct": -6.49,
+      "abs_error_pct": 6.49,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 87
+      "days_remaining": 86
     },
     {
       "prediction_date": "2026-12-26",
@@ -2122,12 +2122,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 116.32,
-      "actual_price": 107.05,
-      "error_pct": -7.97,
-      "abs_error_pct": 7.97,
+      "actual_price": 106.79,
+      "error_pct": -8.19,
+      "abs_error_pct": 8.19,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 177
+      "days_remaining": 176
     },
     {
       "prediction_date": "2026-12-26",
@@ -2142,12 +2142,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 120.75,
-      "actual_price": 107.05,
-      "error_pct": -11.35,
-      "abs_error_pct": 11.35,
+      "actual_price": 106.79,
+      "error_pct": -11.56,
+      "abs_error_pct": 11.56,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 362
+      "days_remaining": 361
     },
     {
       "prediction_date": "2026-12-26",
@@ -2162,12 +2162,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 135.44,
-      "actual_price": 107.05,
-      "error_pct": -20.96,
-      "abs_error_pct": 20.96,
+      "actual_price": 106.79,
+      "error_pct": -21.15,
+      "abs_error_pct": 21.15,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1092
+      "days_remaining": 1091
     },
     {
       "prediction_date": "2026-12-26",
@@ -2182,12 +2182,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 229.94,
-      "actual_price": 220.31,
-      "error_pct": -4.19,
-      "abs_error_pct": 4.19,
+      "actual_price": 217.18,
+      "error_pct": -5.55,
+      "abs_error_pct": 5.55,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 87
+      "days_remaining": 86
     },
     {
       "prediction_date": "2026-12-26",
@@ -2202,12 +2202,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 239.58,
-      "actual_price": 220.31,
-      "error_pct": -8.04,
-      "abs_error_pct": 8.04,
-      "in_range": true,
+      "actual_price": 217.18,
+      "error_pct": -9.35,
+      "abs_error_pct": 9.35,
+      "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 177
+      "days_remaining": 176
     },
     {
       "prediction_date": "2026-12-26",
@@ -2222,12 +2222,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 259.55,
-      "actual_price": 220.31,
-      "error_pct": -15.12,
-      "abs_error_pct": 15.12,
+      "actual_price": 217.18,
+      "error_pct": -16.32,
+      "abs_error_pct": 16.32,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 362
+      "days_remaining": 361
     },
     {
       "prediction_date": "2026-12-26",
@@ -2242,12 +2242,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 288.42,
-      "actual_price": 220.31,
-      "error_pct": -23.61,
-      "abs_error_pct": 23.61,
+      "actual_price": 217.18,
+      "error_pct": -24.7,
+      "abs_error_pct": 24.7,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1092
+      "days_remaining": 1091
     },
     {
       "prediction_date": "2026-12-27",
@@ -2262,12 +2262,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 10.86,
-      "actual_price": 10.55,
-      "error_pct": -2.85,
-      "abs_error_pct": 2.85,
+      "actual_price": 10.56,
+      "error_pct": -2.76,
+      "abs_error_pct": 2.76,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-27",
@@ -2282,12 +2282,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 11.02,
-      "actual_price": 10.55,
-      "error_pct": -4.26,
-      "abs_error_pct": 4.26,
+      "actual_price": 10.56,
+      "error_pct": -4.17,
+      "abs_error_pct": 4.17,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-27",
@@ -2302,12 +2302,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 11.34,
-      "actual_price": 10.55,
-      "error_pct": -6.97,
-      "abs_error_pct": 6.97,
+      "actual_price": 10.56,
+      "error_pct": -6.88,
+      "abs_error_pct": 6.88,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-27",
@@ -2322,12 +2322,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 12.75,
-      "actual_price": 10.55,
-      "error_pct": -17.25,
-      "abs_error_pct": 17.25,
+      "actual_price": 10.56,
+      "error_pct": -17.18,
+      "abs_error_pct": 17.18,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-27",
@@ -2342,12 +2342,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 140.19,
-      "actual_price": 128.23,
-      "error_pct": -8.53,
-      "abs_error_pct": 8.53,
+      "actual_price": 128.67,
+      "error_pct": -8.22,
+      "abs_error_pct": 8.22,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-27",
@@ -2362,12 +2362,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 145.03,
-      "actual_price": 128.23,
-      "error_pct": -11.58,
-      "abs_error_pct": 11.58,
+      "actual_price": 128.67,
+      "error_pct": -11.28,
+      "abs_error_pct": 11.28,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-27",
@@ -2382,12 +2382,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 155.05,
-      "actual_price": 128.23,
-      "error_pct": -17.3,
-      "abs_error_pct": 17.3,
+      "actual_price": 128.67,
+      "error_pct": -17.01,
+      "abs_error_pct": 17.01,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-27",
@@ -2402,12 +2402,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 172.79,
-      "actual_price": 128.23,
-      "error_pct": -25.79,
-      "abs_error_pct": 25.79,
+      "actual_price": 128.67,
+      "error_pct": -25.53,
+      "abs_error_pct": 25.53,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-27",
@@ -2422,12 +2422,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 749.81,
-      "actual_price": 736.27,
-      "error_pct": -1.81,
-      "abs_error_pct": 1.81,
+      "actual_price": 729.61,
+      "error_pct": -2.69,
+      "abs_error_pct": 2.69,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-27",
@@ -2442,12 +2442,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 759.55,
-      "actual_price": 736.27,
-      "error_pct": -3.06,
-      "abs_error_pct": 3.06,
+      "actual_price": 729.61,
+      "error_pct": -3.94,
+      "abs_error_pct": 3.94,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-27",
@@ -2462,12 +2462,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 780.07,
-      "actual_price": 736.27,
-      "error_pct": -5.61,
-      "abs_error_pct": 5.61,
+      "actual_price": 729.61,
+      "error_pct": -6.47,
+      "abs_error_pct": 6.47,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-27",
@@ -2482,12 +2482,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 877.05,
-      "actual_price": 736.27,
-      "error_pct": -16.05,
-      "abs_error_pct": 16.05,
+      "actual_price": 729.61,
+      "error_pct": -16.81,
+      "abs_error_pct": 16.81,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-27",
@@ -2502,12 +2502,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 92.07,
-      "actual_price": 86.52,
-      "error_pct": -6.03,
-      "abs_error_pct": 6.03,
+      "actual_price": 85.55,
+      "error_pct": -7.08,
+      "abs_error_pct": 7.08,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-27",
@@ -2522,12 +2522,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 96.7,
-      "actual_price": 86.52,
-      "error_pct": -10.53,
-      "abs_error_pct": 10.53,
+      "actual_price": 85.55,
+      "error_pct": -11.53,
+      "abs_error_pct": 11.53,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-27",
@@ -2542,12 +2542,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 106.28,
-      "actual_price": 86.52,
-      "error_pct": -18.59,
-      "abs_error_pct": 18.59,
+      "actual_price": 85.55,
+      "error_pct": -19.51,
+      "abs_error_pct": 19.51,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-27",
@@ -2562,12 +2562,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 117.74,
-      "actual_price": 86.52,
-      "error_pct": -26.52,
-      "abs_error_pct": 26.52,
+      "actual_price": 85.55,
+      "error_pct": -27.34,
+      "abs_error_pct": 27.34,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-27",
@@ -2582,12 +2582,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 163.7,
-      "actual_price": 159.62,
-      "error_pct": -2.49,
-      "abs_error_pct": 2.49,
+      "actual_price": 157.96,
+      "error_pct": -3.51,
+      "abs_error_pct": 3.51,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-27",
@@ -2602,12 +2602,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 166.83,
-      "actual_price": 159.62,
-      "error_pct": -4.32,
-      "abs_error_pct": 4.32,
+      "actual_price": 157.96,
+      "error_pct": -5.32,
+      "abs_error_pct": 5.32,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-27",
@@ -2622,12 +2622,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 173.37,
-      "actual_price": 159.62,
-      "error_pct": -7.93,
-      "abs_error_pct": 7.93,
+      "actual_price": 157.96,
+      "error_pct": -8.89,
+      "abs_error_pct": 8.89,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-27",
@@ -2642,12 +2642,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 194.41,
-      "actual_price": 159.62,
-      "error_pct": -17.9,
-      "abs_error_pct": 17.9,
+      "actual_price": 157.96,
+      "error_pct": -18.75,
+      "abs_error_pct": 18.75,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-27",
@@ -2662,12 +2662,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 107.5,
-      "actual_price": 96.4,
-      "error_pct": -10.33,
-      "abs_error_pct": 10.33,
+      "actual_price": 93.3,
+      "error_pct": -13.21,
+      "abs_error_pct": 13.21,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-27",
@@ -2682,12 +2682,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 113.31,
-      "actual_price": 96.4,
-      "error_pct": -14.92,
-      "abs_error_pct": 14.92,
+      "actual_price": 93.3,
+      "error_pct": -17.66,
+      "abs_error_pct": 17.66,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-27",
@@ -2702,12 +2702,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 125.31,
-      "actual_price": 96.4,
-      "error_pct": -23.07,
-      "abs_error_pct": 23.07,
+      "actual_price": 93.3,
+      "error_pct": -25.54,
+      "abs_error_pct": 25.54,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-27",
@@ -2722,12 +2722,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 138.63,
-      "actual_price": 96.4,
-      "error_pct": -30.46,
-      "abs_error_pct": 30.46,
+      "actual_price": 93.3,
+      "error_pct": -32.7,
+      "abs_error_pct": 32.7,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-27",
@@ -2742,12 +2742,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 137.3,
-      "actual_price": 125.81,
-      "error_pct": -8.37,
-      "abs_error_pct": 8.37,
+      "actual_price": 123.23,
+      "error_pct": -10.25,
+      "abs_error_pct": 10.25,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-27",
@@ -2762,12 +2762,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 144.06,
-      "actual_price": 125.81,
-      "error_pct": -12.67,
-      "abs_error_pct": 12.67,
+      "actual_price": 123.23,
+      "error_pct": -14.46,
+      "abs_error_pct": 14.46,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-27",
@@ -2782,12 +2782,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 158.04,
-      "actual_price": 125.81,
-      "error_pct": -20.39,
-      "abs_error_pct": 20.39,
+      "actual_price": 123.23,
+      "error_pct": -22.03,
+      "abs_error_pct": 22.03,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-27",
@@ -2802,12 +2802,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 175.15,
-      "actual_price": 125.81,
-      "error_pct": -28.17,
-      "abs_error_pct": 28.17,
+      "actual_price": 123.23,
+      "error_pct": -29.64,
+      "abs_error_pct": 29.64,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-27",
@@ -2822,12 +2822,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 114.2,
-      "actual_price": 107.05,
-      "error_pct": -6.26,
-      "abs_error_pct": 6.26,
+      "actual_price": 106.79,
+      "error_pct": -6.49,
+      "abs_error_pct": 6.49,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-27",
@@ -2842,12 +2842,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 116.32,
-      "actual_price": 107.05,
-      "error_pct": -7.97,
-      "abs_error_pct": 7.97,
+      "actual_price": 106.79,
+      "error_pct": -8.19,
+      "abs_error_pct": 8.19,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-27",
@@ -2862,12 +2862,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 120.75,
-      "actual_price": 107.05,
-      "error_pct": -11.35,
-      "abs_error_pct": 11.35,
+      "actual_price": 106.79,
+      "error_pct": -11.56,
+      "abs_error_pct": 11.56,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-27",
@@ -2882,12 +2882,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 135.44,
-      "actual_price": 107.05,
-      "error_pct": -20.96,
-      "abs_error_pct": 20.96,
+      "actual_price": 106.79,
+      "error_pct": -21.15,
+      "abs_error_pct": 21.15,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-27",
@@ -2902,12 +2902,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 229.94,
-      "actual_price": 220.31,
-      "error_pct": -4.19,
-      "abs_error_pct": 4.19,
+      "actual_price": 217.18,
+      "error_pct": -5.55,
+      "abs_error_pct": 5.55,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-27",
@@ -2922,12 +2922,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 239.58,
-      "actual_price": 220.31,
-      "error_pct": -8.04,
-      "abs_error_pct": 8.04,
-      "in_range": true,
+      "actual_price": 217.18,
+      "error_pct": -9.35,
+      "abs_error_pct": 9.35,
+      "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-27",
@@ -2942,12 +2942,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 259.55,
-      "actual_price": 220.31,
-      "error_pct": -15.12,
-      "abs_error_pct": 15.12,
+      "actual_price": 217.18,
+      "error_pct": -16.32,
+      "abs_error_pct": 16.32,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-27",
@@ -2962,12 +2962,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 288.42,
-      "actual_price": 220.31,
-      "error_pct": -23.61,
-      "abs_error_pct": 23.61,
+      "actual_price": 217.18,
+      "error_pct": -24.7,
+      "abs_error_pct": 24.7,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-27",
@@ -2982,12 +2982,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 32.39,
-      "actual_price": 30.23,
-      "error_pct": -6.65,
-      "abs_error_pct": 6.65,
+      "actual_price": 29.83,
+      "error_pct": -7.9,
+      "abs_error_pct": 7.9,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 88
+      "days_remaining": 87
     },
     {
       "prediction_date": "2026-12-27",
@@ -3002,12 +3002,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 34.21,
-      "actual_price": 30.23,
-      "error_pct": -11.62,
-      "abs_error_pct": 11.62,
+      "actual_price": 29.83,
+      "error_pct": -12.8,
+      "abs_error_pct": 12.8,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 178
+      "days_remaining": 177
     },
     {
       "prediction_date": "2026-12-27",
@@ -3022,12 +3022,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 37.97,
-      "actual_price": 30.23,
-      "error_pct": -20.37,
-      "abs_error_pct": 20.37,
+      "actual_price": 29.83,
+      "error_pct": -21.44,
+      "abs_error_pct": 21.44,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 363
+      "days_remaining": 362
     },
     {
       "prediction_date": "2026-12-27",
@@ -3042,12 +3042,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 41.98,
-      "actual_price": 30.23,
-      "error_pct": -27.98,
-      "abs_error_pct": 27.98,
+      "actual_price": 29.83,
+      "error_pct": -28.94,
+      "abs_error_pct": 28.94,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1093
+      "days_remaining": 1092
     },
     {
       "prediction_date": "2026-12-28",
@@ -3062,12 +3062,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 747.81,
-      "actual_price": 736.27,
-      "error_pct": -1.54,
-      "abs_error_pct": 1.54,
+      "actual_price": 729.61,
+      "error_pct": -2.43,
+      "abs_error_pct": 2.43,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-28",
@@ -3082,12 +3082,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 757.66,
-      "actual_price": 736.27,
-      "error_pct": -2.82,
-      "abs_error_pct": 2.82,
+      "actual_price": 729.61,
+      "error_pct": -3.7,
+      "abs_error_pct": 3.7,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-28",
@@ -3102,12 +3102,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 778.4,
-      "actual_price": 736.27,
-      "error_pct": -5.41,
-      "abs_error_pct": 5.41,
+      "actual_price": 729.61,
+      "error_pct": -6.27,
+      "abs_error_pct": 6.27,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-28",
@@ -3122,12 +3122,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 875.11,
-      "actual_price": 736.27,
-      "error_pct": -15.87,
-      "abs_error_pct": 15.87,
+      "actual_price": 729.61,
+      "error_pct": -16.63,
+      "abs_error_pct": 16.63,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-28",
@@ -3142,12 +3142,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 91.74,
-      "actual_price": 86.52,
-      "error_pct": -5.69,
-      "abs_error_pct": 5.69,
-      "in_range": true,
+      "actual_price": 85.55,
+      "error_pct": -6.75,
+      "abs_error_pct": 6.75,
+      "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-28",
@@ -3162,12 +3162,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 96.4,
-      "actual_price": 86.52,
-      "error_pct": -10.25,
-      "abs_error_pct": 10.25,
+      "actual_price": 85.55,
+      "error_pct": -11.26,
+      "abs_error_pct": 11.26,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-28",
@@ -3182,12 +3182,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 106.05,
-      "actual_price": 86.52,
-      "error_pct": -18.42,
-      "abs_error_pct": 18.42,
+      "actual_price": 85.55,
+      "error_pct": -19.33,
+      "abs_error_pct": 19.33,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-28",
@@ -3202,12 +3202,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 117.46,
-      "actual_price": 86.52,
-      "error_pct": -26.34,
-      "abs_error_pct": 26.34,
+      "actual_price": 85.55,
+      "error_pct": -27.17,
+      "abs_error_pct": 27.17,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-28",
@@ -3222,12 +3222,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 10.81,
-      "actual_price": 10.55,
-      "error_pct": -2.41,
-      "abs_error_pct": 2.41,
+      "actual_price": 10.56,
+      "error_pct": -2.31,
+      "abs_error_pct": 2.31,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-28",
@@ -3242,12 +3242,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 10.97,
-      "actual_price": 10.55,
-      "error_pct": -3.83,
-      "abs_error_pct": 3.83,
+      "actual_price": 10.56,
+      "error_pct": -3.74,
+      "abs_error_pct": 3.74,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-28",
@@ -3262,12 +3262,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 11.3,
-      "actual_price": 10.55,
-      "error_pct": -6.64,
-      "abs_error_pct": 6.64,
+      "actual_price": 10.56,
+      "error_pct": -6.55,
+      "abs_error_pct": 6.55,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-28",
@@ -3282,12 +3282,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 12.69,
-      "actual_price": 10.55,
-      "error_pct": -16.86,
-      "abs_error_pct": 16.86,
+      "actual_price": 10.56,
+      "error_pct": -16.78,
+      "abs_error_pct": 16.78,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-28",
@@ -3302,12 +3302,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 162.77,
-      "actual_price": 159.62,
-      "error_pct": -1.94,
-      "abs_error_pct": 1.94,
+      "actual_price": 157.96,
+      "error_pct": -2.96,
+      "abs_error_pct": 2.96,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-28",
@@ -3322,12 +3322,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 165.96,
-      "actual_price": 159.62,
-      "error_pct": -3.82,
-      "abs_error_pct": 3.82,
+      "actual_price": 157.96,
+      "error_pct": -4.82,
+      "abs_error_pct": 4.82,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-28",
@@ -3342,12 +3342,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 172.63,
-      "actual_price": 159.62,
-      "error_pct": -7.54,
-      "abs_error_pct": 7.54,
+      "actual_price": 157.96,
+      "error_pct": -8.5,
+      "abs_error_pct": 8.5,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-28",
@@ -3362,12 +3362,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 193.54,
-      "actual_price": 159.62,
-      "error_pct": -17.53,
-      "abs_error_pct": 17.53,
+      "actual_price": 157.96,
+      "error_pct": -18.38,
+      "abs_error_pct": 18.38,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-28",
@@ -3382,12 +3382,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 136.95,
-      "actual_price": 128.23,
-      "error_pct": -6.37,
-      "abs_error_pct": 6.37,
+      "actual_price": 128.67,
+      "error_pct": -6.05,
+      "abs_error_pct": 6.05,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-28",
@@ -3402,12 +3402,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 141.91,
-      "actual_price": 128.23,
-      "error_pct": -9.64,
-      "abs_error_pct": 9.64,
+      "actual_price": 128.67,
+      "error_pct": -9.33,
+      "abs_error_pct": 9.33,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-28",
@@ -3422,12 +3422,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 152.19,
-      "actual_price": 128.23,
-      "error_pct": -15.74,
-      "abs_error_pct": 15.74,
+      "actual_price": 128.67,
+      "error_pct": -15.45,
+      "abs_error_pct": 15.45,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-28",
@@ -3442,12 +3442,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 169.49,
-      "actual_price": 128.23,
-      "error_pct": -24.34,
-      "abs_error_pct": 24.34,
+      "actual_price": 128.67,
+      "error_pct": -24.08,
+      "abs_error_pct": 24.08,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-28",
@@ -3462,12 +3462,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 103.73,
-      "actual_price": 96.4,
-      "error_pct": -7.07,
-      "abs_error_pct": 7.07,
+      "actual_price": 93.3,
+      "error_pct": -10.05,
+      "abs_error_pct": 10.05,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-28",
@@ -3482,12 +3482,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 109.69,
-      "actual_price": 96.4,
-      "error_pct": -12.12,
-      "abs_error_pct": 12.12,
+      "actual_price": 93.3,
+      "error_pct": -14.94,
+      "abs_error_pct": 14.94,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-28",
@@ -3502,12 +3502,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 121.99,
-      "actual_price": 96.4,
-      "error_pct": -20.98,
-      "abs_error_pct": 20.98,
+      "actual_price": 93.3,
+      "error_pct": -23.52,
+      "abs_error_pct": 23.52,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-28",
@@ -3522,12 +3522,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 134.8,
-      "actual_price": 96.4,
-      "error_pct": -28.49,
-      "abs_error_pct": 28.49,
+      "actual_price": 93.3,
+      "error_pct": -30.79,
+      "abs_error_pct": 30.79,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-28",
@@ -3542,12 +3542,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 135.55,
-      "actual_price": 125.81,
-      "error_pct": -7.19,
-      "abs_error_pct": 7.19,
+      "actual_price": 123.23,
+      "error_pct": -9.09,
+      "abs_error_pct": 9.09,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-28",
@@ -3562,12 +3562,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 142.4,
-      "actual_price": 125.81,
-      "error_pct": -11.65,
-      "abs_error_pct": 11.65,
+      "actual_price": 123.23,
+      "error_pct": -13.46,
+      "abs_error_pct": 13.46,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-28",
@@ -3582,12 +3582,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 156.57,
-      "actual_price": 125.81,
-      "error_pct": -19.65,
-      "abs_error_pct": 19.65,
+      "actual_price": 123.23,
+      "error_pct": -21.29,
+      "abs_error_pct": 21.29,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-28",
@@ -3602,12 +3602,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 173.43,
-      "actual_price": 125.81,
-      "error_pct": -27.46,
-      "abs_error_pct": 27.46,
+      "actual_price": 123.23,
+      "error_pct": -28.95,
+      "abs_error_pct": 28.95,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-28",
@@ -3622,12 +3622,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 111.27,
-      "actual_price": 107.05,
-      "error_pct": -3.79,
-      "abs_error_pct": 3.79,
+      "actual_price": 106.79,
+      "error_pct": -4.03,
+      "abs_error_pct": 4.03,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-28",
@@ -3642,12 +3642,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 113.54,
-      "actual_price": 107.05,
-      "error_pct": -5.72,
-      "abs_error_pct": 5.72,
+      "actual_price": 106.79,
+      "error_pct": -5.95,
+      "abs_error_pct": 5.95,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-28",
@@ -3662,12 +3662,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 118.28,
-      "actual_price": 107.05,
-      "error_pct": -9.49,
-      "abs_error_pct": 9.49,
+      "actual_price": 106.79,
+      "error_pct": -9.71,
+      "abs_error_pct": 9.71,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-28",
@@ -3682,12 +3682,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 132.57,
-      "actual_price": 107.05,
-      "error_pct": -19.25,
-      "abs_error_pct": 19.25,
+      "actual_price": 106.79,
+      "error_pct": -19.45,
+      "abs_error_pct": 19.45,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-28",
@@ -3702,12 +3702,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 232.87,
-      "actual_price": 220.31,
-      "error_pct": -5.39,
-      "abs_error_pct": 5.39,
-      "in_range": true,
+      "actual_price": 217.18,
+      "error_pct": -6.74,
+      "abs_error_pct": 6.74,
+      "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-28",
@@ -3722,12 +3722,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 242.37,
-      "actual_price": 220.31,
-      "error_pct": -9.1,
-      "abs_error_pct": 9.1,
+      "actual_price": 217.18,
+      "error_pct": -10.39,
+      "abs_error_pct": 10.39,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-28",
@@ -3742,12 +3742,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 262.06,
-      "actual_price": 220.31,
-      "error_pct": -15.93,
-      "abs_error_pct": 15.93,
+      "actual_price": 217.18,
+      "error_pct": -17.13,
+      "abs_error_pct": 17.13,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-28",
@@ -3762,12 +3762,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 291.33,
-      "actual_price": 220.31,
-      "error_pct": -24.38,
-      "abs_error_pct": 24.38,
+      "actual_price": 217.18,
+      "error_pct": -25.45,
+      "abs_error_pct": 25.45,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-28",
@@ -3782,12 +3782,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 32.54,
-      "actual_price": 30.23,
-      "error_pct": -7.08,
-      "abs_error_pct": 7.08,
+      "actual_price": 29.83,
+      "error_pct": -8.33,
+      "abs_error_pct": 8.33,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 89
+      "days_remaining": 88
     },
     {
       "prediction_date": "2026-12-28",
@@ -3802,12 +3802,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 34.35,
-      "actual_price": 30.23,
-      "error_pct": -11.98,
-      "abs_error_pct": 11.98,
+      "actual_price": 29.83,
+      "error_pct": -13.16,
+      "abs_error_pct": 13.16,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 179
+      "days_remaining": 178
     },
     {
       "prediction_date": "2026-12-28",
@@ -3822,12 +3822,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 38.09,
-      "actual_price": 30.23,
-      "error_pct": -20.62,
-      "abs_error_pct": 20.62,
+      "actual_price": 29.83,
+      "error_pct": -21.69,
+      "abs_error_pct": 21.69,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 364
+      "days_remaining": 363
     },
     {
       "prediction_date": "2026-12-28",
@@ -3842,12 +3842,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 42.12,
-      "actual_price": 30.23,
-      "error_pct": -28.22,
-      "abs_error_pct": 28.22,
+      "actual_price": 29.83,
+      "error_pct": -29.18,
+      "abs_error_pct": 29.18,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1094
+      "days_remaining": 1093
     },
     {
       "prediction_date": "2026-12-29",
@@ -3862,12 +3862,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 32.93,
-      "actual_price": 30.23,
-      "error_pct": -8.18,
-      "abs_error_pct": 8.18,
+      "actual_price": 29.83,
+      "error_pct": -9.41,
+      "abs_error_pct": 9.41,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-29",
@@ -3882,12 +3882,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 34.72,
-      "actual_price": 30.23,
-      "error_pct": -12.92,
-      "abs_error_pct": 12.92,
+      "actual_price": 29.83,
+      "error_pct": -14.08,
+      "abs_error_pct": 14.08,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-29",
@@ -3902,12 +3902,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 38.43,
-      "actual_price": 30.23,
-      "error_pct": -21.32,
-      "abs_error_pct": 21.32,
+      "actual_price": 29.83,
+      "error_pct": -22.38,
+      "abs_error_pct": 22.38,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-29",
@@ -3922,12 +3922,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 42.51,
-      "actual_price": 30.23,
-      "error_pct": -28.88,
-      "abs_error_pct": 28.88,
+      "actual_price": 29.83,
+      "error_pct": -29.83,
+      "abs_error_pct": 29.83,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-29",
@@ -3942,12 +3942,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 748.25,
-      "actual_price": 736.27,
-      "error_pct": -1.6,
-      "abs_error_pct": 1.6,
+      "actual_price": 729.61,
+      "error_pct": -2.49,
+      "abs_error_pct": 2.49,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-29",
@@ -3962,12 +3962,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 758.08,
-      "actual_price": 736.27,
-      "error_pct": -2.88,
-      "abs_error_pct": 2.88,
+      "actual_price": 729.61,
+      "error_pct": -3.76,
+      "abs_error_pct": 3.76,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-29",
@@ -3982,12 +3982,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 778.79,
-      "actual_price": 736.27,
-      "error_pct": -5.46,
-      "abs_error_pct": 5.46,
+      "actual_price": 729.61,
+      "error_pct": -6.31,
+      "abs_error_pct": 6.31,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-29",
@@ -4002,12 +4002,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 875.55,
-      "actual_price": 736.27,
-      "error_pct": -15.91,
-      "abs_error_pct": 15.91,
+      "actual_price": 729.61,
+      "error_pct": -16.67,
+      "abs_error_pct": 16.67,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-29",
@@ -4022,12 +4022,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 92.32,
-      "actual_price": 86.52,
-      "error_pct": -6.28,
-      "abs_error_pct": 6.28,
+      "actual_price": 85.55,
+      "error_pct": -7.33,
+      "abs_error_pct": 7.33,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-29",
@@ -4042,12 +4042,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 96.95,
-      "actual_price": 86.52,
-      "error_pct": -10.76,
-      "abs_error_pct": 10.76,
+      "actual_price": 85.55,
+      "error_pct": -11.76,
+      "abs_error_pct": 11.76,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-29",
@@ -4062,12 +4062,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 106.53,
-      "actual_price": 86.52,
-      "error_pct": -18.78,
-      "abs_error_pct": 18.78,
+      "actual_price": 85.55,
+      "error_pct": -19.69,
+      "abs_error_pct": 19.69,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-29",
@@ -4082,12 +4082,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 118.02,
-      "actual_price": 86.52,
-      "error_pct": -26.69,
-      "abs_error_pct": 26.69,
+      "actual_price": 85.55,
+      "error_pct": -27.51,
+      "abs_error_pct": 27.51,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-29",
@@ -4102,12 +4102,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 10.72,
-      "actual_price": 10.55,
-      "error_pct": -1.59,
-      "abs_error_pct": 1.59,
+      "actual_price": 10.56,
+      "error_pct": -1.49,
+      "abs_error_pct": 1.49,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-29",
@@ -4122,12 +4122,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 10.88,
-      "actual_price": 10.55,
-      "error_pct": -3.03,
-      "abs_error_pct": 3.03,
+      "actual_price": 10.56,
+      "error_pct": -2.94,
+      "abs_error_pct": 2.94,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-29",
@@ -4142,12 +4142,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 11.22,
-      "actual_price": 10.55,
-      "error_pct": -5.97,
-      "abs_error_pct": 5.97,
+      "actual_price": 10.56,
+      "error_pct": -5.88,
+      "abs_error_pct": 5.88,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-29",
@@ -4162,12 +4162,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 12.6,
-      "actual_price": 10.55,
-      "error_pct": -16.27,
-      "abs_error_pct": 16.27,
+      "actual_price": 10.56,
+      "error_pct": -16.19,
+      "abs_error_pct": 16.19,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-29",
@@ -4182,12 +4182,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 164.96,
-      "actual_price": 159.62,
-      "error_pct": -3.24,
-      "abs_error_pct": 3.24,
+      "actual_price": 157.96,
+      "error_pct": -4.24,
+      "abs_error_pct": 4.24,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-29",
@@ -4202,12 +4202,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 168.05,
-      "actual_price": 159.62,
-      "error_pct": -5.02,
-      "abs_error_pct": 5.02,
+      "actual_price": 157.96,
+      "error_pct": -6.0,
+      "abs_error_pct": 6.0,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-29",
@@ -4222,12 +4222,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 174.5,
-      "actual_price": 159.62,
-      "error_pct": -8.53,
-      "abs_error_pct": 8.53,
+      "actual_price": 157.96,
+      "error_pct": -9.48,
+      "abs_error_pct": 9.48,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-29",
@@ -4242,12 +4242,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 195.71,
-      "actual_price": 159.62,
-      "error_pct": -18.44,
-      "abs_error_pct": 18.44,
+      "actual_price": 157.96,
+      "error_pct": -19.29,
+      "abs_error_pct": 19.29,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-29",
@@ -4262,12 +4262,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 135.61,
-      "actual_price": 128.23,
-      "error_pct": -5.44,
-      "abs_error_pct": 5.44,
+      "actual_price": 128.67,
+      "error_pct": -5.12,
+      "abs_error_pct": 5.12,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-29",
@@ -4282,12 +4282,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 140.64,
-      "actual_price": 128.23,
-      "error_pct": -8.82,
-      "abs_error_pct": 8.82,
+      "actual_price": 128.67,
+      "error_pct": -8.51,
+      "abs_error_pct": 8.51,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-29",
@@ -4302,12 +4302,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 151.06,
-      "actual_price": 128.23,
-      "error_pct": -15.11,
-      "abs_error_pct": 15.11,
+      "actual_price": 128.67,
+      "error_pct": -14.82,
+      "abs_error_pct": 14.82,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-29",
@@ -4322,12 +4322,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 168.17,
-      "actual_price": 128.23,
-      "error_pct": -23.75,
-      "abs_error_pct": 23.75,
+      "actual_price": 128.67,
+      "error_pct": -23.49,
+      "abs_error_pct": 23.49,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-29",
@@ -4342,12 +4342,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 104.0,
-      "actual_price": 96.4,
-      "error_pct": -7.31,
-      "abs_error_pct": 7.31,
+      "actual_price": 93.3,
+      "error_pct": -10.29,
+      "abs_error_pct": 10.29,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-29",
@@ -4362,12 +4362,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 109.94,
-      "actual_price": 96.4,
-      "error_pct": -12.32,
-      "abs_error_pct": 12.32,
+      "actual_price": 93.3,
+      "error_pct": -15.14,
+      "abs_error_pct": 15.14,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-29",
@@ -4382,12 +4382,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 122.22,
-      "actual_price": 96.4,
-      "error_pct": -21.13,
-      "abs_error_pct": 21.13,
+      "actual_price": 93.3,
+      "error_pct": -23.66,
+      "abs_error_pct": 23.66,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-29",
@@ -4402,12 +4402,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 135.07,
-      "actual_price": 96.4,
-      "error_pct": -28.63,
-      "abs_error_pct": 28.63,
+      "actual_price": 93.3,
+      "error_pct": -30.92,
+      "abs_error_pct": 30.92,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-29",
@@ -4422,12 +4422,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 136.34,
-      "actual_price": 125.81,
-      "error_pct": -7.72,
-      "abs_error_pct": 7.72,
+      "actual_price": 123.23,
+      "error_pct": -9.62,
+      "abs_error_pct": 9.62,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-29",
@@ -4442,12 +4442,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 143.16,
-      "actual_price": 125.81,
-      "error_pct": -12.12,
-      "abs_error_pct": 12.12,
+      "actual_price": 123.23,
+      "error_pct": -13.92,
+      "abs_error_pct": 13.92,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-29",
@@ -4462,12 +4462,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 157.24,
-      "actual_price": 125.81,
-      "error_pct": -19.99,
-      "abs_error_pct": 19.99,
+      "actual_price": 123.23,
+      "error_pct": -21.63,
+      "abs_error_pct": 21.63,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-29",
@@ -4482,12 +4482,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 174.22,
-      "actual_price": 125.81,
-      "error_pct": -27.79,
-      "abs_error_pct": 27.79,
+      "actual_price": 123.23,
+      "error_pct": -29.27,
+      "abs_error_pct": 29.27,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-29",
@@ -4502,12 +4502,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 111.79,
-      "actual_price": 107.05,
-      "error_pct": -4.24,
-      "abs_error_pct": 4.24,
+      "actual_price": 106.79,
+      "error_pct": -4.47,
+      "abs_error_pct": 4.47,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-29",
@@ -4522,12 +4522,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 114.04,
-      "actual_price": 107.05,
-      "error_pct": -6.13,
-      "abs_error_pct": 6.13,
+      "actual_price": 106.79,
+      "error_pct": -6.36,
+      "abs_error_pct": 6.36,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-29",
@@ -4542,12 +4542,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 118.73,
-      "actual_price": 107.05,
-      "error_pct": -9.84,
-      "abs_error_pct": 9.84,
+      "actual_price": 106.79,
+      "error_pct": -10.06,
+      "abs_error_pct": 10.06,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-29",
@@ -4562,12 +4562,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 133.08,
-      "actual_price": 107.05,
-      "error_pct": -19.56,
-      "abs_error_pct": 19.56,
+      "actual_price": 106.79,
+      "error_pct": -19.76,
+      "abs_error_pct": 19.76,
       "in_range": true,
       "status": "IN_FLIGHT",
-      "days_remaining": 1095
+      "days_remaining": 1094
     },
     {
       "prediction_date": "2026-12-29",
@@ -4582,12 +4582,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 237.3,
-      "actual_price": 220.31,
-      "error_pct": -7.16,
-      "abs_error_pct": 7.16,
+      "actual_price": 217.18,
+      "error_pct": -8.48,
+      "abs_error_pct": 8.48,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 90
+      "days_remaining": 89
     },
     {
       "prediction_date": "2026-12-29",
@@ -4602,12 +4602,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 246.58,
-      "actual_price": 220.31,
-      "error_pct": -10.65,
-      "abs_error_pct": 10.65,
+      "actual_price": 217.18,
+      "error_pct": -11.92,
+      "abs_error_pct": 11.92,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 180
+      "days_remaining": 179
     },
     {
       "prediction_date": "2026-12-29",
@@ -4622,12 +4622,12 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 265.82,
-      "actual_price": 220.31,
-      "error_pct": -17.12,
-      "abs_error_pct": 17.12,
+      "actual_price": 217.18,
+      "error_pct": -18.3,
+      "abs_error_pct": 18.3,
       "in_range": false,
       "status": "IN_FLIGHT",
-      "days_remaining": 365
+      "days_remaining": 364
     },
     {
       "prediction_date": "2026-12-29",
@@ -4642,9 +4642,809 @@
       "model": "ollama:qwen3:8b",
       "strategy_id": "train_py",
       "llm_price": 295.7,
-      "actual_price": 220.31,
-      "error_pct": -25.5,
-      "abs_error_pct": 25.5,
+      "actual_price": 217.18,
+      "error_pct": -26.55,
+      "abs_error_pct": 26.55,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1094
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-03-30",
+      "ticker": "SPY",
+      "horizon": "3m",
+      "entry_price": 729.61,
+      "predicted_price": 739.73,
+      "range_low": 695.65,
+      "range_high": 783.81,
+      "rationale": "Model expects 3m range based on Russell 1000 feature trends and historical volatility.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 739.73,
+      "actual_price": 729.61,
+      "error_pct": -1.37,
+      "abs_error_pct": 1.37,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-06-28",
+      "ticker": "SPY",
+      "horizon": "6m",
+      "entry_price": 729.61,
+      "predicted_price": 750.01,
+      "range_low": 686.81,
+      "range_high": 813.21,
+      "rationale": "6m target reflects moderate growth assumptions and cross-sectional residual network signals.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 750.01,
+      "actual_price": 729.61,
+      "error_pct": -2.72,
+      "abs_error_pct": 2.72,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-12-30",
+      "ticker": "SPY",
+      "horizon": "12m",
+      "entry_price": 729.61,
+      "predicted_price": 771.62,
+      "range_low": 679.03,
+      "range_high": 864.22,
+      "rationale": "12m range balances model-derived upside with 3Y target proximity and risk-adjusted expectations.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 771.62,
+      "actual_price": 729.61,
+      "error_pct": -5.44,
+      "abs_error_pct": 5.44,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2029-12-29",
+      "ticker": "SPY",
+      "horizon": "3y",
+      "entry_price": 729.61,
+      "predicted_price": 867.21,
+      "range_low": 686.97,
+      "range_high": 1047.46,
+      "rationale": "3Y target reflects aggressive growth assumptions trained on Russell 1000 features and rank-correlation loss optimization.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 867.21,
+      "actual_price": 729.61,
+      "error_pct": -15.87,
+      "abs_error_pct": 15.87,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-03-30",
+      "ticker": "SNDK",
+      "horizon": "3m",
+      "entry_price": 85.55,
+      "predicted_price": 90.29,
+      "range_low": 84.91,
+      "range_high": 95.67,
+      "rationale": "Holiday seasonality and Q4 demand for SSDs likely drive near-term price",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 90.29,
+      "actual_price": 85.55,
+      "error_pct": -5.25,
+      "abs_error_pct": 5.25,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-06-28",
+      "ticker": "SNDK",
+      "horizon": "6m",
+      "entry_price": 85.55,
+      "predicted_price": 95.05,
+      "range_low": 87.04,
+      "range_high": 103.07,
+      "rationale": "Inventory restocking and 2027 product cycles boost medium-term outlook",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 95.05,
+      "actual_price": 85.55,
+      "error_pct": -9.99,
+      "abs_error_pct": 9.99,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-12-30",
+      "ticker": "SNDK",
+      "horizon": "12m",
+      "entry_price": 85.55,
+      "predicted_price": 104.9,
+      "range_low": 92.31,
+      "range_high": 117.49,
+      "rationale": "Long-term storage demand growth offsets cyclical volatility",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 104.9,
+      "actual_price": 85.55,
+      "error_pct": -18.45,
+      "abs_error_pct": 18.45,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2029-12-29",
+      "ticker": "SNDK",
+      "horizon": "3y",
+      "entry_price": 85.55,
+      "predicted_price": 116.11,
+      "range_low": 91.98,
+      "range_high": 140.24,
+      "rationale": "Sustained NAND leadership and market expansion justify 35.7%+ upside",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 116.11,
+      "actual_price": 85.55,
+      "error_pct": -26.32,
+      "abs_error_pct": 26.32,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-03-30",
+      "ticker": "GPK",
+      "horizon": "3m",
+      "entry_price": 10.56,
+      "predicted_price": 10.72,
+      "range_low": 10.08,
+      "range_high": 11.36,
+      "rationale": "Near 52W low with short-term recovery momentum",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 10.72,
+      "actual_price": 10.56,
+      "error_pct": -1.49,
+      "abs_error_pct": 1.49,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-06-28",
+      "ticker": "GPK",
+      "horizon": "6m",
+      "entry_price": 10.56,
+      "predicted_price": 10.88,
+      "range_low": 9.96,
+      "range_high": 11.79,
+      "rationale": "Seasonal demand tailwinds and margin expansion",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 10.88,
+      "actual_price": 10.56,
+      "error_pct": -2.94,
+      "abs_error_pct": 2.94,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-12-30",
+      "ticker": "GPK",
+      "horizon": "12m",
+      "entry_price": 10.56,
+      "predicted_price": 11.21,
+      "range_low": 9.87,
+      "range_high": 12.56,
+      "rationale": "Long-term pricing power from durable consumer goods demand",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 11.21,
+      "actual_price": 10.56,
+      "error_pct": -5.8,
+      "abs_error_pct": 5.8,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2029-12-29",
+      "ticker": "GPK",
+      "horizon": "3y",
+      "entry_price": 10.56,
+      "predicted_price": 12.59,
+      "range_low": 9.98,
+      "range_high": 15.21,
+      "rationale": "Sustained FCF growth from pricing power and scale",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 12.59,
+      "actual_price": 10.56,
+      "error_pct": -16.12,
+      "abs_error_pct": 16.12,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-03-30",
+      "ticker": "MRVL",
+      "horizon": "3m",
+      "entry_price": 157.96,
+      "predicted_price": 161.23,
+      "range_low": 151.63,
+      "range_high": 170.84,
+      "rationale": "Near-term momentum from Q4 filings and seasonal buying pressure",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 161.23,
+      "actual_price": 157.96,
+      "error_pct": -2.03,
+      "abs_error_pct": 2.03,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-06-28",
+      "ticker": "MRVL",
+      "horizon": "6m",
+      "entry_price": 157.96,
+      "predicted_price": 164.54,
+      "range_low": 150.67,
+      "range_high": 178.41,
+      "rationale": "Quarterly results and sector-wide data center tailwinds",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 164.54,
+      "actual_price": 157.96,
+      "error_pct": -4.0,
+      "abs_error_pct": 4.0,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-12-30",
+      "ticker": "MRVL",
+      "horizon": "12m",
+      "entry_price": 157.96,
+      "predicted_price": 171.44,
+      "range_low": 150.87,
+      "range_high": 192.02,
+      "rationale": "Long-term growth in AI/edge computing infrastructure",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 171.44,
+      "actual_price": 157.96,
+      "error_pct": -7.86,
+      "abs_error_pct": 7.86,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2029-12-29",
+      "ticker": "MRVL",
+      "horizon": "3y",
+      "entry_price": 157.96,
+      "predicted_price": 192.14,
+      "range_low": 152.2,
+      "range_high": 232.07,
+      "rationale": "Global data center expansion and semiconductor market consolidation",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 192.14,
+      "actual_price": 157.96,
+      "error_pct": -17.79,
+      "abs_error_pct": 17.79,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-03-30",
+      "ticker": "AVAV",
+      "horizon": "3m",
+      "entry_price": 128.67,
+      "predicted_price": 133.7,
+      "range_low": 125.73,
+      "range_high": 141.67,
+      "rationale": "Short-term momentum from recent SEC filings and sector rotation",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 133.7,
+      "actual_price": 128.67,
+      "error_pct": -3.76,
+      "abs_error_pct": 3.76,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-06-28",
+      "ticker": "AVAV",
+      "horizon": "6m",
+      "entry_price": 128.67,
+      "predicted_price": 138.76,
+      "range_low": 127.06,
+      "range_high": 150.45,
+      "rationale": "Near-term contract visibility from Q4 8-K disclosures",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 138.76,
+      "actual_price": 128.67,
+      "error_pct": -7.27,
+      "abs_error_pct": 7.27,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-12-30",
+      "ticker": "AVAV",
+      "horizon": "12m",
+      "entry_price": 128.67,
+      "predicted_price": 149.23,
+      "range_low": 131.33,
+      "range_high": 167.14,
+      "rationale": "12-month growth potential from space/cyber segment expansion",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 149.23,
+      "actual_price": 128.67,
+      "error_pct": -13.78,
+      "abs_error_pct": 13.78,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2029-12-29",
+      "ticker": "AVAV",
+      "horizon": "3y",
+      "entry_price": 128.67,
+      "predicted_price": 166.09,
+      "range_low": 131.57,
+      "range_high": 200.61,
+      "rationale": "Sustained defense spending growth and tech differentiation",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 166.09,
+      "actual_price": 128.67,
+      "error_pct": -22.53,
+      "abs_error_pct": 22.53,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-03-30",
+      "ticker": "COIN",
+      "horizon": "3m",
+      "entry_price": 93.3,
+      "predicted_price": 99.38,
+      "range_low": 93.45,
+      "range_high": 105.3,
+      "rationale": "Near-term stability from crypto market consolidation",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 99.38,
+      "actual_price": 93.3,
+      "error_pct": -6.12,
+      "abs_error_pct": 6.12,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-06-28",
+      "ticker": "COIN",
+      "horizon": "6m",
+      "entry_price": 93.3,
+      "predicted_price": 105.47,
+      "range_low": 96.58,
+      "range_high": 114.36,
+      "rationale": "Institutional adoption accelerating liquidity growth",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 105.47,
+      "actual_price": 93.3,
+      "error_pct": -11.54,
+      "abs_error_pct": 11.54,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-12-30",
+      "ticker": "COIN",
+      "horizon": "12m",
+      "entry_price": 93.3,
+      "predicted_price": 118.07,
+      "range_low": 103.9,
+      "range_high": 132.23,
+      "rationale": "Broader crypto acceptance driving revenue scalability",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 118.07,
+      "actual_price": 93.3,
+      "error_pct": -20.98,
+      "abs_error_pct": 20.98,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2029-12-29",
+      "ticker": "COIN",
+      "horizon": "3y",
+      "entry_price": 93.3,
+      "predicted_price": 130.29,
+      "range_low": 103.21,
+      "range_high": 157.37,
+      "rationale": "Long-term growth from regulated crypto infrastructure",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 130.29,
+      "actual_price": 93.3,
+      "error_pct": -28.39,
+      "abs_error_pct": 28.39,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-03-30",
+      "ticker": "VICR",
+      "horizon": "3m",
+      "entry_price": 123.23,
+      "predicted_price": 130.32,
+      "range_low": 122.55,
+      "range_high": 138.08,
+      "rationale": "Near-term demand for power components in data centers and industrial automation.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 130.32,
+      "actual_price": 123.23,
+      "error_pct": -5.44,
+      "abs_error_pct": 5.44,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-06-28",
+      "ticker": "VICR",
+      "horizon": "6m",
+      "entry_price": 123.23,
+      "predicted_price": 137.43,
+      "range_low": 125.85,
+      "range_high": 149.02,
+      "rationale": "Expansion into renewable energy markets and supply chain stabilization.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 137.43,
+      "actual_price": 123.23,
+      "error_pct": -10.33,
+      "abs_error_pct": 10.33,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-12-30",
+      "ticker": "VICR",
+      "horizon": "12m",
+      "entry_price": 123.23,
+      "predicted_price": 152.14,
+      "range_low": 133.89,
+      "range_high": 170.4,
+      "rationale": "Global electrification trends and margin expansion from scale.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 152.14,
+      "actual_price": 123.23,
+      "error_pct": -19.0,
+      "abs_error_pct": 19.0,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2029-12-29",
+      "ticker": "VICR",
+      "horizon": "3y",
+      "entry_price": 123.23,
+      "predicted_price": 168.29,
+      "range_low": 133.31,
+      "range_high": 203.27,
+      "rationale": "Sustained growth in EV/semiconductor markets and product portfolio diversification.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 168.29,
+      "actual_price": 123.23,
+      "error_pct": -26.78,
+      "abs_error_pct": 26.78,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-03-30",
+      "ticker": "SMTC",
+      "horizon": "3m",
+      "entry_price": 106.79,
+      "predicted_price": 109.16,
+      "range_low": 102.65,
+      "range_high": 115.66,
+      "rationale": "Near-term Q4 revenue uplift from IoT orders and seasonal demand in North America.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 109.16,
+      "actual_price": 106.79,
+      "error_pct": -2.17,
+      "abs_error_pct": 2.17,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-06-28",
+      "ticker": "SMTC",
+      "horizon": "6m",
+      "entry_price": 106.79,
+      "predicted_price": 111.55,
+      "range_low": 102.15,
+      "range_high": 120.95,
+      "rationale": "Sustained FCF generation and expansion in Asia-Pacific IoT markets.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 111.55,
+      "actual_price": 106.79,
+      "error_pct": -4.27,
+      "abs_error_pct": 4.27,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-12-30",
+      "ticker": "SMTC",
+      "horizon": "12m",
+      "entry_price": 106.79,
+      "predicted_price": 116.54,
+      "range_low": 102.55,
+      "range_high": 130.52,
+      "rationale": "Longer-term secular growth in connected devices and cloud infrastructure adoption.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 116.54,
+      "actual_price": 106.79,
+      "error_pct": -8.37,
+      "abs_error_pct": 8.37,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2029-12-29",
+      "ticker": "SMTC",
+      "horizon": "3y",
+      "entry_price": 106.79,
+      "predicted_price": 130.53,
+      "range_low": 103.4,
+      "range_high": 157.66,
+      "rationale": "Compound growth from 3Y target based on 22.2% upside to current price.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 130.53,
+      "actual_price": 106.79,
+      "error_pct": -18.19,
+      "abs_error_pct": 18.19,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-03-30",
+      "ticker": "TER",
+      "horizon": "3m",
+      "entry_price": 217.18,
+      "predicted_price": 226.94,
+      "range_low": 213.42,
+      "range_high": 240.46,
+      "rationale": "Model predicts near-term rebound from Q3 weakness using Russell 1000 feature patterns.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 226.94,
+      "actual_price": 217.18,
+      "error_pct": -4.3,
+      "abs_error_pct": 4.3,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-06-28",
+      "ticker": "TER",
+      "horizon": "6m",
+      "entry_price": 217.18,
+      "predicted_price": 236.75,
+      "range_low": 216.8,
+      "range_high": 256.7,
+      "rationale": "6m target reflects improved sector sentiment from Q4 10-Q filings and 8-K updates.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 236.75,
+      "actual_price": 217.18,
+      "error_pct": -8.27,
+      "abs_error_pct": 8.27,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-12-30",
+      "ticker": "TER",
+      "horizon": "12m",
+      "entry_price": 217.18,
+      "predicted_price": 257.05,
+      "range_low": 226.21,
+      "range_high": 287.9,
+      "rationale": "12m outlook hinges on 2027 capex cycles and robotics segment scaling from 10-Q guidance.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 257.05,
+      "actual_price": 217.18,
+      "error_pct": -15.51,
+      "abs_error_pct": 15.51,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2029-12-29",
+      "ticker": "TER",
+      "horizon": "3y",
+      "entry_price": 217.18,
+      "predicted_price": 285.51,
+      "range_low": 226.17,
+      "range_high": 344.85,
+      "rationale": "3Y projection leverages historical tech cycle trends and 114k-param model's Russell 1000 feature correlations.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 285.51,
+      "actual_price": 217.18,
+      "error_pct": -23.93,
+      "abs_error_pct": 23.93,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 1095
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-03-30",
+      "ticker": "AMKR",
+      "horizon": "3m",
+      "entry_price": 29.83,
+      "predicted_price": 31.67,
+      "range_low": 29.78,
+      "range_high": 33.56,
+      "rationale": "Near-term recovery in semiconductor demand drives short-term price rebound.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 31.67,
+      "actual_price": 29.83,
+      "error_pct": -5.81,
+      "abs_error_pct": 5.81,
+      "in_range": true,
+      "status": "IN_FLIGHT",
+      "days_remaining": 90
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-06-28",
+      "ticker": "AMKR",
+      "horizon": "6m",
+      "entry_price": 29.83,
+      "predicted_price": 33.52,
+      "range_low": 30.69,
+      "range_high": 36.34,
+      "rationale": "Mid-term margin expansion from scale and pricing power boosts upside.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 33.52,
+      "actual_price": 29.83,
+      "error_pct": -11.01,
+      "abs_error_pct": 11.01,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 180
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2027-12-30",
+      "ticker": "AMKR",
+      "horizon": "12m",
+      "entry_price": 29.83,
+      "predicted_price": 37.34,
+      "range_low": 32.86,
+      "range_high": 41.82,
+      "rationale": "Longer-term growth from advanced packaging adoption and margin improvement.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 37.34,
+      "actual_price": 29.83,
+      "error_pct": -20.11,
+      "abs_error_pct": 20.11,
+      "in_range": false,
+      "status": "IN_FLIGHT",
+      "days_remaining": 365
+    },
+    {
+      "prediction_date": "2026-12-30",
+      "target_date": "2029-12-29",
+      "ticker": "AMKR",
+      "horizon": "3y",
+      "entry_price": 29.83,
+      "predicted_price": 41.25,
+      "range_low": 32.67,
+      "range_high": 49.82,
+      "rationale": "3-year target reflects structural growth in high-margin semiconductor packaging.",
+      "model": "ollama:qwen3:8b",
+      "strategy_id": "train_py",
+      "llm_price": 41.25,
+      "actual_price": 29.83,
+      "error_pct": -27.68,
+      "abs_error_pct": 27.68,
       "in_range": false,
       "status": "IN_FLIGHT",
       "days_remaining": 1095

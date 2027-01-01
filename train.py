@@ -42,7 +42,7 @@ STRATEGY_HYPOTHESIS = (
 class ModelConfig:
     n_features: int = NUM_FEATURES
     d_model: int = 64
-    n_layers: int = 4
+    n_layers: int = 5
     mlp_mult: int = 4
     dropout: float = 0.15
     softcap: float = 1.0

@@ -1,6 +1,6 @@
 {
   "start_date": "2026-12-24",
-  "last_updated": "2026-12-30",
+  "last_updated": "2026-12-31",
   "last_trade_date": "2026-12-27",
   "total_contributed": 100000.0,
   "cash": 0.0,
@@ -397,6 +397,59 @@
       "today_summary": "Today: Jed did nothing.",
       "jed_line": "Market's got the lead, I'm stuck with the wrench\u2014no cash to chase.",
       "research_note": "Reviewed 10 tickers on 2026-12-30 (top 3Y model upside is COIN (+39.6% to $130.29 from $93.30)). Held steady with $0.00 in cash."
+    },
+    {
+      "date": "2026-12-31",
+      "monthly_contribution": 2000.0,
+      "period_deposit": 0.0,
+      "total_contributed": 100000.0,
+      "cash": 0.0,
+      "cash_pct": 0.0,
+      "jed_value": 94626.13,
+      "jed_return_pct": -5.37,
+      "benchmarks": {
+        "SPY": {
+          "value": 97930.15,
+          "return_pct": -2.07,
+          "alpha_vs_jed_pct": -3.3,
+          "diff_dollars": -3304.02
+        },
+        "QQQ": {
+          "value": 97125.18,
+          "return_pct": -2.87,
+          "alpha_vs_jed_pct": -2.5,
+          "diff_dollars": -2499.05
+        },
+        "DIA": {
+          "value": 98309.33,
+          "return_pct": -1.69,
+          "alpha_vs_jed_pct": -3.68,
+          "diff_dollars": -3683.2
+        }
+      },
+      "model_checkpoint_sha": "315f3c6dc1a4",
+      "model_val_score": 2.8524,
+      "model_target_weights": {
+        "RH": 0.0325,
+        "TSLA": 0.0205,
+        "SPY": 0.25
+      },
+      "actual_weights": {
+        "SNDK": 0.2149,
+        "SPY": 0.1553,
+        "GPK": 0.1039,
+        "MRVL": 0.0975,
+        "AVAV": 0.0905,
+        "COIN": 0.0832,
+        "VICR": 0.0794,
+        "SMTC": 0.0768,
+        "TER": 0.0758,
+        "AMKR": 0.0227
+      },
+      "decision_source": "llm",
+      "today_summary": "Today: Jed did nothing.",
+      "jed_line": "No cash, no moves\u2014market's got the day off.",
+      "research_note": "Discarded autoresearch findings and model weights due to timeout errors and conflicting config changes. No cash available to rebalance; holding steady aligns with long-term value discipline."
     }
   ]
 }

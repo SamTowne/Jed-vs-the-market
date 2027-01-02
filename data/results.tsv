@@ -434,3 +434,51 @@ date	commit	status	score	excess_pct	beat_spy_pct	loc	strategy_name	hypothesis
 2026-12-31	451b14b	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
 2026-12-31	451b14b	discard	1.9719	0.45	65.2	336	StockAlphaNet+RankBoost	Increase rank_loss_weight from 2.0 to 3.0 to prioritize rank correlation over Huber loss, potentially improving the model's ability to capture relative performance in the validatio
 2026-12-31	451b14b	discard	-999.0	0.0	0.0	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics.
+2027-01-01	df7c4c1	keep	1.1967	0.545	56.5	336	StockAlphaNet+RankFocus	Increase rank_loss_weight from 2.0 to 3.0 to prioritize rank correlation over mean squared error, enhancing the model's ability to capture relative returns.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2027-01-01	df7c4c1	keep	1.9921	0.47	65.2	336	StockAlphaNet+Diversify	Increase top_k from 128 to 256 to consider more stocks in portfolio mapping, improving diversification and rank correlation signals.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics for rank correlation.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2027-01-01	df7c4c1	keep	2.0872	0.565	65.2	336	StockAlphaNet+RankFocus	Increase rank_loss_weight from 3.0 to 4.0 to further prioritize rank correlation over mean squared error, enhancing the model's ability to capture relative returns.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics for rank correlation.
+2027-01-01	df7c4c1	discard	1.5269	0.44	60.9	336	StockAlphaNet+RankFocus	Increase rank_loss_weight from 4.0 to 5.0 to further prioritize rank correlation over mean squared error, enhancing the model's ability to capture relative returns against SPY.
+2027-01-01	df7c4c1	discard	1.2027	0.551	56.5	336	StockAlphaNet+Diversify2	Adjust max_single_weight from 0.25 to 0.20 to enhance portfolio diversification, reducing concentration risk and improving risk-adjusted returns against SPY.
+2027-01-01	df7c4c1	discard	1.5718	0.485	60.9	336	StockAlphaNet+SoftCap	Lower the softcap from 1.0 to 0.5 to constrain predictions and enhance focus on relative rankings, improving rank correlation loss and excess returns against SPY.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics for rank correlation.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics for rank correlation.
+2027-01-01	df7c4c1	discard	1.5408	0.454	60.9	336	StockAlphaNet+Diversify3	Increase top_k from 256 to 512 to include more stocks in the portfolio, enhancing diversification and improving risk-adjusted returns against SPY.
+2027-01-01	df7c4c1	keep	2.2239	0.702	65.2	336	StockAlphaNet+StrongerReg	Increase weight_decay from 1e-2 to 1e-1 to enhance regularization and improve generalization, which may elevate val_score through better parameter stability and reduced overfitting
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics for rank correlation.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics for rank correlation.
+2027-01-01	df7c4c1	discard	1.3886	0.736	56.5	336	StockAlphaNet+RankBoost	Increase rank_loss_weight from 4.0 to 5.0 to prioritize rank correlation loss, enhancing the model's focus on relative return patterns critical for beating SPY.
+2027-01-01	df7c4c1	discard	1.3233	0.671	56.5	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics for rank correlation.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics for rank correlation.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics for rank correlation.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics for rank correlation.
+2027-01-01	df7c4c1	discard	2.0931	0.571	65.2	336	StockAlphaNet+RankBoost2	Increase rank_loss_weight to 8.0 and modify compute_loss to use this value directly, prioritizing rank correlation loss which is critical for outperforming SPY.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2027-01-01	df7c4c1	discard	1.7981	0.711	60.9	336	StockAlphaNet+RankBoost	Increase rank_loss_weight to 6.0 to prioritize rank correlation loss, enhancing the model's ability to capture relative return patterns and improve out-of-sample excess returns aga
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics for rank correlation.
+2027-01-01	df7c4c1	discard	1.5944	0.507	60.9	336	StockAlphaNet+DiversifiedTopK	Increase `top_k` to 512 to include more stocks in the portfolio, improving diversification and capturing more of the market's movement while maintaining risk control.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2027-01-01	df7c4c1	discard	1.8071	0.72	60.9	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics for rank correlation.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet+SiLU	Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics for rank correlation.
+2027-01-01	df7c4c1	discard	1.6828	0.596	60.9	336	StockAlphaNet+OptBetas	Adjust AdamW betas to (0.9, 0.999) for improved training stability and rank correlation learning.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet+GELU	Replace ReLU^2 with GELU in residual blocks to enhance non-linear modeling and capture more nuanced return patterns, improving rank correlation learning with minimal code changes.
+2027-01-01	df7c4c1	discard	-999.0	0.0	0.0	336	StockAlphaNet (~114k PyTorch ResNet)	No valid challenger generated.
+2027-01-01	df7c4c1	discard	1.4967	0.41	60.9	336	StockAlphaNet+RankBoost	Increase `rank_loss_weight` to 8.0 to prioritize rank correlation learning, which directly targets the excess return objective with minimal code change.
+2027-01-01	df7c4c1	discard	1.8013	0.714	60.9	336	StockAlphaNet+LRAdjust	Adjust warmup and warmdown ratios to 0.3 and 0.2 respectively, allowing more time for initial learning rate ramp-up and reducing cooldown phase to maintain higher effective learnin

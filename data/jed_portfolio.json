@@ -1,9 +1,9 @@
 {
   "start_date": "2026-12-24",
-  "last_updated": "2026-12-31",
-  "last_trade_date": "2026-12-27",
-  "total_contributed": 100000.0,
-  "cash": 0.0,
+  "last_updated": "2027-01-01",
+  "last_trade_date": "2027-01-01",
+  "total_contributed": 102000.0,
+  "cash": 58.0,
   "holdings": {
     "SNDK": {
       "shares": 242.747638,
@@ -44,12 +44,16 @@
     "AMKR": {
       "shares": 73.250491,
       "avg_cost": 30.58
+    },
+    "DOCN": {
+      "shares": 25.0,
+      "avg_cost": 77.68
     }
   },
   "shadow_indexes": {
-    "SPY": 135.372952,
-    "QQQ": 146.599622,
-    "DIA": 198.902061
+    "SPY": 138.137636,
+    "QQQ": 149.618399,
+    "DIA": 202.948514
   },
   "history": [
     {
@@ -450,6 +454,60 @@
       "today_summary": "Today: Jed did nothing.",
       "jed_line": "No cash, no moves\u2014market's got the day off.",
       "research_note": "Discarded autoresearch findings and model weights due to timeout errors and conflicting config changes. No cash available to rebalance; holding steady aligns with long-term value discipline."
+    },
+    {
+      "date": "2027-01-01",
+      "monthly_contribution": 2000.0,
+      "period_deposit": 2000.0,
+      "total_contributed": 102000.0,
+      "cash": 58.0,
+      "cash_pct": 0.1,
+      "jed_value": 96626.13,
+      "jed_return_pct": -5.27,
+      "benchmarks": {
+        "SPY": {
+          "value": 99930.15,
+          "return_pct": -2.03,
+          "alpha_vs_jed_pct": -3.24,
+          "diff_dollars": -3304.02
+        },
+        "QQQ": {
+          "value": 99125.18,
+          "return_pct": -2.82,
+          "alpha_vs_jed_pct": -2.45,
+          "diff_dollars": -2499.05
+        },
+        "DIA": {
+          "value": 100309.33,
+          "return_pct": -1.66,
+          "alpha_vs_jed_pct": -3.61,
+          "diff_dollars": -3683.2
+        }
+      },
+      "model_checkpoint_sha": "37f3e91c4289",
+      "model_val_score": 2.2239,
+      "model_target_weights": {
+        "DOCN": 0.0218,
+        "SPY": 0.25
+      },
+      "actual_weights": {
+        "SNDK": 0.2105,
+        "SPY": 0.1521,
+        "GPK": 0.1018,
+        "MRVL": 0.0954,
+        "AVAV": 0.0886,
+        "COIN": 0.0815,
+        "VICR": 0.0778,
+        "SMTC": 0.0752,
+        "TER": 0.0743,
+        "AMKR": 0.0222,
+        "DOCN": 0.0201,
+        "CASH": 0.0006
+      },
+      "decision_source": "llm",
+      "today_summary": "Today: bought DOCN.",
+      "jed_line": "DOCN's the fix, even if it's a small chunk.",
+      "research_note": "Reviewed model's target weights for DOCN (2.18%) and SPY (25%). DOCN's 27.5% 3Y upside with $88M FCF margin of safety aligns with the model's focus on AI infrastructure growth, while SPY's 19.1% 3Y target reflects broad market optimism."
     }
   ]
 }

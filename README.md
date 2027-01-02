@@ -1,16 +1,17 @@
-# ⚡ JED vs. THE MARKET · Day 8
+# ⚡ JED vs. THE MARKET · Day 9
 
-> 🔧 **Jed $94,626** · SPY $97,930 · **SPY +$3,304**
-> Today: Jed did nothing. *"No cash, no moves—market's got the day off."*
-> ⬜🟥🟥🟥🟥🟥🟥🟥 **7 days behind SPY** *(one square per day: beat SPY or not)*
+> 🔧 **Jed $96,626** · SPY $99,930 · **SPY +$3,304**
+> Today: bought DOCN. *"DOCN's the fix, even if it's a small chunk."*
+> ⬜🟥🟥🟥🟥🟥🟥🟥🟥 **8 days behind SPY** *(one square per day: beat SPY or not)*
 
-**Live Scoreboard:** https://samtowne.github.io/Jed-vs-the-market/ · [How It Works](HOW_IT_WORKS.md) · **Updated:** `2026-12-31`
+**Live Scoreboard:** https://samtowne.github.io/Jed-vs-the-market/ · [How It Works](HOW_IT_WORKS.md) · **Updated:** `2027-01-01`
 
 <details>
 <summary>Tap for today's research log &amp; analyst reasoning</summary>
 
-- **Research Log (2026-12-31):** Discarded autoresearch findings and model weights due to timeout errors and conflicting config changes. No cash available to rebalance; holding steady aligns with long-term value discipline.
-- **Autoresearch (2026-12-31):** 48 experiments — 3 kept (updated `model.pt` weights); OOS val_score `+1.2138 → +2.8524`.
+- **Research Log (2027-01-01):** Reviewed model's target weights for DOCN (2.18%) and SPY (25%). DOCN's 27.5% 3Y upside with $88M FCF margin of safety aligns with the model's focus on AI infrastructure growth, while SPY's 19.1% 3Y target reflects broad market optimism.
+- **Autoresearch (2027-01-01):** 48 experiments — 4 kept (updated `model.pt` weights); OOS val_score `+0.6595 → +2.2239`.
+- **BUY DOCN** ($1,942 @ $77.68) — DOCN's 27.5% 3Y upside to $99.07 with $88M FCF cushion matches the model's AI infrastructure focus, and the $77.68 price offers 27.5% margin of safety against 2029 target.
 
 </details>
 
@@ -27,8 +28,9 @@
 | **SMTC** | $7,265 | -$595 |
 | **TER** | $7,175 | -$305 |
 | **AMKR** | $2,148 | -$92 |
-| **Cash** | $0 | 0% cash |
-| **Total** | **$94,626** | **-$5,374** |
+| **DOCN** | $1,942 | +$0 |
+| **Cash** | $58 | 0% cash |
+| **Total** | **$96,626** | **-$5,374** |
 
 > [!NOTE]
 > A mid-level plumber puts his $100,000 inheritance up against the S&P 500 (SPY)—adding $2,000/month from his income, choosing freely whether to invest or hold cash, and logging every research run in public git. **NOT FINANCIAL ADVICE: Jed is a simulation and an open-source experiment. Do not bet your plumbing money based on a local LLM.**

@@ -50,7 +50,7 @@ class ModelConfig:
     # Optimizer & schedule
     lr: float = 1.5e-3
     scalar_lr: float = 5e-3
-    weight_decay: float = 1e-2
+    weight_decay: float = 0.1
     beta1: float = 0.95
     beta2: float = 0.99
     grad_clip: float = 1.0
@@ -60,8 +60,8 @@ class ModelConfig:
     final_lr_frac: float = 0.05
 
     # Loss & portfolio mapping
-    rank_loss_weight: float = 2.0
-    top_k: int = 128
+    rank_loss_weight: float = 4.0
+    top_k: int = 256
     max_single_weight: float = 0.25
     spy_core_floor: float = 0.15
 

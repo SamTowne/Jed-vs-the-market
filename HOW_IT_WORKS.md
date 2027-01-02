@@ -1,66 +1,68 @@
 # How Jed vs. The Market Works
 
-[← Back to Scoreboard](README.md) · [Live Dashboard](https://samtowne.github.io/Jed-vs-the-market/) · **Model:** `ollama:qwen3:8b` · **Updated:** `2026-12-31`
+[← Back to Scoreboard](README.md) · [Live Dashboard](https://samtowne.github.io/Jed-vs-the-market/) · **Model:** `ollama:qwen3:8b` · **Updated:** `2027-01-01`
 
 ## 1. The Rules (Plumber Cashflow & Guardrails)
 - **Starting Stake:** $100,000 inheritance on Day 1.
 - **Monthly Contribution:** $2,000.00/month deposited on the 1st of each month into Jed and each shadow index.
-- **Total Contributed Since 2026-12-24:** $100,000.00.
-- **Cash:** No mandatory cash floor—the AI can stay fully invested or hold cash whenever it chooses. Current cash: **$0.00 (0.0%)**.
+- **Total Contributed Since 2026-12-24:** $102,000.00.
+- **Cash:** No mandatory cash floor—the AI can stay fully invested or hold cash whenever it chooses. Current cash: **$58.00 (0.1%)**.
 - **1 Batch Per Day Cap:** At most one batch of trades per calendar day. Most days, doing nothing is fine—every research run still writes an entry to `data/jed_log.jsonl`.
-- **Report Card:** Unlocks on Day 30 (currently Day 8).
+- **Report Card:** Unlocks on Day 30 (currently Day 9).
 
 ## 2. The Pipeline (Karpathy Autoresearch)
 `$100k + $2,000/month` → `Russell 1000 Price Features (locked prepare.py)` → `Karpathy Autoresearch (train.py → data/model.pt)` → `model.pt Target Weights + Fundamentals + Qwen Veto` → `Score vs. SPY`
 
 Read-only `prepare.py` downloads 5 years of Russell 1000 + core ETF prices and builds 16 strictly causal features (zero lookahead). Overnight, the Karpathy `autoresearch` loop (`program.md`) proposes single-hypothesis edits to `train.py`, trains `StockAlphaNet` under a fixed time budget, and evaluates out-of-sample excess return vs. `SPY`—promoting new weights to `data/model.pt` only when `val_score` improves, and reverting everything else. All experiments are logged in `data/results.tsv` and `data/research_notes.jsonl`.
 
-### Overnight Experiment Summary (`2026-12-31`)
-- **Experiments Run:** 48 (435 all-time, 32 kept all-time)
-- **Incumbent Weight Updates:** **3 kept — updated `train.py` & promoted new weights to `data/model.pt`**
-- **Rejected:** 22 discarded · 23 timeouts/errors
-- **OOS Val Score:** `+1.2138 → +2.8524` (`+0.90%` excess vs. SPY · `69.6%` beat-SPY rate)
+### Overnight Experiment Summary (`2027-01-01`)
+- **Experiments Run:** 48 (483 all-time, 36 kept all-time)
+- **Incumbent Weight Updates:** **4 kept — updated `train.py` & promoted new weights to `data/model.pt`**
+- **Rejected:** 13 discarded · 31 timeouts/errors
+- **OOS Val Score:** `+0.6595 → +2.2239` (`+0.70%` excess vs. SPY · `65.2%` beat-SPY rate)
 
 #### Experiments That Updated Incumbent Weights
 | Exp | Variant | Hypothesis | Val Score | Excess vs. SPY | Beat SPY |
 |---:|---|---|---|---:|---:|
-| #2 | `StockAlphaNet+LayerBoost` | Increase n_layers from 4 to 5 to enhance the model's capacity to capture complex patterns while maintaining parameter efficiency through careful scaling. | `+1.2138 → +2.6214` | +1.10% | 65.2% |
-| #5 | `StockAlphaNet+WarmupBoost` | Decrease warmup_ratio from 0.2 to 0.15 to accelerate learning rate ramp-up, enabling faster convergence and better utilization of the time budget while maintaining parameter efficiency. | `+2.6214 → +2.8211` | +0.86% | 69.6% |
-| #20 | `StockAlphaNet+LRWarmup` | Increase warmup_ratio from 0.15 to 0.2 to extend the initial learning rate ramp-up period, allowing more stable gradient updates during early training phases while maintaining computational efficiency through minimal parameter changes. | `+2.8211 → +2.8524` | +0.90% | 69.6% |
+| #8 | `StockAlphaNet+RankFocus` | Increase rank_loss_weight from 2.0 to 3.0 to prioritize rank correlation over mean squared error, enhancing the model's ability to capture relative returns. | `+0.6595 → +1.1967` | +0.55% | 56.5% |
+| #10 | `StockAlphaNet+Diversify` | Increase top_k from 128 to 256 to consider more stocks in portfolio mapping, improving diversification and rank correlation signals. | `+1.1967 → +1.9921` | +0.47% | 65.2% |
+| #13 | `StockAlphaNet+RankFocus` | Increase rank_loss_weight from 3.0 to 4.0 to further prioritize rank correlation over mean squared error, enhancing the model's ability to capture relative returns. | `+1.9921 → +2.0872` | +0.56% | 65.2% |
+| #22 | `StockAlphaNet+StrongerReg` | Increase weight_decay from 1e-2 to 1e-1 to enhance regularization and improve generalization, which may elevate val_score through better parameter stability and reduced overfitting. | `+2.0872 → +2.2239` | +0.70% | 65.2% |
 
 <details>
-<summary>Sample discarded experiments from 2026-12-31 (last 5)</summary>
+<summary>Sample discarded experiments from 2027-01-01 (last 5)</summary>
 
-- **Exp #47 · `StockAlphaNet+RankBoost`** (score `+1.9719`): Increase rank_loss_weight from 2.0 to 3.0 to prioritize rank correlation over Huber loss, potentially improving the model's ability to capture relative performance in the validation split.
-- **Exp #45 · `StockAlphaNet+DeepRes`** (score `+0.5615`): Increase the number of residual blocks (n_layers) from 5 to 8 to enhance the model's capacity to capture complex patterns in the Russell 1000 data, potentially improving the rank correlation loss and excess returns.
-- **Exp #41 · `StockAlphaNet+Softcap1.5`** (score `+1.2260`): Increase the softcap from 1.0 to 1.5 to expand the prediction range, allowing the model to capture higher excess returns without saturation while maintaining stability.
-- **Exp #39 · `StockAlphaNet+GELU`** (score `+1.1587`): Replace ReLU^2 with GELU in residual blocks to improve non-linear expressiveness while maintaining computational efficiency.
-- **Exp #38 · `StockAlphaNet+RankBoost`** (score `+2.6427`): Increase rank_loss_weight from 2.0 to 3.0 to prioritize rank correlation over Huber loss, potentially improving excess returns while maintaining robustness to outliers.
+- **Exp #48 · `StockAlphaNet+LRAdjust`** (score `+1.8013`): Adjust warmup and warmdown ratios to 0.3 and 0.2 respectively, allowing more time for initial learning rate ramp-up and reducing cooldown phase to maintain higher effective learning rates during training.
+- **Exp #47 · `StockAlphaNet+RankBoost`** (score `+1.4967`): Increase `rank_loss_weight` to 8.0 to prioritize rank correlation learning, which directly targets the excess return objective with minimal code change.
+- **Exp #43 · `StockAlphaNet+OptBetas`** (score `+1.6828`): Adjust AdamW betas to (0.9, 0.999) for improved training stability and rank correlation learning.
+- **Exp #41 · `StockAlphaNet+SiLU`** (score `+1.8071`): Replace ReLU^2 with SiLU (Swish) in residual blocks to enhance non-linear expressiveness and improve training dynamics for rank correlation.
+- **Exp #39 · `StockAlphaNet+DiversifiedTopK`** (score `+1.5944`): Increase `top_k` to 512 to include more stocks in the portfolio, improving diversification and capturing more of the market's movement while maintaining risk control.
 
 </details>
 
 ## 3. Model Signal vs. Jed's Portfolio (Decision Audit)
 Before Jed decides whether to trade, `run_daily.py` runs inference with the active `data/model.pt` checkpoint across the Russell 1000 to compute target portfolio weights, fetches dated fundamentals & SEC filings for those picks plus current holdings, and hands both to `ollama:qwen3:8b`—which keeps final veto power to adopt, trim, or hold steady.
 
-- **Active Checkpoint:** `data/model.pt` (`315f3c6dc1a4`) · **OOS Val Score:** `2.8524`
+- **Active Checkpoint:** `data/model.pt` (`37f3e91c4289`) · **OOS Val Score:** `2.2239`
 - **Today's Decision Path:** Qwen LLM (veto-enabled)
 
 | Ticker | `model.pt` Target | Jed Actual | Delta | Status |
 |---|---:|---:|---:|---|
-| **SPY** | 25.0% | 15.5% | -9.5% | Underweight vs. model |
-| **RH** | 3.2% | 0.0% | -3.2% | Vetoed / not bought |
-| **TSLA** | 2.1% | 0.0% | -2.1% | Vetoed / not bought |
-| **SNDK** | 0.0% | 21.5% | +21.5% | Held (outside today's top-K) |
-| **GPK** | 0.0% | 10.4% | +10.4% | Held (outside today's top-K) |
-| **MRVL** | 0.0% | 9.8% | +9.8% | Held (outside today's top-K) |
-| **AVAV** | 0.0% | 9.0% | +9.0% | Held (outside today's top-K) |
-| **COIN** | 0.0% | 8.3% | +8.3% | Held (outside today's top-K) |
-| **VICR** | 0.0% | 7.9% | +7.9% | Held (outside today's top-K) |
-| **SMTC** | 0.0% | 7.7% | +7.7% | Held (outside today's top-K) |
-| **TER** | 0.0% | 7.6% | +7.6% | Held (outside today's top-K) |
-| **AMKR** | 0.0% | 2.3% | +2.3% | Held (outside today's top-K) |
+| **SPY** | 25.0% | 15.2% | -9.8% | Underweight vs. model |
+| **DOCN** | 2.2% | 2.0% | -0.2% | Aligned with model |
+| **SNDK** | 0.0% | 21.1% | +21.1% | Held (outside today's top-K) |
+| **GPK** | 0.0% | 10.2% | +10.2% | Held (outside today's top-K) |
+| **MRVL** | 0.0% | 9.5% | +9.5% | Held (outside today's top-K) |
+| **AVAV** | 0.0% | 8.9% | +8.9% | Held (outside today's top-K) |
+| **COIN** | 0.0% | 8.2% | +8.2% | Held (outside today's top-K) |
+| **VICR** | 0.0% | 7.8% | +7.8% | Held (outside today's top-K) |
+| **SMTC** | 0.0% | 7.5% | +7.5% | Held (outside today's top-K) |
+| **TER** | 0.0% | 7.4% | +7.4% | Held (outside today's top-K) |
+| **AMKR** | 0.0% | 2.2% | +2.2% | Held (outside today's top-K) |
+| **CASH** | 0.0% | 0.1% | +0.1% | Optional cash |
 
 ## 4. Jed's Research Log (Every Run, Trade or Hold)
+- `2027-01-01` (Day 9) **Today: bought DOCN.** *"DOCN's the fix, even if it's a small chunk."* — Reviewed model's target weights for DOCN (2.18%) and SPY (25%). DOCN's 27.5% 3Y upside with $88M FCF margin of safety aligns with the model's focus on AI infrastructure growth, while SPY's 19.1% 3Y target reflects broad market optimism.
 - `2026-12-31` (Day 8) **Today: Jed did nothing.** *"No cash, no moves—market's got the day off."* — Discarded autoresearch findings and model weights due to timeout errors and conflicting config changes. No cash available to rebalance; holding steady aligns with long-term value discipline.
 - `2026-12-30` (Day 7) **Today: Jed did nothing.** *"Market's got the lead, I'm stuck with the wrench—no cash to chase."* — Reviewed 10 tickers on 2026-12-30 (top 3Y model upside is COIN (+39.6% to $130.29 from $93.30)). Held steady with $0.00 in cash.
 - `2026-12-29` (Day 6) **Today: Jed did nothing.** *"Left the wrench in the bag, let the market take the lead."* — Autoresearch errors invalidated the model's target weights; SPY's 25% allocation is not adopted. Focus remains on watchlist opportunities with >20% 3Y upside, but zero available cash limits action.
@@ -73,10 +75,10 @@ Before Jed decides whether to trade, `run_daily.py` runs inference with the acti
 ## 5. Full Benchmark Comparison (SPY, QQQ, DIA)
 | Account / Benchmark | Value | Return | vs. Jed ($) |
 |---|---:|---:|---:|
-| **Jed's Portfolio** | **$94,626.13** | **-5.37%** | — |
-| SPY (Same Deposits) | $97,930.15 | -2.07% | -$3,304.02 |
-| QQQ (Same Deposits) | $97,125.18 | -2.87% | -$2,499.05 |
-| DIA (Same Deposits) | $98,309.33 | -1.69% | -$3,683.20 |
+| **Jed's Portfolio** | **$96,626.13** | **-5.27%** | — |
+| SPY (Same Deposits) | $99,930.15 | -2.03% | -$3,304.02 |
+| QQQ (Same Deposits) | $99,125.18 | -2.82% | -$2,499.05 |
+| DIA (Same Deposits) | $100,309.33 | -1.66% | -$3,683.20 |
 
 ## 6. Detailed Holdings Ledger (Exact Shares & Cost Basis)
 | Holding | Shares | Avg Cost | Current | Value | P&L |
@@ -91,10 +93,12 @@ Before Jed decides whether to trade, `run_daily.py` runs inference with the acti
 | **SMTC** | 68.41 | $114.89 | $106.19 | $7,264.80 | -$595.20 (-7.57%) |
 | **TER** | 33.33 | $224.39 | $215.25 | $7,175.32 | -$304.68 (-4.07%) |
 | **AMKR** | 73.25 | $30.58 | $29.33 | $2,148.44 | -$91.56 (-4.09%) |
-| **CASH (USD)** | — | $1.00 | $1.00 | $0.00 (0.0%) | — |
-| **TOTAL PORTFOLIO** | — | — | — | **$94,626.13** | **-5.37%** |
+| **DOCN** | 25.00 | $77.68 | $77.68 | $1,942.00 | +$0.00 (+0.00%) |
+| **CASH (USD)** | — | $1.00 | $1.00 | $58.00 (0.1%) | — |
+| **TOTAL PORTFOLIO** | — | — | — | **$96,626.13** | **-5.27%** |
 
 ## 7. Recent Trade History (Last 15 Trades)
+- `2027-01-01` **BUY DOCN**: 25.0000 shares @ $77.68 ($1,942.00) [`ollama:qwen3:8b`] — *DOCN's 27.5% 3Y upside to $99.07 with $88M FCF cushion matches the model's AI infrastructure focus, and the $77.68 price offers 27.5% margin of safety against 2029 target.*
 - `2026-12-27` **BUY AMKR**: 73.2505 shares @ $30.58 ($2,240.00) [`ollama:qwen3:8b`] — *37.3% 3Y upside to $41.98 with 11.06x Fwd P/E, highest margin of safety in watchlist*
 - `2026-12-24` **BUY TER**: 33.3348 shares @ $224.39 ($7,480.00) [`ollama:qwen3:8b`] — *Allocated 7.5% per active train.py autoresearch strategy.*
 - `2026-12-24` **BUY SMTC**: 68.4133 shares @ $114.89 ($7,860.00) [`ollama:qwen3:8b`] — *Allocated 7.9% per active train.py autoresearch strategy.*
@@ -107,7 +111,7 @@ Before Jed decides whether to trade, `run_daily.py` runs inference with the acti
 - `2026-12-24` **BUY SNDK**: 242.7476 shares @ $90.63 ($22,000.00) [`ollama:qwen3:8b`] — *Allocated 22.0% per active train.py autoresearch strategy.*
 
 ## 8. Prediction Ledger Status
-- **Matured predictions:** 0 · **In-flight predictions:** 320
+- **Matured predictions:** 0 · **In-flight predictions:** 356
 - Raw receipts: `data/jed_portfolio.json` · `data/jed_log.jsonl` · `data/jed_trades.jsonl` · `data/results.tsv` · `data/research_notes.jsonl` · `data/predictions.jsonl`
 
 > [!WARNING]
